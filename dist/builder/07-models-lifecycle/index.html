@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="The model inside your agent is not a detail. It determines what your agent can reason about, what it costs, and how far you are from having to rebuild everything."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/07-models-lifecycle/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="Models — Selection, Dimensions, and Tradeoffs | Clawable"><meta property="og:description" content="The model inside your agent is not a detail. It determines what your agent can reason about, what it costs, and how far you are from having to rebuild everything."><meta property="og:url" content="https://clawable.org/builder/07-models-lifecycle/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The model inside your agent is not a detail. It determines what your agent can reason about, what it costs, and how far you are from having to rebuild everything."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="Models — Selection, Dimensions, and Tradeoffs | Clawable"><meta name="twitter:description" content="The model inside your agent is not a detail. It determines what your agent can reason about, what it costs, and how far you are from having to rebuild everything."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"The model inside your agent is not a detail. It determines what your agent can reason about, what it costs, and how far you are from having to rebuild everything.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Models — Selection, Dimensions, and Tradeoffs","description":"The model inside your agent is not a detail. It determines what your agent can reason about, what it costs, and how far you are from having to rebuild everything.","url":"https://clawable.org/builder/07-models-lifecycle","mainEntityOfPage":"https://clawable.org/builder/07-models-lifecycle","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"Models — Selection, Dimensions, and Tradeoffs","item":"https://clawable.org/builder/07-models-lifecycle"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>Models — Selection, Dimensions, and Tradeoffs | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">07-models-lifecycle</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> Models — Selection, Dimensions, and Tradeoffs </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> The model inside your agent is not a detail. It determines what your agent can reason about, what it costs, and how far you are from having to rebuild everything. </p> <div class="prose prose-invert prose-lg max-w-none"> <h2 id="the-engine-inside">The Engine Inside</h2>
+<p>You have decided to build an autonomous agent. You understand the architecture. You know what SOUL.md does, what the heartbeat is for, how skills work. Now comes the decision that most builders treat as a detail — and then regret six months later: <strong>what model do you put inside?</strong></p>
+<p>The model is the reasoning engine. Everything else in your agent — the skills, the memory, the ReAct loop — exists to give that engine the right context at the right time and then act on what it produces. If the engine cannot reason well enough for your task, the rest of the architecture is irrelevant. If the engine is too expensive to run continuously, your economics break. If the engine sends your data to the wrong place, your compliance does too.</p>
+<p>OpenClaw began with Claude as its default. Peter Steinberger designed it to be model-agnostic from the start — the agent is the orchestration layer, the model is the reasoning engine that can be swapped. That design decision is the right one. This chapter gives you a framework for making that swap deliberately rather than by accident.</p>
+<hr>
+<h2 id="the-fundamental-divide">The Fundamental Divide</h2>
+<p>Before anything else, there is one distinction that shapes every other decision:</p>
+<p><strong>Closed-source models</strong> — GPT-4o, Claude 3.7, Gemini — are the most capable reasoning engines available today. You access them through an API. You do not own them, host them, or control where your data goes.</p>
+<p><strong>Open-weight models</strong> — Llama, Mistral, Qwen, DeepSeek — you can download, run yourself, and keep behind your own firewall. They are generally less capable than frontier models, but the gap is narrowing fast.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th>Closed-source</th><th>Open-weight</th></tr></thead><tbody><tr><td><strong>Capability</strong></td><td>Highest available</td><td>Strong and improving</td></tr><tr><td><strong>Data control</strong></td><td>Leaves your infrastructure</td><td>Stays wherever you run it</td></tr><tr><td><strong>Cost model</strong></td><td>Per token — scales with use</td><td>Fixed infrastructure cost</td></tr><tr><td><strong>Compliance</strong></td><td>Depends on provider</td><td>Full control</td></tr><tr><td><strong>Iteration</strong></td><td>Automatic upgrades</td><td>You manage upgrades</td></tr></tbody></table>
+<p>Most serious production systems end up using both. Frontier models for complex reasoning, open-weight for high-volume or sensitive tasks. The question is knowing when each one is the right call.</p>
+<hr>
+<h2 id="where-your-data-goes">Where Your Data Goes</h2>
+<p>The model selection decision is inseparable from a data question: <strong>who sees what your agent processes?</strong></p>
+<p>An autonomous agent doesn’t just answer questions. It reads documents, processes customer data, reasons about financials, writes emails. Every piece of that data travels through the model’s inference layer. If that layer is outside your control, so is your data.</p>
+<p>Think of it as a spectrum:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Full control ←────────────────────────────→ No control</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Your GPU        Partner GPU     Cloud API     Unknown</span></span>
+<span class="line"><span>on-prem         on-prem         (Anthropic)   provider</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>100% yours      Shared trust    Provider's    No visibility</span></span></code></pre>
+<p>For personal agents handling non-sensitive data, cloud APIs are fine. For business agents touching customer records, you need to understand the data processing agreement. For regulated industries — healthcare, finance, legal, government — there is no choice: <strong>data cannot leave your security perimeter</strong>.</p>
+<p>This is not paranoia. It is a structural constraint. The only way to have certainty about data handling is to control where inference runs.</p>
+<hr>
+<h2 id="what-the-model-must-be-able-to-do">What the Model Must Be Able to Do</h2>
+<p>Before choosing <em>which</em> model, it helps to understand the floor — the minimum a model must clear before your architecture can function at all.</p>
+<p>When a model falls short of this floor, the failure mode is subtle: <strong>the agent doesn’t break, it defaults.</strong> It picks the most generic path available, ignores mission structure, and produces output that looks reasonable but misses the intent. This is harder to diagnose than an error.</p>
+<p>The four minimum denominators for agentic work:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Minimum</th><th>Effect of failure</th></tr></thead><tbody><tr><td><strong>Tool calling reliability</strong></td><td>Agent reasons correctly but cannot act</td></tr><tr><td><strong>Instruction following at depth</strong></td><td>Agent defaults to generic behavior</td></tr><tr><td><strong>Context coherence across loops</strong></td><td>Compounding errors, hard to trace</td></tr><tr><td><strong>Context window ≥ 32K</strong></td><td>Memory overflow, context loss mid-task</td></tr></tbody></table>
+<p>Two of these deserve special attention.</p>
+<p><strong>Tool calling</strong> is not optional in an agentic system — it is the mechanism through which everything happens. Some models handle this reliably across hundreds of iterations. Others degrade under load, especially smaller models when tools are present. A documented quirk in Qwen3.5-27B shows that the model’s reasoning depth drops dramatically when tools are included in the request — a trained behavior, not a prompt-configuration issue. It can still do excellent work, but you need to know this before deploying it as the core of an agentic loop. <em>(source: Appendix E — Model Evaluation)</em></p>
+<p><strong>Instruction following</strong> behaves differently across model sizes. Frontier models tolerate loose, multi-step instructions and fill gaps through reasoning. Smaller models require tighter, more atomic instructions — fewer assumptions, shorter chains, less ambiguity. This is not a dealbreaker. Once you design to the constraint, you often find the tighter instructions improve the agent even when you later switch to a larger model. It is a discipline worth developing.</p>
+<hr>
+<h2 id="the-dimensions-that-actually-matter">The Dimensions That Actually Matter</h2>
+<p>Once a model clears the floor, evaluate it across these six dimensions:</p>
+<p><strong>1. Reasoning depth</strong> — Can it maintain coherent multi-step chains? Does it show its reasoning or jump to conclusions? This is hard to measure from benchmarks (more on that shortly), but easy to observe by running it on your actual task.</p>
+<p><strong>2. Tool use quality</strong> — Not just whether it supports function calling, but whether it selects the right tool, passes parameters correctly, and handles errors gracefully across a long loop.</p>
+<p><strong>3. Context window</strong> — Agentic systems inject memory, skill metadata, and conversation history into every call. Below 32K tokens you will hit the ceiling regularly. 128K+ is where agentic systems thrive.</p>
+<p><strong>4. Speed</strong> — When your agent loops 6–8 times per operation, latency compounds. A 6-iteration ReAct loop that takes 3 seconds in the cloud takes 300ms locally. That difference changes the user experience from “slow” to “responsive.”</p>
+<p><strong>5. Cost</strong> — Agents consume far more tokens than chatbots. A single agentic operation with memory injection and tool calls runs 5,000–20,000 tokens. At Claude pricing, 100 daily operations costs roughly $900/month. At Llama pricing, $30. The model choice is a cost architecture decision.</p>
+<p><strong>6. License</strong> — Often overlooked. Proprietary models (Claude, GPT) are API-only. Open-weight models vary: Llama carries a usage limit above 700M monthly active users, Mistral variants use Apache 2.0 with no commercial restrictions. Check before you build a business on it.</p>
+<hr>
+<h2 id="the-benchmark-problem">The Benchmark Problem</h2>
+<p>Every major model release comes with a chart showing it outperforms competitors. These charts are produced by the same organizations releasing the model.</p>
+<p><strong>This is not a reliable basis for model selection.</strong></p>
+<p>The problems are structural: standard benchmarks measure well-defined academic tasks optimized for comparability, not agentic performance in production. Models are sometimes trained specifically to score well on known benchmarks. The same model can score 2.7% or 28.3% on SWE-bench depending on which evaluation scaffold is used — not because the model changed, but because the test setup did. <em>(source: Appendix E — Model Evaluation)</em></p>
+<p>The Llama 4 episode in April 2025 made this concrete: Meta submitted a different model to the public leaderboard than the one they released. The gap between benchmark conditions and production conditions is a documented, recurring problem across the industry.</p>
+<p>A subtler version of the same problem shows up in how benchmarks are <em>presented</em>. Look at the chart below:</p>
+<p><img src="/images/benchmarks.png" alt="Coding Performance Evaluation — producer bias example">
+<em>The chart was produced by Zhipu AI — the same company behind GLM-5.1, the blue bar. The color choice is not neutral: all competitors are grey, the producer’s own model is highlighted. GPT-5.4 leads at 58.0; GLM-5.1 sits at 54.9. All seven models fall within a 12.5-point range. Whether that gap matters for your agent depends entirely on what your agent does — and that is exactly what this chart cannot tell you.</em></p>
+<p>A better signal: <strong>run the model on your actual task</strong>. Not a generic prompt, not a demo — your agent’s specific mission. SiliconSoap uses model debates as a proxy: route two models into a structured debate on a complex topic and observe the quality of their arguments and counter-arguments. It is a better indicator of reasoning depth than any benchmark chart.</p>
+<p>In April 2026, Gemma 4 launched with a marketing claim of “50–80% better tool calling.” A developer who benchmarked it against Qwen 2.5 32B on their actual workload found a 4% difference — and Qwen came out ahead on the specific parameter patterns their agent used. The marketing comparison was against Gemma 3, not Qwen. No general benchmark surfaced this. Only running both models on the real task did. <em>(source: Appendix E — Model Evaluation)</em></p>
+<p>The practical method: use <strong>OpenRouter</strong> as your testbench. One API key, 100+ models, consistent format. Test your actual scenario across several candidates, score them on your criteria, pick a winner. Then — and only then — decide where to run it. Separate the model selection decision from the infrastructure decision. Find what works first.</p>
+<hr>
+<h2 id="the-economics-of-running-models">The Economics of Running Models</h2>
+<p>The cost equation changes fundamentally for agentic systems:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Traditional chatbot:    ~500 tokens per request</span></span>
+<span class="line"><span>Agentic loop:      5,000–20,000 tokens per request</span></span>
+<span class="line"><span>100 daily requests:     50K vs up to 2M tokens/day</span></span>
+<span class="line"><span>Monthly cloud cost:     ~$15 vs ~$900 (Claude pricing)</span></span></code></pre>
+<p>At low volume, cloud APIs win on convenience. At high volume or with sensitive data, own infrastructure wins decisively.</p>
+<p>The break-even calculation for a $20,000 GPU setup at Claude pricing (~$15/1M input tokens) is roughly 1.3 billion tokens per year. For most teams that is still above their usage — but factor in data privacy, compliance, custom fine-tuning, and the break-even moves closer faster than expected.</p>
+<p>Think of it this way: a V12 engine is extraordinary, but it burns fuel whether you need the horsepower or not. Every idle loop, every simple retrieval task, every FAQ response — the V12 runs at cost. A smaller, efficient engine costs a fraction to run. For many of the roads you actually drive, it gets you there just as reliably. The optimization craft is knowing which roads require the V12.</p>
+<hr>
+<h2 id="compliance-is-not-optional">Compliance Is Not Optional</h2>
+<p>For regulated industries, the model deployment question is not economics. It is mandatory:</p>
+<ul>
+<li><strong>Healthcare (HIPAA)</strong>: PHI cannot leave your security perimeter. Cloud APIs do not provide the audit trail compliance requires.</li>
+<li><strong>Finance (SOX, GDPR, PCI)</strong>: Data residency laws mean EU customer data must stay in the EU. Audit trail requirements need logging you cannot get from cloud APIs.</li>
+<li><strong>Legal</strong>: Attorney-client privilege requires data control. Cloud API = no defensible position.</li>
+<li><strong>Government</strong>: Classified data cannot touch external networks.</li>
+</ul>
+<p>For these cases, the answer is self-hosted or a trusted partner. Clawable’s partner <a href="https://www.autoversio.ai">autoversio.ai</a> provides managed on-premises GPU inference — your data stays within your security perimeter without requiring you to build the infrastructure yourself.</p>
+<hr>
+<h2 id="how-to-choose">How to Choose</h2>
+<p>For any agentic system, work through these questions in order:</p>
+<ol>
+<li><strong>Can the data leave your infrastructure?</strong> → If no, self-hosted or trusted partner only.</li>
+<li><strong>Do you need frontier reasoning?</strong> → If yes, closed-source cloud.</li>
+<li><strong>How many tokens per day?</strong> → High volume shifts the economics toward self-hosted.</li>
+<li><strong>Is latency critical?</strong> → Local models are significantly faster for loop-heavy agents.</li>
+<li><strong>Are you regulated?</strong> → Self-hosted or trusted partner.</li>
+</ol>
+<p>Most systems end up hybrid: a frontier model for complex reasoning, an open-weight model for high-volume or sensitive tasks, local inference for low-latency or private cases.</p>
+<p>The tooling for self-hosting is mature. Ollama for prototyping, vLLM for production throughput, SGLang for maximum parallelism, TRT-LLM for NVIDIA hardware. The choice of tool depends on your volume, hardware, and operational capacity — not on the model.</p>
+<hr>
+<h2 id="the-optimization-craft">The Optimization Craft</h2>
+<p>Finding the right model combination for your agent is, today, <strong>a manual craft</strong>. There is no automated system that reliably evaluates model fitness for a specific agentic task. The agent manager plans for it, chooses, runs tests, monitors outputs, and adjusts.</p>
+<p>This will change. Automated model evaluation — agents benchmarking other agents against production tasks, continuous routing adjustments — is coming. But right now, doing this work carefully produces a meaningfully better, cheaper, and more reliable agent. It is one of the more consequential skills an agentic builder can develop.</p>
+<p>The process is almost always a trade-off across reasoning depth, cost, speed, privacy, and tool calling quality. The V12 versus the efficient engine. The cloud frontier versus the local workhorse. Getting it right requires running models on real tasks, reading real outputs, and deciding with real data.</p>
+<hr>
+<h2 id="what-changes-fast">What Changes Fast</h2>
+<p>Model rankings change every few months. The specific models mentioned here will be outdated. But the dimensions — context window, tool support, cost model, license, latency — are stable evaluation criteria regardless of which models are current.</p>
+<p>The trust principle does not change: <strong>data that cannot leave your infrastructure cannot go through a cloud model</strong>. This is a structural constraint, not a temporary gap.</p>
+<p>Build your system to be model-agnostic from the start. OpenClaw did this. Flowwink did this. SiliconSoap did this. The pattern is consistent: the model is the engine, the agent is the car. Swap the engine when a better one appears — without rebuilding the car.</p>
+<hr>
+<h2 id="summary">Summary</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Question</th><th>Answer determines</th></tr></thead><tbody><tr><td>Can data leave?</td><td>Cloud vs local</td></tr><tr><td>Need frontier reasoning?</td><td>Closed vs open-weight</td></tr><tr><td>How many tokens daily?</td><td>Cost architecture</td></tr><tr><td>Is latency critical?</td><td>Local deployment</td></tr><tr><td>Are you regulated?</td><td>Partner or on-prem</td></tr><tr><td>Does it clear the floor?</td><td>Minimum denominators</td></tr></tbody></table>
+<p>The model you choose today will not be the best model in 12 months. The question is whether your system is built to swap when that happens — and whether it keeps your data exactly where it needs to be.</p>
+<hr>
+<p><em>Next: you’ve chosen your model — now the question is how your agent talks to it. The API format you pick determines how portable your system is when models change. <a href="/builder/08-api-layer">The API Layer →</a></em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/06-claw-ecosystem" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">The Claw Ecosystem</span> </a> <a href="/builder/08-api-layer" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">The API Layer</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>

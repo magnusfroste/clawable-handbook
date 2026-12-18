@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="The agentic coding tool used to write this handbook — how it works under the hood, hidden gems, and why it matters in the broader ecosystem."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/appendix-b-kilo/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="Appendix B: Kilo Code | Clawable"><meta property="og:description" content="The agentic coding tool used to write this handbook — how it works under the hood, hidden gems, and why it matters in the broader ecosystem."><meta property="og:url" content="https://clawable.org/builder/appendix-b-kilo/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The agentic coding tool used to write this handbook — how it works under the hood, hidden gems, and why it matters in the broader ecosystem."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="Appendix B: Kilo Code | Clawable"><meta name="twitter:description" content="The agentic coding tool used to write this handbook — how it works under the hood, hidden gems, and why it matters in the broader ecosystem."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"The agentic coding tool used to write this handbook — how it works under the hood, hidden gems, and why it matters in the broader ecosystem.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Appendix B: Kilo Code","description":"The agentic coding tool used to write this handbook — how it works under the hood, hidden gems, and why it matters in the broader ecosystem.","url":"https://clawable.org/builder/appendix-b-kilo","mainEntityOfPage":"https://clawable.org/builder/appendix-b-kilo","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"Appendix B: Kilo Code","item":"https://clawable.org/builder/appendix-b-kilo"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>Appendix B: Kilo Code | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">appendix-b-kilo</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> Appendix B: Kilo Code </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> The agentic coding tool used to write this handbook — how it works under the hood, hidden gems, and why it matters in the broader ecosystem. </p> <div class="prose prose-invert prose-lg max-w-none"> <blockquote>
+<p><em>Full disclosure: Kilo Code is the agent used to research, write, verify, and maintain every chapter in this handbook. This is written from direct operational experience — not a review.</em></p>
+</blockquote>
+<hr>
+<h2 id="what-kilo-is">What Kilo Is</h2>
+<p><a href="https://kilo.ai">Kilo Code</a> (<a href="https://github.com/kilo-org/kilocode">Kilo-Org/kilocode</a>) is an open-source agentic coding platform — VS Code extension, JetBrains extension, and CLI. As of the April 2026 snapshot used for this handbook, it is one of the most widely used model-agnostic coding agents in production workflows.</p>
+<p>It is built on the same architectural principles discussed throughout this handbook: a ReAct loop, a tool system, a permission model, custom agents, and skills. Understanding how Kilo works is understanding how the agentic control plane works in practice — because you are reading text that was produced by it.</p>
+<hr>
+<h2 id="under-the-hood--the-architecture">Under the Hood — The Architecture</h2>
+<h3 id="the-reasoning-loop">The Reasoning Loop</h3>
+<p>Kilo’s core is a ReAct loop identical in structure to what we described for Claude Code and FlowPilot:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Your message</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ▼</span></span>
+<span class="line"><span>System prompt assembly:</span></span>
+<span class="line"><span>  - Agent instructions (AGENTS.md + .kilo/agent/*.md)</span></span>
+<span class="line"><span>  - Custom rules (kilo.json instructions field)</span></span>
+<span class="line"><span>  - Tool definitions (all permitted tools)</span></span>
+<span class="line"><span>  - Session context</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ▼</span></span>
+<span class="line"><span>LLM call (your chosen model from a large provider catalog)</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ▼</span></span>
+<span class="line"><span>Response: text + tool calls</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      ├── Text only → display to user</span></span>
+<span class="line"><span>      └── Tool calls → execute with permission check</span></span>
+<span class="line"><span>                            │</span></span>
+<span class="line"><span>                            ▼</span></span>
+<span class="line"><span>                      Tool result → back to LLM</span></span>
+<span class="line"><span>                      (loops until no more tool calls)</span></span></code></pre>
+<p><strong>The key difference from most coding assistants:</strong> Kilo is model-agnostic. The same loop runs against Claude Opus 4.6, GPT-5, Gemini 2.5 Pro, DeepSeek, Grok, or any local model via Ollama. The control plane is yours — the model is a pluggable component.</p>
+<h3 id="the-tool-system">The Tool System</h3>
+<p>Kilo has ~20 built-in tools, each with a permission model:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool</th><th>Purpose</th><th>Permission</th></tr></thead><tbody><tr><td><code>Read</code></td><td>Read files</td><td><code>read</code></td></tr><tr><td><code>Edit</code></td><td>Targeted string replacement</td><td><code>edit</code></td></tr><tr><td><code>Write</code></td><td>Write full file</td><td><code>edit</code></td></tr><tr><td><code>Bash</code></td><td>Execute shell commands</td><td><code>bash</code></td></tr><tr><td><code>Glob</code></td><td>Find files by pattern</td><td><code>read</code></td></tr><tr><td><code>Grep</code></td><td>Search file contents</td><td><code>read</code></td></tr><tr><td><code>WebFetch</code></td><td>Fetch URLs</td><td><code>webfetch</code></td></tr><tr><td><code>WebSearch</code></td><td>Web search (Exa AI)</td><td><code>websearch</code></td></tr><tr><td><code>CodeSearch</code></td><td>Search code patterns</td><td><code>codesearch</code></td></tr><tr><td><code>Task</code></td><td>Spawn subagent</td><td><code>task</code></td></tr><tr><td><code>TodoWrite</code></td><td>Manage task list</td><td><code>todowrite</code></td></tr><tr><td><code>Question</code></td><td>Ask user for input</td><td><code>question</code></td></tr><tr><td><code>LSP</code></td><td>Language server integration</td><td><code>lsp</code></td></tr><tr><td><code>Skill</code></td><td>Invoke a skill</td><td><code>skill</code></td></tr></tbody></table>
+<p><strong>The permission model</strong> is the same philosophy as NanoClaw and Flowwink’s scope system — hierarchical, glob-pattern-based, evaluated top-to-bottom:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="jsonc"><code><span class="line"><span style="color:#6A737D">// kilo.json</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "permission"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "bash"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"allow"</span><span style="color:#E1E4E8">,        </span><span style="color:#6A737D">// allow all bash</span></span>
+<span class="line"><span style="color:#79B8FF">    "edit"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "src/**"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"allow"</span><span style="color:#E1E4E8">,    </span><span style="color:#6A737D">// allow edits in src/</span></span>
+<span class="line"><span style="color:#79B8FF">      "*.lock"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"deny"</span><span style="color:#E1E4E8">,     </span><span style="color:#6A737D">// never touch lockfiles</span></span>
+<span class="line"><span style="color:#79B8FF">      "*"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"ask"</span><span style="color:#6A737D">            // ask for everything else</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#79B8FF">    "read"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"ask"</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<hr>
+<h2 id="the-agent-system--kilos-equivalent-of-soulmd">The Agent System — Kilo’s Equivalent of SOUL.md</h2>
+<p>This is where Kilo diverges most interestingly from OpenClaw and Claude Code.</p>
+<h3 id="custom-agents-via-kiloagentmd">Custom Agents via <code>.kilo/agent/*.md</code></h3>
+<p>Every agent is a markdown file with YAML frontmatter:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#85E89D">description</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">When to use this agent</span></span>
+<span class="line"><span style="color:#85E89D">mode</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">primary</span><span style="color:#6A737D">        # primary | subagent | all</span></span>
+<span class="line"><span style="color:#85E89D">model</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">anthropic/claude-opus-4-6</span></span>
+<span class="line"><span style="color:#85E89D">steps</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">25</span><span style="color:#6A737D">            # max iterations</span></span>
+<span class="line"><span style="color:#85E89D">color</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"#FF5733"</span></span>
+<span class="line"><span style="color:#85E89D">permission</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#85E89D">  bash</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">allow</span></span>
+<span class="line"><span style="color:#85E89D">  edit</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#9ECBFF">    "src/**"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">allow</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">You are a senior TypeScript engineer specializing in Supabase Edge Functions.</span></span>
+<span class="line"><span style="color:#E1E4E8">Your job is to write, review, and deploy Deno-based edge functions...</span></span></code></pre>
+<p>This is OpenClaw’s <code>SOUL.md</code> + <code>AGENTS.md</code> combined — but per-agent, version-controlled in the repo, hot-reloadable without restart.</p>
+<p><strong>The <code>mode</code> field</strong> is particularly powerful:</p>
+<ul>
+<li><code>primary</code> → user-selectable main agent</li>
+<li><code>subagent</code> → only callable via <code>Task</code> tool</li>
+<li><code>all</code> → both</li>
+</ul>
+<p>This maps directly to Flowwink’s <code>scope: internal/external/both</code>. The pattern is universal.</p>
+<h3 id="the-orchestrator-pattern">The Orchestrator Pattern</h3>
+<p>Kilo’s <code>Task</code> tool spawns a subagent — a child session with its own context, running the same ReAct loop. The orchestrator assigns work; the subagent executes and returns a summary.</p>
+<p>This is how this handbook was written: an orchestrator agent decomposed large chapters into research tasks, spawned <code>explore</code> and <code>general</code> subagents for parallel work, and assembled results. The same pattern as Claude Code’s <code>Task</code> tool and FlowPilot’s <code>delegate_task</code> built-in.</p>
+<p><strong>A production Kilo config for complex documentation work:</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="jsonc"><code><span class="line"><span style="color:#6A737D">// .kilo/agent/researcher.md</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#E1E4E8">description: Deep research agent — use for verifying facts, searching GitHub, fetching sources</span></span>
+<span class="line"><span style="color:#E1E4E8">mode: subagent</span></span>
+<span class="line"><span style="color:#E1E4E8">hidden: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">model: anthropic/claude-sonnet</span><span style="color:#79B8FF">-4-5</span><span style="color:#6A737D">  // cheaper model for research</span></span>
+<span class="line"><span style="color:#E1E4E8">steps: </span><span style="color:#79B8FF">15</span></span>
+<span class="line"><span style="color:#E1E4E8">permission:</span></span>
+<span class="line"><span style="color:#E1E4E8">  bash: allow</span></span>
+<span class="line"><span style="color:#E1E4E8">  webfetch: allow</span></span>
+<span class="line"><span style="color:#E1E4E8">  websearch: allow</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#E1E4E8">You research claims and return verified findings with sources.</span></span>
+<span class="line"><span style="color:#E1E4E8">Never guess. If you can't verify, say so explicitly.</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="jsonc"><code><span class="line"><span style="color:#6A737D">// .kilo/agent/writer.md</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#E1E4E8">description: Technical writing agent — structured, source-cited prose</span></span>
+<span class="line"><span style="color:#E1E4E8">mode: subagent</span></span>
+<span class="line"><span style="color:#E1E4E8">hidden: </span><span style="color:#79B8FF">true</span></span>
+<span class="line"><span style="color:#E1E4E8">model: anthropic/claude-opus</span><span style="color:#79B8FF">-4-6</span><span style="color:#6A737D">   // best model for writing</span></span>
+<span class="line"><span style="color:#E1E4E8">steps: </span><span style="color:#79B8FF">20</span></span>
+<span class="line"><span style="color:#E1E4E8">permission:</span></span>
+<span class="line"><span style="color:#E1E4E8">  read: allow</span></span>
+<span class="line"><span style="color:#E1E4E8">  edit:</span></span>
+<span class="line"><span style="color:#9ECBFF">    "src/content/**"</span><span style="color:#E1E4E8">: allow</span></span>
+<span class="line"><span style="color:#9ECBFF">    "*"</span><span style="color:#E1E4E8">: deny</span></span>
+<span class="line"><span style="color:#E1E4E8">---</span></span>
+<span class="line"><span style="color:#E1E4E8">You write handbook chapters. Claims must cite source files or verified URLs.</span></span>
+<span class="line"><span style="color:#E1E4E8">OpenClaw architecture claims require source code verification first.</span></span></code></pre>
+<hr>
+<h2 id="hidden-gems--what-most-users-dont-know">Hidden Gems — What Most Users Don’t Know</h2>
+<h3 id="1-agentsmd-is-natively-supported">1. AGENTS.md is natively supported</h3>
+<p>Kilo reads <code>AGENTS.md</code> at project root automatically — the same file OpenClaw uses. If you have an OpenClaw workspace and open it in Kilo, your <code>AGENTS.md</code> rules are immediately active. This is not accidental. The design is intentionally compatible.</p>
+<h3 id="2-fork--branch-from-any-point-in-history">2. <code>/fork</code> — Branch from any point in history</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>/fork</span></span></code></pre>
+<p>Creates a new session branching from the current message. Everything before the fork point is preserved; the new session starts clean from there. This is git branching for conversations — invaluable when you want to try a different approach without losing what worked.</p>
+<h3 id="3-compactionauto--context-management-done-right">3. <code>compaction.auto</code> — Context management done right</h3>
+<p>When the context window fills, Kilo auto-compacts by summarizing old tool outputs and pruning stale content. The summary preserves what matters; the raw tool output is discarded. This is the same mechanism as Flowwink’s <code>SUMMARY_THRESHOLD</code> — manages token spend without losing continuity.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="jsonc"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "compaction"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "auto"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">,   </span><span style="color:#6A737D">// auto-compact when context fills</span></span>
+<span class="line"><span style="color:#79B8FF">    "prune"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#6A737D">   // prune old tool results</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="4-custom-slash-commands-via-kilocommandmd">4. Custom slash commands via <code>.kilo/command/*.md</code></h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">// .kilo/command/verify-chapter.md</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">---</span></span>
+<span class="line"><span style="color:#E1E4E8">description: Verify all claims in a chapter against source code</span></span>
+<span class="line"><span style="color:#E1E4E8">agent: researcher</span></span>
+<span class="line"><span style="color:#E1E4E8">subtask: true</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">---</span></span>
+<span class="line"><span style="color:#E1E4E8">Verify every factual claim in @$1 against the OpenClaw source code</span></span>
+<span class="line"><span style="color:#E1E4E8">at /Users/mafr/Code/github/openclaw. Return a list of:</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> VERIFIED claims with source file:line</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> UNVERIFIABLE claims that need removal</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> INCORRECT claims with corrections</span></span></code></pre>
+<p>Now <code>/verify-chapter src/content/builder/04-openclaw-architecture.md</code> runs a full fact-check as a subtask. This is how the source-code verification in this handbook was done systematically.</p>
+<h3 id="5-skills--the-skillmd-system">5. Skills — The <code>SKILL.md</code> System</h3>
+<p>Kilo uses the exact same <code>SKILL.md</code> format as OpenClaw and NanoClaw:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>.kilo/</span></span>
+<span class="line"><span>  skill/</span></span>
+<span class="line"><span>    verify-openclaw/</span></span>
+<span class="line"><span>      SKILL.md       ← loaded lazily, only when needed</span></span>
+<span class="line"><span>    audit-chapter/</span></span>
+<span class="line"><span>      SKILL.md</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#E1E4E8">// .kilo/skill/verify-openclaw/SKILL.md</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">---</span></span>
+<span class="line"><span style="color:#E1E4E8">name: verify-openclaw</span></span>
+<span class="line"><span style="color:#E1E4E8">description: Verify architectural claims against OpenClaw source code</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">---</span></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Instructions</span></span>
+<span class="line"><span style="color:#E1E4E8">When asked to verify OpenClaw claims:</span></span>
+<span class="line"><span style="color:#FFAB70">1.</span><span style="color:#E1E4E8"> Read the relevant source file directly</span></span>
+<span class="line"><span style="color:#FFAB70">2.</span><span style="color:#E1E4E8"> Confirm or deny the claim with exact line reference</span></span>
+<span class="line"><span style="color:#FFAB70">3.</span><span style="color:#E1E4E8"> If not found, search with grep before concluding false</span></span>
+<span class="line"><span style="color:#E1E4E8">...</span></span></code></pre>
+<p>This is the same pattern from OpenClaw’s ClawHub to NanoClaw’s SKILL.md transforms to Flowwink’s <code>agent_skills</code> table. The format converged because it works.</p>
+<h3 id="6-snapshot-true--git-snapshots-before-destructive-edits">6. <code>snapshot: true</code> — Git snapshots before destructive edits</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="jsonc"><code><span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"snapshot"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> }</span></span></code></pre>
+<p>Before any significant edit, Kilo takes a git snapshot — a lightweight commit that can be restored with <code>/undo</code>. This is the reversibility principle from Singapore’s AIGL governance framework (chapter 14) applied at the tooling level.</p>
+<h3 id="7-the-doom_loop-permission">7. The <code>doom_loop</code> permission</h3>
+<p>There is a permission called <code>doom_loop</code>. It prevents the agent from getting stuck in infinite retry loops. The name is honest. The existence of a dedicated permission for it is more honest.</p>
+<hr>
+<h2 id="the-model-strategy--large-model-catalog-one-interface">The Model Strategy — Large Model Catalog, One Interface</h2>
+<p>Kilo’s model-agnosticism is its most underappreciated feature. The same agent config works with:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="jsonc"><code><span class="line"><span style="color:#6A737D">// Development (fast, cheap)</span></span>
+<span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"model"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"anthropic/claude-sonnet-4-5"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Production (best quality)</span></span>
+<span class="line"><span style="color:#E1E4E8">{ </span><span style="color:#79B8FF">"model"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"anthropic/claude-opus-4-6"</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Private / on-premise (Autoversio-style)</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "provider"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "local"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "options"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">        "baseURL"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"http://localhost:11434/v1"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        "apiKey"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"ollama"</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "model"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"local/llama3.3:70b"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>The Kilo Gateway (<code>kilo.ai/gateway</code>) provides a unified API across all providers — the same LiteLLM proxy pattern described in Appendix A, but managed and with usage tracking built in.</p>
+<p>For this handbook: Claude Opus 4.6 for writing and reasoning, Claude Sonnet 4.5 for research subagents, and the WebSearch tool (powered by Exa AI) for real-time verification.</p>
+<hr>
+<h2 id="how-kilo-compares-to-the-landscape">How Kilo Compares to the Landscape</h2>
+<p>Returning to the control plane comparison from chapter 6:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Aspect</th><th>Kilo Code</th><th>Claude Code</th><th>Cline</th><th>OpenClaw</th></tr></thead><tbody><tr><td>Model-agnostic</td><td>✅ Large provider catalog</td><td>❌ Claude only</td><td>✅</td><td>✅</td></tr><tr><td>Custom agents</td><td>✅ <code>.kilo/agent/*.md</code></td><td>❌</td><td>❌</td><td>✅ <code>SOUL.md</code></td></tr><tr><td>AGENTS.md support</td><td>✅ native</td><td>✅ <code>CLAUDE.md</code></td><td>❌</td><td>✅ native</td></tr><tr><td>Subagent spawning</td><td>✅ <code>Task</code> tool</td><td>✅ <code>Task</code> tool</td><td>❌</td><td>✅ <code>sessions_spawn</code></td></tr><tr><td>Skills system</td><td>✅ <code>SKILL.md</code></td><td>✅ MCP</td><td>❌</td><td>✅ <code>SKILL.md</code></td></tr><tr><td>Permission model</td><td>✅ glob patterns</td><td>✅ 5-layer</td><td>✅ basic</td><td>✅ allowlists</td></tr><tr><td>VS Code extension</td><td>✅</td><td>❌ terminal</td><td>✅</td><td>❌</td></tr><tr><td>CLI</td><td>✅</td><td>✅</td><td>❌</td><td>✅ gateway daemon</td></tr><tr><td>Open source</td><td>✅ MIT</td><td>✅</td><td>✅ MIT</td><td>✅ MIT</td></tr><tr><td>Multi-agent teams</td><td>✅ orchestrator</td><td>✅ Teams/tmux</td><td>❌</td><td>✅ sessions</td></tr><tr><td>Ecosystem size (Apr 2026 snapshot)</td><td>Strong and growing</td><td>—</td><td>Very large</td><td>Very large</td></tr></tbody></table>
+<p><strong>The honest assessment:</strong> Kilo is the most versatile of the VS Code-based agents. The model-agnosticism, the custom agent system, and the SKILL.md compatibility make it more configurable than Claude Code and more production-ready than Cline for complex, long-running tasks.</p>
+<hr>
+<h2 id="the-meta-point">The Meta-Point</h2>
+<p>The fact that an AI coding agent wrote, researched, and verified a handbook about AI coding agents is not a curiosity. It is a worked example of the core thesis.</p>
+<p>Every chapter in this handbook was produced by the same loop:</p>
+<ol>
+<li>Objective set by a human</li>
+<li>Agent reasons, plans, searches, verifies, writes</li>
+<li>Human reviews and calibrates</li>
+<li>Agent iterates</li>
+</ol>
+<p>The agent read source code in <code>/Users/mafr/Code/github/openclaw</code>. It fetched URLs. It searched GitHub. It ran builds. It fixed errors. It tracked todos. It spawned subagents for parallel research.</p>
+<p>The human made decisions about structure, voice, emphasis, and accuracy. The agent handled execution.</p>
+<p>That is the collaboration model described in chapter 12 (Human-in-the-Loop) and chapter 14 (Agent Governance) — not as theory, but as the exact workflow that produced this text.</p>
+<hr>
+<p><em>Kilo Code is available at <a href="https://kilo.ai">kilo.ai</a> and <a href="https://github.com/Kilo-Org/kilocode">github.com/Kilo-Org/kilocode</a>. Open source, MIT licensed. The <code>.kilo/</code> configuration files from this project are available in the repository.</em></p>
+<p><em>Built with Kilo. Verified against source. Honest about what we don’t know.</em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/appendix-a-executive-briefing" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Appendix A: Executive Briefing</span> </a> <a href="/builder/appendix-c-glossary" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Appendix C: Glossary</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>

@@ -1,0 +1,713 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="How agents talk to each other — A2A protocol, authentication, discovery, and symbiosis."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/26-a2a-communication/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="Agent-to-Agent Communication | Clawable"><meta property="og:description" content="How agents talk to each other — A2A protocol, authentication, discovery, and symbiosis."><meta property="og:url" content="https://clawable.org/builder/26-a2a-communication/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="How agents talk to each other — A2A protocol, authentication, discovery, and symbiosis."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="Agent-to-Agent Communication | Clawable"><meta name="twitter:description" content="How agents talk to each other — A2A protocol, authentication, discovery, and symbiosis."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"How agents talk to each other — A2A protocol, authentication, discovery, and symbiosis.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Agent-to-Agent Communication","description":"How agents talk to each other — A2A protocol, authentication, discovery, and symbiosis.","url":"https://clawable.org/builder/26-a2a-communication","mainEntityOfPage":"https://clawable.org/builder/26-a2a-communication","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"Agent-to-Agent Communication","item":"https://clawable.org/builder/26-a2a-communication"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>Agent-to-Agent Communication | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">26-a2a-communication</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> Agent-to-Agent Communication </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> How agents talk to each other — A2A protocol, authentication, discovery, and symbiosis. </p> <div class="prose prose-invert prose-lg max-w-none"> <h2 id="from-reliability-to-federation">From Reliability to Federation</h2>
+<p>The transition from chapter 22 to this chapter is intentional: once a single agent is reliable, the next bottleneck is coordination.</p>
+<p>A lone agent can run a business workflow. A network of agents can split roles, cross-check each other, and scale specialization without losing control. That is federation in practice.</p>
+<p>OpenClaw proved the personal pattern (one agent with identity and memory). Flowwink extends it into business coordination where agents delegate, audit, and report across boundaries.</p>
+<hr>
+<h2 id="three-channel-architecture">Three-Channel Architecture</h2>
+<p>FlowWink exposes capabilities through three complementary channels — each serving different audiences and use cases:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Channel</th><th>Purpose</th><th>Auth</th><th>Transport</th></tr></thead><tbody><tr><td><strong>Skills</strong></td><td>FlowPilot autonomy — agent reasons and executes</td><td>Service role JWT</td><td>Edge Function (<code>agent-execute</code>)</td></tr><tr><td><strong>A2A</strong></td><td>Peer-to-peer agent collaboration (e.g., OpenClaw)</td><td>Bearer token (hashed)</td><td>JSON-RPC via <code>a2a-ingest</code></td></tr><tr><td><strong>MCP</strong></td><td>External AI clients (Cursor, Claude Desktop)</td><td>API Key (SHA-256 hashed)</td><td>Streamable HTTP via <code>mcp-server</code></td></tr></tbody></table>
+<h3 id="channel-comparison">Channel Comparison</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Approach</th><th>Scope</th><th>Best For</th></tr></thead><tbody><tr><td><strong>OpenClaw Sessions</strong></td><td>Intra-process: agents within one OpenClaw instance</td><td>Sub-agent spawning, session coordination</td></tr><tr><td><strong>Google A2A Protocol</strong></td><td>Inter-organization: standardized discovery + task delegation</td><td>Cross-company agent federation</td></tr><tr><td><strong>Flowwink A2A</strong></td><td>Inter-tenant: FlowPilot agents via Supabase Edge Functions</td><td>Multi-tenant business collaboration</td></tr><tr><td><strong>MCP (Model Context Protocol)</strong></td><td>External AI clients</td><td>Cursor, Claude Desktop, IDE integration</td></tr></tbody></table>
+<p>OpenClaw’s session tools handle coordination within a single instance. Google’s A2A protocol standardizes cross-organizational agent communication. Flowwink’s A2A enables multi-tenant business scenarios. <strong>MCP</strong> is the newest channel — exposing FlowPilot skills to external AI clients via the Model Context Protocol (Streamable HTTP transport, API key authentication).</p>
+<h3 id="a2a-and-mcp-different-layers-not-rivals">A2A and MCP: Different Layers, Not Rivals</h3>
+<p>A common misconception in 2026 discussions is that teams must choose between A2A and MCP. In production systems, they solve different problems:</p>
+<ul>
+<li><strong>MCP</strong> gives an agent tools, data, and operations (agent-to-system)</li>
+<li><strong>A2A</strong> gives an agent peers, delegation, and coordination (agent-to-agent)</li>
+</ul>
+<p>In Flowwink’s QA architecture, both are required:</p>
+<ul>
+<li>FlowPilot uses <strong>A2A</strong> to dispatch audit assignments to OpenClaw</li>
+<li>OpenClaw uses <strong>MCP</strong> to inspect platform state and submit findings</li>
+</ul>
+<p>The practical rule: if one agent needs to operate a system, start with MCP. If multiple agents need to coordinate work, add A2A on top.</p>
+<hr>
+<h2 id="flowwinks-a2a-implementation">Flowwink’s A2A Implementation</h2>
+<p>Flowwink implements agent-to-agent communication for multi-tenant scenarios — one FlowPilot agent talking to another company’s agent, or to a specialist agent. This is <strong>Flowwink’s own design</strong>, inspired by but distinct from both OpenClaw’s session tools and Google’s A2A protocol.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>FlowPilot (Operator)</span></span>
+<span class="line"><span>       │</span></span>
+<span class="line"><span>       │ "Analyze the SEO health of our pricing page"</span></span>
+<span class="line"><span>       │</span></span>
+<span class="line"><span>       ▼</span></span>
+<span class="line"><span>OpenClaw (Specialist)</span></span>
+<span class="line"><span>       │</span></span>
+<span class="line"><span>       │ { findings: [...], recommendations: [...] }</span></span>
+<span class="line"><span>       │</span></span>
+<span class="line"><span>       ▼</span></span>
+<span class="line"><span>FlowPilot receives results → acts on them</span></span></code></pre>
+<h3 id="the--command-system">The @-Command System</h3>
+<p>FlowPilot uses a single <code>UnifiedChat</code> component for both admin and visitor scopes. The only difference is the <code>scope</code> prop (<code>admin</code> vs <code>visitor</code>), which determines available skills and UI features.</p>
+<p><strong>@-Command System</strong> — Typing <code>@</code> in the chat input opens a floating command palette (similar to Claude’s <code>/</code> commands):</p>
+<ul>
+<li>Commands are <strong>auto-generated from <code>agent_skills</code></strong> in the database</li>
+<li>Admin scope sees all internal + both-scoped skills</li>
+<li>Visitor scope sees external + both-scoped skills</li>
+<li>Built-in commands: <code>@help</code>, <code>@objectives</code>, <code>@activity</code>, <code>@migrate</code></li>
+<li>Selecting a command prefixes the message: <code>@blog Write about AI trends</code></li>
+</ul>
+<p><strong>Key files:</strong></p>
+<ul>
+<li><code>src/components/chat/UnifiedChat.tsx</code> — Single chat component for both scopes</li>
+<li><code>src/components/chat/UnifiedChatInput.tsx</code> — Input with @-detection</li>
+<li><code>src/components/chat/CommandPalette.tsx</code> — Floating skill command menu</li>
+<li><code>src/pages/admin/CopilotPage.tsx</code> — Admin page using <code>UnifiedChat scope="admin"</code></li>
+<li><code>src/components/chat/ChatConversation.tsx</code> — Thin wrapper using <code>UnifiedChat scope="visitor"</code></li>
+</ul>
+<p><strong>A2A readiness:</strong> Future agent-to-agent communication uses the same pattern — <code>@a2a:agent-name message</code>.</p>
+<h3 id="mode-1-structured-skill-execution">Mode 1: Structured (Skill Execution)</h3>
+<p>Deterministic, schema-bound, machine-to-machine:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Client → { skill: "get_quote", arguments: { product: "flashlight", qty: 1000 } }</span></span>
+<span class="line"><span>Server → { price_cents: 4500, currency: "SEK", lead_days: 14 }</span></span></code></pre>
+<p><strong>When to use:</strong> Known capabilities, repeatable operations, data exchange.</p>
+<h3 id="mode-2-conversational-chat">Mode 2: Conversational (Chat)</h3>
+<p>Flexible, natural language, LLM-mediated:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Client → { text: "Can you deliver 1000 branded flashlights in 2 weeks?" }</span></span>
+<span class="line"><span>Server → { result: "Yes. 1000 units, 2-week lead time, 45,000 SEK ex VAT." }</span></span></code></pre>
+<p><strong>When to use:</strong> Exploratory questions, unknown capabilities, nuanced requests.</p>
+<hr>
+<h2 id="the-architecture">The Architecture</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│                  FlowPilot (Operator)            │</span></span>
+<span class="line"><span>│                                                  │</span></span>
+<span class="line"><span>│  agent-reason → agent-execute → skill handler    │</span></span>
+<span class="line"><span>│                        │                         │</span></span>
+<span class="line"><span>│              ┌─────────┴──────────┐              │</span></span>
+<span class="line"><span>│              │    a2a: handler    │              │</span></span>
+<span class="line"><span>│              └─────────┬──────────┘              │</span></span>
+<span class="line"><span>│                        │                         │</span></span>
+<span class="line"><span>│         ┌──────────────┼──────────────┐          │</span></span>
+<span class="line"><span>│         ▼              ▼              ▼          │</span></span>
+<span class="line"><span>│   a2a-outbound   a2a-ingest    a2a-chat         │</span></span>
+<span class="line"><span>│   (we call out)  (peers call)  (free-text)      │</span></span>
+<span class="line"><span>│         │              │              │          │</span></span>
+<span class="line"><span>└─────────┼──────────────┼──────────────┼──────────┘</span></span>
+<span class="line"><span>          ▼              ▼              ▼</span></span>
+<span class="line"><span>    ┌──────────┐  ┌──────────┐  ┌──────────┐</span></span>
+<span class="line"><span>    │ Peer A   │  │ Peer B   │  │ Peer C   │</span></span>
+<span class="line"><span>    │(OpenClaw)│  │(Supplier)│  │(Partner) │</span></span>
+<span class="line"><span>    └──────────┘  └──────────┘  └──────────┘</span></span></code></pre>
+<h2 id="flowwinks-a2a-architecture">Flowwink’s A2A Architecture</h2>
+<h3 id="five-edge-functions">Five Edge Functions</h3>
+<p>These are <strong>Supabase Edge Functions</strong> — Flowwink’s own implementation:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Function</th><th>Direction</th><th>Purpose</th></tr></thead><tbody><tr><td><code>agent-card</code></td><td>Inbound (GET)</td><td>Publishes Agent Card — who we are, what skills we expose</td></tr><tr><td><code>a2a-ingest</code></td><td>Inbound (POST)</td><td>Gateway — authenticates peer, routes to skill or chat</td></tr><tr><td><code>a2a-chat</code></td><td>Inbound (internal)</td><td>Handles conversational messages through LLM</td></tr><tr><td><code>a2a-outbound</code></td><td>Outbound (POST)</td><td>Calls external peers — auto-detects their protocol</td></tr><tr><td><code>a2a-discover</code></td><td>Outbound (GET)</td><td>Fetches and parses remote Agent Cards</td></tr></tbody></table>
+<hr>
+<h2 id="authentication">Authentication</h2>
+<p>Flowwink’s A2A uses bearer token authentication via Supabase Edge Functions:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Inbound (peers calling us):</span></span>
+<span class="line"><span>  Peer → Authorization: Bearer &#x3C;token></span></span>
+<span class="line"><span>  a2a-ingest → SHA-256(token) → lookup in a2a_peers.inbound_token_hash</span></span>
+<span class="line"><span>  Match + status=active → proceed</span></span>
+<span class="line"><span>  No match → 403</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Outbound (us calling peers):</span></span>
+<span class="line"><span>  a2a-outbound → lookup peer in a2a_peers</span></span>
+<span class="line"><span>  Authorization: Bearer &#x3C;peer.outbound_token></span></span>
+<span class="line"><span>  POST to peer.url + endpoint</span></span></code></pre>
+<hr>
+<h2 id="agent-card-discovery">Agent Card (Discovery)</h2>
+<p>Each Flowwink agent publishes an Agent Card describing its capabilities. This follows patterns from Google’s A2A protocol but is implemented as Flowwink’s own Supabase Edge Function:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "protocolVersion"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"0.3.0"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"FlowPilot"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "description"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Autonomous CMS operator for FlowWink"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "url"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"https://.../functions/v1/a2a-ingest"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "capabilities"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"streaming"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#79B8FF">  "skills"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">"id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"manage_blog_posts"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"manage_blog_posts"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"tags"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"content"</span><span style="color:#E1E4E8">] },</span></span>
+<span class="line"><span style="color:#E1E4E8">    { </span><span style="color:#79B8FF">"id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"qualify_lead"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"qualify_lead"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"tags"</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">"crm"</span><span style="color:#E1E4E8">] }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#79B8FF">  "security"</span><span style="color:#E1E4E8">: [{ </span><span style="color:#79B8FF">"bearer"</span><span style="color:#E1E4E8">: [] }]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>Skills are loaded dynamically from <code>agent_skills</code> where <code>scope = 'external'</code> or <code>'both'</code>. Only public-facing skills are exposed to peers.</p>
+<hr>
+<h2 id="the-symbiosis-model">The Symbiosis Model</h2>
+<p>The most powerful A2A pattern is symbiosis — two agents that make each other better:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│                    SYMBIOSIS LOOP                            │</span></span>
+<span class="line"><span>│                                                             │</span></span>
+<span class="line"><span>│  OpenClaw (Architect)          FlowPilot (Operator)         │</span></span>
+<span class="line"><span>│  ┌──────────────┐              ┌──────────────┐             │</span></span>
+<span class="line"><span>│  │ Reads source │──versions──►│ Bootstrap    │             │</span></span>
+<span class="line"><span>│  │ code + docs  │              │ seeds skills │             │</span></span>
+<span class="line"><span>│  │              │◄──findings───│ reflects     │             │</span></span>
+<span class="line"><span>│  │ Reviews      │              │ learns       │             │</span></span>
+<span class="line"><span>│  └──────────────┘              └──────────────┘             │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────────────┘</span></span></code></pre>
+<p>One agent is the “architect” (reviews, audits, tests). The other is the “operator” (executes, manages, learns). They share findings and improve each other.</p>
+<hr>
+<h2 id="dual-channel-communication">Dual-Channel Communication</h2>
+<p>Flowwink supports two communication channels between agents:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Channel</th><th>Format</th><th>Best For</th></tr></thead><tbody><tr><td><strong>OpenResponses</strong></td><td>OpenAI Responses API</td><td>QA testing, code audits, site browsing</td></tr><tr><td><strong>Flowwink A2A</strong></td><td>JSON-RPC 2.0 (custom)</td><td>Natural language chat, sharing findings</td></tr></tbody></table>
+<p>The channel is selected automatically based on the skill’s <code>handler</code> prefix:</p>
+<ul>
+<li><code>responses:openclaw</code> → OpenResponses channel</li>
+<li><code>a2a:openclaw</code> → Flowwink A2A protocol channel</li>
+</ul>
+<hr>
+<h2 id="structured-responses--the-caller-defines-the-contract">Structured Responses — The Caller Defines the Contract</h2>
+<p>One of the most important design decisions in Flowwink’s A2A implementation is <code>responseSchema</code>. The calling agent can specify the exact structure it expects back — and the receiving agent’s LLM does its best to comply.</p>
+<p>This is verified in <code>a2a-ingest/index.ts</code> (lines 158-161, 221-223) and documented in <code>A2A-COMMUNICATION-MODEL.md</code>:</p>
+<blockquote>
+<p><em>“The caller defines the game. The responder plays or declines.”</em></p>
+</blockquote>
+<h3 id="three-ways-to-request-structured-data">Three Ways to Request Structured Data</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Strategy</th><th>Format</th><th>Reliability</th><th>When to use</th></tr></thead><tbody><tr><td><strong><code>skill:</code> prefix</strong></td><td><code>skill:qualify_lead { "company": "Acme" }</code></td><td>High — deterministic skill router</td><td>Known capability, repeatable</td></tr><tr><td><strong>DataPart</strong></td><td><code>{ type: "data", data: { skill: "x", arguments: {...} } }</code></td><td>High — machine-to-machine</td><td>Structured JSON-RPC calls</td></tr><tr><td><strong><code>responseSchema</code></strong></td><td><code>{ text: "...", responseSchema: { price: "number", available: "boolean" } }</code></td><td>Best-effort — LLM follows schema</td><td>Exploratory, conversational</td></tr></tbody></table>
+<h3 id="how-responseschema-flows-through-the-system">How responseSchema flows through the system</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>OpenClaw calls a2a-ingest:</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  "jsonrpc": "2.0",</span></span>
+<span class="line"><span>  "method": "message/send",</span></span>
+<span class="line"><span>  "params": {</span></span>
+<span class="line"><span>    "message": { "parts": [{ "type": "text", "text": "Site health report?" }] },</span></span>
+<span class="line"><span>    "responseSchema": {</span></span>
+<span class="line"><span>      "pages": "number",</span></span>
+<span class="line"><span>      "leads_7d": "number",</span></span>
+<span class="line"><span>      "issues": "string[]",</span></span>
+<span class="line"><span>      "health_score": "number"</span></span>
+<span class="line"><span>    }</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>}</span></span>
+<span class="line"><span>        │</span></span>
+<span class="line"><span>        ▼</span></span>
+<span class="line"><span>a2a-ingest extracts responseSchema → injects into args</span></span>
+<span class="line"><span>        │</span></span>
+<span class="line"><span>        ▼</span></span>
+<span class="line"><span>agent-execute passes responseSchema to skill handler</span></span>
+<span class="line"><span>        │</span></span>
+<span class="line"><span>        ▼</span></span>
+<span class="line"><span>FlowPilot's LLM structures its response to match</span></span>
+<span class="line"><span>        │</span></span>
+<span class="line"><span>        ▼</span></span>
+<span class="line"><span>OpenClaw receives:</span></span>
+<span class="line"><span>{</span></span>
+<span class="line"><span>  "pages": 12, "leads_7d": 34,</span></span>
+<span class="line"><span>  "issues": ["Missing meta on /about"],</span></span>
+<span class="line"><span>  "health_score": 87</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p><strong>The practical limit:</strong> <code>responseSchema</code> is a <em>suggestion</em> for chat mode. If the LLM ignores it, use <code>skill:</code> prefix for guaranteed structured output. The troubleshooting note in the source is explicit: <em>“Free-text responses instead of JSON → Use <code>skill:</code> prefix for structured calls.”</em></p>
+<hr>
+<h2 id="mcp--model-context-protocol-universal-channel">MCP — Model Context Protocol (Universal Channel)</h2>
+<p><strong>MCP</strong> is Flowwink’s third channel — designed for external AI clients rather than agent-to-agent communication. It exposes FlowPilot skills to tools like Cursor, Claude Desktop, and other MCP-compatible clients.</p>
+<h3 id="how-mcp-differs-from-a2a">How MCP Differs from A2A</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th>A2A</th><th>MCP</th></tr></thead><tbody><tr><td><strong>Audience</strong></td><td>Other agents</td><td>AI clients (Cursor, Claude Desktop)</td></tr><tr><td><strong>Protocol</strong></td><td>JSON-RPC 2.0</td><td>Model Context Protocol</td></tr><tr><td><strong>Transport</strong></td><td>HTTP POST</td><td>Streamable HTTP</td></tr><tr><td><strong>Auth</strong></td><td>Bearer token (hashed)</td><td>API Key (SHA-256 hashed)</td></tr><tr><td><strong>Discovery</strong></td><td>Agent Card</td><td>Dynamic tool exposure</td></tr></tbody></table>
+<h3 id="mcp-configuration">MCP Configuration</h3>
+<p><strong>Server endpoint:</strong> <code>https://&#x3C;project>.supabase.co/functions/v1/mcp-server</code></p>
+<p>The MCP server dynamically exposes skills where <code>mcp_exposed = true</code> in the <code>agent_skills</code> table. Admin controls which skills are public via the Engine Room UI (shield toggle).</p>
+<p><strong>Cursor / Claude Desktop configuration:</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "mcpServers"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "flowwink"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "transport"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"streamable-http"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "url"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"https://&#x3C;project-ref>.supabase.co/functions/v1/mcp-server"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "headers"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">        "Authorization"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Bearer fwk_&#x3C;your-api-key>"</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><strong>Key distinction:</strong> While A2A is for agent-to-agent collaboration, MCP is for human-to-agent collaboration through external AI tools. Both use the same skill engine underneath — the channel just changes who can invoke it.</p>
+<hr>
+<h2 id="the-agentic-web--a-vision">The Agentic Web — A Vision</h2>
+<p><em>This is not science fiction. Every technical primitive described below exists today.</em></p>
+<hr>
+<p>Picture a Thursday morning in 2027. A procurement manager at a mid-sized manufacturing company in Gothenburg needs 4,000 units of a specialized industrial component. She doesn’t open a browser. She doesn’t call a supplier. She opens her company’s FlowPilot interface and types:</p>
+<p><em>“We need 4,000 units of DIN rail terminal blocks, 2.5mm², grey, by April 28. Get me three competitive offers.”</em></p>
+<p>FlowPilot acknowledges the objective and begins.</p>
+<hr>
+<h3 id="0742--the-buyer-agent-posts-requirements">07:42 — The Buyer Agent Posts Requirements</h3>
+<p>FlowPilot creates a structured procurement request and publishes it to the company’s <code>signal-ingest</code> endpoint — visible to any registered supplier agent:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"procurement_request"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "ref"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"PR-2027-0847"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "product"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"DIN rail terminal block"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "spec"</span><span style="color:#E1E4E8">: { </span><span style="color:#79B8FF">"size"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2.5mm²"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"color"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"grey"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"standard"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"IEC 60947-7-1"</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#79B8FF">  "quantity"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4000</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "currency"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"SEK"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "delivery_required_by"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2027-04-28"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "responseSchema"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "unit_price_sek"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"number"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "total_price_sek"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"number"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "delivery_date"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"string"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "moq"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"number"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "validity_days"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"number"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"quoted | declined | pending_review"</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>Forty-three supplier agents have registered as potential partners. They all receive the signal simultaneously.</p>
+<hr>
+<h3 id="074203--the-responses-begin">07:42:03 — The Responses Begin</h3>
+<p><strong>Supplier A — Phoenix Components, Hamburg</strong>
+Their agent checks real-time stock, runs a pricing calculation, and responds in 3 seconds:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "unit_price_sek"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4.20</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "total_price_sek"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16800</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "delivery_date"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2027-04-24"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "moq"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">500</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "validity_days"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">14</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"quoted"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><strong>Supplier B — NordElec, Stockholm</strong>
+Their agent checks inventory. Stock is low. They decline immediately:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"declined"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "reason"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Insufficient stock. Currently 1,200 units available."</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><strong>Supplier C — Weidmüller distributor, Malmö</strong>
+Their agent finds a pricing match but the order value exceeds their autonomous approval limit. They invoke their own Human-in-the-Loop:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"pending_review"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "estimated_response_by"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2027-04-03T14:00:00Z"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "preliminary_price_range"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"4.10–4.35 SEK/unit"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "note"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Order value requires sales manager approval. Response guaranteed within 6 hours."</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><strong>Supplier D — 18 others</strong>
+Seventeen agents respond as <code>declined</code> within 10 seconds — wrong spec, wrong geography, minimum order too high. One responds with a counter-offer: same spec, 4,200 SEK/unit, but delivery April 30 — two days late.</p>
+<hr>
+<h3 id="0743--flowpilot-compiles-and-reasons">07:43 — FlowPilot Compiles and Reasons</h3>
+<p>Seven minutes after the manager typed her request, FlowPilot has:</p>
+<ul>
+<li>Received 43 responses</li>
+<li>Filtered to spec-compliant offers: 4</li>
+<li>Ranked by price × delivery reliability score</li>
+<li>Identified one pending HIL at Supplier C with a 6-hour SLA</li>
+</ul>
+<p>It presents a summary in the admin interface:</p>
+<blockquote>
+<p><strong>3 qualified offers received. 1 pending review (ETA 14:00). Recommend: Supplier A at 16,800 SEK with April 24 delivery — 4 days margin. Shall I request formal order confirmation?</strong></p>
+</blockquote>
+<p>The procurement manager reads it. Types: <em>“Yes — go ahead with Supplier A. And follow up with Supplier C when their review is done.”</em></p>
+<hr>
+<h3 id="1407--supplier-cs-human-approves">14:07 — Supplier C’s Human Approves</h3>
+<p>The sales manager at the Malmö distributor reviews the offer. Approves. Their FlowPilot sends:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "status"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"quoted"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "unit_price_sek"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4.15</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "total_price_sek"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">16600</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "delivery_date"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2027-04-26"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "validity_days"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">7</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>FlowPilot receives it, logs it in the procurement history, and sends the manager a notification:</p>
+<blockquote>
+<p><strong>Supplier C responded at 14:07 — 16,600 SEK, April 26 delivery. 200 SEK cheaper than Supplier A, 2 days later. Order already confirmed with Supplier A. Archive this offer?</strong></p>
+</blockquote>
+<p>The manager doesn’t need to respond. She has the full audit trail. The agent managed the process. She made two decisions in three minutes.</p>
+<hr>
+<h3 id="what-just-happened--the-technical-reality">What Just Happened — The Technical Reality</h3>
+<p>This scenario uses exactly the infrastructure described in this handbook:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Step</th><th>Technology</th></tr></thead><tbody><tr><td>Buyer publishes requirements</td><td><code>signal-ingest</code> endpoint + <code>responseSchema</code></td></tr><tr><td>Supplier agents receive</td><td><code>agent_automations</code> event trigger</td></tr><tr><td>Structured responses</td><td>A2A v0.3.0 JSON-RPC with <code>responseSchema</code></td></tr><tr><td>Stock check (Supplier A)</td><td><code>db:</code> skill handler → internal ERP query</td></tr><tr><td>Instant decline (Supplier B)</td><td>Agent reasoning → <code>declined</code> status</td></tr><tr><td>HIL approval (Supplier C)</td><td><code>requires_approval: true</code> → <code>pending_review</code></td></tr><tr><td>Buyer agent compiles</td><td><code>agent-reason</code> ReAct loop</td></tr><tr><td>Audit trail</td><td><code>a2a_activity</code> log — every interaction stored</td></tr></tbody></table>
+<p>No central portal. No procurement platform subscription. No phone calls. Forty-three agents contacted, evaluated, and responded in under 60 seconds. One human made two decisions in three minutes.</p>
+<hr>
+<h3 id="why-this-wasnt-possible-before">Why This Wasn’t Possible Before</h3>
+<p>EDI — Electronic Data Interchange — has existed since the 1970s. Structured business messages between computer systems are not new. APIs have existed since the early 2000s. And yet procurement still looks like it did decades ago: portals, emails, spreadsheets, phone calls.</p>
+<p>The difference is not the technology for sending structured data. The difference is <strong>what sits at each end of the wire.</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Capability</th><th>Without agentic AI</th><th>With agentic AI</th></tr></thead><tbody><tr><td><strong>Interpret intent</strong></td><td>Manager must fill in the right fields in the right portal</td><td>”We need 4,000 DIN rail clamps by April 28” → agent understands and acts</td></tr><tr><td><strong>Autonomous initiative</strong></td><td>System waits to be triggered step by step</td><td>Agent decides <em>how</em> to solve the objective</td></tr><tr><td><strong>Handle unexpected states</strong></td><td>Requires pre-programmed fallback rules</td><td>Agent understands <code>"pending_review"</code> as a legitimate state and schedules follow-up</td></tr><tr><td><strong>Zero integration cost</strong></td><td>EDI requires months of pairwise integration per supplier</td><td>New supplier exposes an Agent Card — the agent reads it and knows what to ask</td></tr><tr><td><strong>Flexible schemas</strong></td><td>EDI requires strictly pre-agreed message formats</td><td><code>responseSchema</code> is a <em>suggestion</em> — supplier’s LLM does its best to comply</td></tr></tbody></table>
+<p>The decisive step is that <strong>a central portal is no longer required</strong>. No third-party platform owning the relationship. No integration team mapping EDI schemas. Just two Agent Cards, a bearer token, and a shared JSON-RPC format.</p>
+<p><code>responseSchema</code> is the key primitive. It lets an agent that has never met another agent say: <em>“I don’t know exactly how you respond, but here’s the structure I need — do your best.”</em> And the other agent, driven by an LLM with genuine generalization capability, can actually follow it.</p>
+<p>That is what EDI could never do. That is what agentic AI makes possible.</p>
+<h3 id="why-this-matters-beyond-procurement">Why This Matters Beyond Procurement</h3>
+<p>The procurement scenario is illustrative but the pattern generalizes to everything that currently requires centralized intermediaries:</p>
+<ul>
+<li><strong>Recruitment</strong>: Company agent posts requirements → candidate agents respond with fit scores and availability → recruiters review shortlist</li>
+<li><strong>Real estate</strong>: Buyer agent broadcasts criteria → listing agents respond with matches → viewing scheduled by agents</li>
+<li><strong>Logistics</strong>: Shipper agent broadcasts route → carrier agents bid → optimal carrier selected</li>
+<li><strong>Legal</strong>: Company agent requests contract review → law firm agents respond with capacity and rate → engagement confirmed</li>
+</ul>
+<p>Every market that currently requires a directory, a portal, a broker, or a platform is a candidate for disintermediation by A2A agent networks.</p>
+<p>The web became decentralized with HTTP. Commerce became decentralized with APIs. The next layer — <strong>negotiation, qualification, and commitment</strong> — is about to become decentralized with A2A.</p>
+<p>The <code>responseSchema</code> field is a small technical detail. But it encodes a large philosophy: <strong>agents that can speak a common structured language can transact without humans in the middle.</strong> The humans set the objectives. The agents handle the market.</p>
+<hr>
+<h2 id="adding-a-new-peer">Adding a New Peer</h2>
+<p>The process is simple and requires no code changes — register in the <code>a2a_peers</code> table:</p>
+<ol>
+<li>Register in <code>a2a_peers</code> with <code>name</code>, <code>url</code>, <code>outbound_token</code></li>
+<li>Generate an inbound token, hash it, store in <code>inbound_token_hash</code></li>
+<li>Set <code>capabilities</code>: <code>{ "protocol": "jsonrpc", "endpoint": "/a2a/ingest" }</code></li>
+<li>Set <code>status: "active"</code></li>
+</ol>
+<p>The peer can now call us and we can call them.</p>
+<hr>
+<h2 id="building-a2a-ready-agents-best-practices">Building A2A-Ready Agents: Best Practices</h2>
+<p>The vision is compelling. The implementation has sharp edges. Here are the patterns that matter when you’re actually building A2A integrations:</p>
+<h3 id="1-error-handling-between-agents">1. Error Handling Between Agents</h3>
+<p>Agents go down. Networks fail. LLMs hallucinate. Your A2A integration must handle all three:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Call peer agent</span></span>
+<span class="line"><span>  │</span></span>
+<span class="line"><span>  ├── HTTP error (5xx, timeout) → retry with exponential backoff (max 3 attempts)</span></span>
+<span class="line"><span>  ├── HTTP 403/401 → token expired or revoked → log, alert admin, do NOT retry</span></span>
+<span class="line"><span>  ├── HTTP 200 but response doesn't match responseSchema → treat as best-effort, extract what you can</span></span>
+<span class="line"><span>  └── HTTP 200, valid response → process normally</span></span></code></pre>
+<p><strong>The key rule:</strong> never let a peer agent’s failure crash your own agent’s reasoning loop. Wrap every outbound A2A call in a try/catch that returns a graceful degradation message to your agent’s LLM: <em>“Peer agent unavailable. Proceeding without external input.”</em></p>
+<h3 id="2-timeouts-and-slas">2. Timeouts and SLAs</h3>
+<p>Set explicit timeouts on every A2A call. An agent that waits indefinitely for a peer response will consume tokens and block its own heartbeat cycle.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Call type</th><th>Recommended timeout</th><th>Why</th></tr></thead><tbody><tr><td>Structured skill call</td><td>30s</td><td>Deterministic — should be fast</td></tr><tr><td>Conversational chat</td><td>60s</td><td>LLM reasoning takes time</td></tr><tr><td>Complex task (QA audit)</td><td>120s</td><td>Agent may browse, reason, iterate</td></tr></tbody></table>
+<p>If a peer responds with <code>"status": "pending_review"</code> (human-in-the-loop on their side), log the pending state and schedule a follow-up check — don’t poll.</p>
+<h3 id="3-schema-versioning">3. Schema Versioning</h3>
+<p><code>responseSchema</code> is a suggestion, not a contract. But your code that <em>parses</em> the response needs to be defensive:</p>
+<ul>
+<li><strong>Always validate</strong> the response against the expected schema before using it</li>
+<li><strong>Use optional fields</strong> — if a peer adds a field you didn’t ask for, ignore it</li>
+<li><strong>Version your schemas</strong> — when you change what you ask for, bump a version field so peers can distinguish old vs new requests</li>
+<li><strong>Degrade gracefully</strong> — if the peer returns free text instead of JSON, log the raw response and present it to the admin rather than crashing</li>
+</ul>
+<h3 id="4-trust-and-authentication">4. Trust and Authentication</h3>
+<p>Bearer tokens are the minimum. For production A2A networks:</p>
+<ul>
+<li><strong>Rotate tokens</strong> on a schedule (90 days minimum). Store hashes, not plaintext</li>
+<li><strong>Verify Agent Cards</strong> — before trusting a peer, fetch and validate their Agent Card. Check that the skills they claim match what they actually respond to</li>
+<li><strong>Log everything</strong> — every inbound and outbound A2A call should be logged with timestamp, peer identity, payload hash, and response status. This is your audit trail</li>
+<li><strong>Allowlist, don’t blocklist</strong> — only communicate with explicitly registered peers. Never auto-discover and auto-trust</li>
+</ul>
+<h3 id="5-idempotency">5. Idempotency</h3>
+<p>A2A calls can be retried (network glitch, timeout, unclear response). Design your skill handlers to be idempotent:</p>
+<ul>
+<li>Include a unique <code>request_id</code> in every A2A call</li>
+<li>On the receiving side, check if a request with that ID was already processed</li>
+<li>If yes, return the cached response — don’t execute the skill again</li>
+</ul>
+<p>This matters most for skills that have side effects: creating records, sending emails, modifying state.</p>
+<h3 id="6-testing-a2a-integrations">6. Testing A2A Integrations</h3>
+<p>You cannot test A2A by hoping it works in production. Build a testing discipline:</p>
+<ul>
+<li><strong>Mock peers</strong> for unit tests — a simple HTTP server that returns predefined responses</li>
+<li><strong>Contract tests</strong> — verify that your Agent Card accurately describes your skills (what you claim to expose is what you actually handle)</li>
+<li><strong>Chaos testing</strong> — what happens when a peer returns garbage? Times out? Returns HTTP 500? Your agent should handle all three without breaking its own loop</li>
+<li><strong>End-to-end</strong> — run two actual agents in a test environment and verify a full cycle: call → reason → respond → parse</li>
+</ul>
+<hr>
+<h2 id="from-vision-to-reality-what-enterprise-a2a-still-needs">From Vision to Reality: What Enterprise A2A Still Needs</h2>
+<p>The procurement scenario earlier in this chapter is built on real primitives. But moving from “two agents exchanging JSON” to “enterprise procurement via A2A” requires solving problems that don’t yet have standard answers:</p>
+<h3 id="standards-and-interoperability">Standards and Interoperability</h3>
+<ul>
+<li><strong>Google A2A v0.3.0</strong> defines Agent Cards, task lifecycle (submitted → working → completed/failed), JSON-RPC messaging, and streaming support. It is the closest thing to a standard, but adoption is early and the spec is still evolving</li>
+<li><strong>No universal Agent Card directory</strong> exists. In the procurement scenario, 43 suppliers had pre-registered. In the real world, agent discovery at scale needs something like DNS for agents — and that infrastructure doesn’t exist yet</li>
+<li><strong>Schema negotiation</strong> is unsolved. <code>responseSchema</code> works for simple cases. For complex B2B transactions (purchase orders, invoices, delivery schedules), industry-specific schemas like OASIS UBL or EDIFACT will need A2A bindings</li>
+</ul>
+<h3 id="compliance-and-audit">Compliance and Audit</h3>
+<ul>
+<li><strong>Public procurement</strong> in the EU requires audit trails, equal treatment of bidders, and documented evaluation criteria. An A2A procurement system must produce a compliance-ready audit log — not just <code>agent_activity</code> entries but structured records that satisfy procurement law</li>
+<li><strong>GDPR</strong> — when agents exchange data about contacts, leads, or customers across organizational boundaries, data processing agreements (DPAs) are required. Who is the data controller? Who is the processor? These questions are unanswered for agent-to-agent data flows</li>
+<li><strong>Liability</strong> — if Supplier A’s agent quotes a price that turns out to be wrong (stock was stale, currency conversion was off), who bears the loss? The legal frameworks for automated B2B transactions are still being written</li>
+</ul>
+<h3 id="what-the-community-is-discussing">What the Community Is Discussing</h3>
+<p>The OpenClaw community and broader agentic AI ecosystem are actively debating A2A patterns. Common threads from GitHub issues, Discord discussions, and blog posts:</p>
+<ul>
+<li><strong>Agent reputation systems</strong> — how do you trust a peer agent you’ve never interacted with? Proposals range from simple “trust scores” based on interaction history to cryptographic attestation chains</li>
+<li><strong>Payment rails</strong> — can agents pay each other? Micropayments for API calls? Escrow for larger transactions? No standard exists but several projects are experimenting</li>
+<li><strong>Multi-hop coordination</strong> — Agent A calls Agent B, which calls Agent C. How does error handling, timeout, and accountability work across chains? Most current implementations only handle direct peer-to-peer</li>
+<li><strong>Rate limiting and fair use</strong> — in an open A2A network, how do you prevent one aggressive agent from overwhelming others? The equivalent of API rate limiting for agent networks</li>
+</ul>
+<p>These are not problems Flowwink alone will solve. They require ecosystem-level coordination — standards bodies, community conventions, and likely regulatory input. The Clawable handbook will track this space as it develops.</p>
+<hr>
+<h2 id="the-future-agent-networks">The Future: Agent Networks</h2>
+<p>A2A communication enables agent networks:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────┐     ┌─────────┐     ┌─────────┐</span></span>
+<span class="line"><span>│ Agent A │────►│ Agent B │────►│ Agent C │</span></span>
+<span class="line"><span>│ (CRM)   │     │ (Content)│    │ (Sales) │</span></span>
+<span class="line"><span>└────┬────┘     └────┬────┘     └────┬────┘</span></span>
+<span class="line"><span>     │               │               │</span></span>
+<span class="line"><span>     └───────────────┼───────────────┘</span></span>
+<span class="line"><span>                     │</span></span>
+<span class="line"><span>              ┌──────┴──────┐</span></span>
+<span class="line"><span>              │  Agent D    │</span></span>
+<span class="line"><span>              │ (Analytics) │</span></span>
+<span class="line"><span>              └─────────────┘</span></span></code></pre>
+<p>Each agent specializes. They coordinate through A2A protocols. The network is more capable than any individual agent.</p>
+<hr>
+<p><em>The future of work isn’t one AI doing everything. It’s a network of specialized agents collaborating. OpenClaw proved intra-process coordination with session tools. Google standardized inter-organizational communication with the A2A protocol. Flowwink built its own inter-instance layer on Supabase Edge Functions. The pattern is clear — agents need to talk to each other, and the infrastructure is catching up.</em></p>
+<p><em>Next: the current reference loop — FlowPilot dispatch via A2A, OpenClaw inspection via MCP, and triage-driven source fixes. <a href="/builder/27-agent-driven-development">Agent-Driven Development →</a></em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/25-production-patterns" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Production Patterns — Battle-Tested in Production</span> </a> <a href="/builder/27-agent-driven-development" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Agent-Driven Development — The Autonomous QA Loop</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>

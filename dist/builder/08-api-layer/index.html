@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="The three diverging inference APIs, why agentic tools enforce strict formats, and how proxies like LiteLLM preserve your freedom to switch."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/08-api-layer/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="The API Layer | Clawable"><meta property="og:description" content="The three diverging inference APIs, why agentic tools enforce strict formats, and how proxies like LiteLLM preserve your freedom to switch."><meta property="og:url" content="https://clawable.org/builder/08-api-layer/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The three diverging inference APIs, why agentic tools enforce strict formats, and how proxies like LiteLLM preserve your freedom to switch."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="The API Layer | Clawable"><meta name="twitter:description" content="The three diverging inference APIs, why agentic tools enforce strict formats, and how proxies like LiteLLM preserve your freedom to switch."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"The three diverging inference APIs, why agentic tools enforce strict formats, and how proxies like LiteLLM preserve your freedom to switch.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The API Layer","description":"The three diverging inference APIs, why agentic tools enforce strict formats, and how proxies like LiteLLM preserve your freedom to switch.","url":"https://clawable.org/builder/08-api-layer","mainEntityOfPage":"https://clawable.org/builder/08-api-layer","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"The API Layer","item":"https://clawable.org/builder/08-api-layer"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>The API Layer | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">08-api-layer</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> The API Layer </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> The three diverging inference APIs, why agentic tools enforce strict formats, and how proxies like LiteLLM preserve your freedom to switch. </p> <div class="prose prose-invert prose-lg max-w-none"> <h2 id="a-story-that-plays-out-every-year">A Story That Plays Out Every Year</h2>
+<p>A team builds an autonomous agent. It works beautifully. The model they chose produces excellent results, the integration is clean, the system runs in production for six months without problems.</p>
+<p>Then the API changes.</p>
+<p>The provider introduces a new format with better capabilities for agentic workflows. The old format still works, but the new one is faster, cheaper for long sessions, and supports tools the old format can’t. Except the new format’s response structure is entirely different — not a message, but a typed array of interleaved blocks. The 800 lines of parsing logic the team wrote for the old format are now a liability.</p>
+<p>Some teams rewrite. Some never make the jump. Some get locked in.</p>
+<p>This is not a hypothetical. It is the situation in 2026, and it will repeat. The question is not whether your agent’s API layer will need to change — it’s whether you’ve built it with enough abstraction that change is a day’s work rather than a month’s.</p>
+<blockquote>
+<p><strong>The model is not the bottleneck. The API format is.</strong> Every autonomous agent sits on top of an inference layer, and the choices made there — which format, which provider, which proxy — determine how portable, maintainable, and trustworthy the agent is over time.</p>
+</blockquote>
+<hr>
+<h2 id="the-fragmentation-problem">The Fragmentation Problem</h2>
+<p>For most of 2023–2024, the choice was easy: OpenAI’s <code>/v1/chat/completions</code> was the de facto standard. Every framework, every library, every tutorial used it. You picked a model, called the endpoint, parsed the response.</p>
+<p>That clarity is gone.</p>
+<p>In 2026, there are three distinct API formats in active production use, each with a different design philosophy — and each represents a different theory about where the agent logic should live: in your code, in the API layer, or inside the model itself.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Format</th><th>Endpoint</th><th>Provider</th><th>Designed for</th></tr></thead><tbody><tr><td><strong>Chat Completions</strong></td><td><code>POST /v1/chat/completions</code></td><td>OpenAI (universal)</td><td>Stateless text generation</td></tr><tr><td><strong>Responses API</strong></td><td><code>POST /v1/responses</code></td><td>OpenAI</td><td>Agentic workflows with built-in tools</td></tr><tr><td><strong>Messages API</strong></td><td><code>POST /v1/messages</code></td><td>Anthropic</td><td>Claude-native capabilities</td></tr></tbody></table>
+<p>These are not minor variations. Understanding the differences — and choosing deliberately — is the difference between an agent you can maintain and one that owns you.</p>
+<hr>
+<h2 id="chat-completions--the-lingua-franca">Chat Completions — The Lingua Franca</h2>
+<p>Think of Chat Completions as English: not the most elegant language, not the most expressive — but the one everyone speaks. Every AI provider supports it. Every framework is built on it. If you write your agent against this format, you can swap the model underneath without rewriting a line of logic.</p>
+<p>The mechanics: you send a list of messages (the conversation history), the model replies. Simple and stateless — the API remembers nothing between calls. You own the history and pass it along every time.</p>
+<p>In technical terms: <code>/v1/chat/completions</code> is the de facto standard endpoint. You send an array of messages, the model replies. Stateless by design. You own the conversation history and pass it with every request.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">POST /v</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">/chat/completions</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "model"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"gpt-4o"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "messages"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span><span style="color:#79B8FF">"role"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"system"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"content"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"You are FlowPilot..."</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span><span style="color:#79B8FF">"role"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"user"</span><span style="color:#E1E4E8">,   </span><span style="color:#79B8FF">"content"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Qualify this lead"</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span><span style="color:#79B8FF">"role"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"assistant"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"content"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">null</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"tool_calls"</span><span style="color:#E1E4E8">: [</span><span style="color:#FDAEB7;font-style:italic">...</span><span style="color:#E1E4E8">]},</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span><span style="color:#79B8FF">"role"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"tool"</span><span style="color:#E1E4E8">,   </span><span style="color:#79B8FF">"content"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Lead score: 78"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"tool_call_id"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"..."</span><span style="color:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#E1E4E8">  ]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p><strong>Strengths:</strong></p>
+<ul>
+<li>Supported by every major provider with minimal adapter code</li>
+<li>Predictable response shape (<code>choices[0].message.content</code>, <code>tool_calls</code>)</li>
+<li>Every framework (LangChain, LlamaIndex, Vercel AI SDK) speaks this natively</li>
+<li>Maximum portability — switching from GPT-4o to Gemini 2.5 is a model name change</li>
+</ul>
+<p><strong>Weaknesses for agents:</strong></p>
+<ul>
+<li>No built-in tool execution (web search, code, etc.) — you orchestrate everything externally</li>
+<li>No server-side state — you re-send full conversation history every turn (expensive at scale)</li>
+<li>No extended reasoning, no prompt caching, no citation blocks</li>
+<li>No type-safe response shapes beyond message/tool_call</li>
+</ul>
+<p><strong>Verdict:</strong> Still the right default for most agent deployments. If cross-provider portability matters — and for production systems it usually does — start here.</p>
+<hr>
+<h2 id="openai-responses-api--agent-native">OpenAI Responses API — Agent-Native</h2>
+<p>OpenAI’s <code>/v1/responses</code> (introduced early 2026) is designed for agents that run multi-step workflows within a single API call. The model can call built-in tools (web search, code interpreter, file search, computer use, remote MCP servers) and iterate — without you orchestrating each step.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">POST /v</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">/responses</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "model"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"gpt-4o"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "input"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Research our top 3 competitors and summarize"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "tools"</span><span style="color:#E1E4E8">: [{</span><span style="color:#79B8FF">"type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"web_search_preview"</span><span style="color:#E1E4E8">}]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#6A737D">// Response: array of typed output items</span></span>
+<span class="line"><span style="color:#6A737D">// [text_block, tool_call, tool_result, text_block]</span></span></code></pre>
+<p><strong>The key difference:</strong> the response is not <code>choices[0].message.content</code>. It’s an array of typed items — text blocks, tool calls, tool results, reasoning steps. The model can interleave them in any order.</p>
+<p><strong>Strengths for agents:</strong></p>
+<ul>
+<li>Built-in tools run server-side without your orchestration code</li>
+<li><code>previous_response_id</code> chains turns without resending prior tokens</li>
+<li>Better cache utilization for long agentic sequences</li>
+<li>Computer use support native</li>
+</ul>
+<p><strong>Weaknesses:</strong></p>
+<ul>
+<li>OpenAI-only natively (though proxies bridge this)</li>
+<li>More complex response parsing — array of typed items vs. a single message</li>
+<li>Overkill for simple single-turn completions</li>
+<li>Newer, less battle-tested in production</li>
+</ul>
+<hr>
+<h2 id="anthropic-messages-api--built-for-reasoning">Anthropic Messages API — Built for Reasoning</h2>
+<p>Anthropic’s <code>/v1/messages</code> is Claude’s native interface. On the surface it looks like Chat Completions — you send messages, you get a response. But the content model is fundamentally different: <strong>a response is an array of typed blocks</strong>, not a single string.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">POST /v</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">/messages</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "model"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"claude-opus-4-6"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "messages"</span><span style="color:#E1E4E8">: [{</span><span style="color:#79B8FF">"role"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"user"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"content"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Analyze this contract"</span><span style="color:#E1E4E8">}],</span></span>
+<span class="line"><span style="color:#79B8FF">  "max_tokens"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">4096</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span>
+<span class="line"><span style="color:#6A737D">// Response content array:</span></span>
+<span class="line"><span style="color:#E1E4E8">[</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span><span style="color:#79B8FF">"type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"thinking"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"thinking"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Let me reason through..."</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span><span style="color:#79B8FF">"type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"text"</span><span style="color:#E1E4E8">,     </span><span style="color:#79B8FF">"text"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"The contract has three key risks..."</span><span style="color:#E1E4E8">},</span></span>
+<span class="line"><span style="color:#E1E4E8">  {</span><span style="color:#79B8FF">"type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"tool_use"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"search_case_law"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">"input"</span><span style="color:#E1E4E8">: {</span><span style="color:#FDAEB7;font-style:italic">...</span><span style="color:#E1E4E8">}}</span></span>
+<span class="line"><span style="color:#E1E4E8">]</span></span></code></pre>
+<p><strong>What this enables for agents:</strong></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Capability</th><th>What it means</th></tr></thead><tbody><tr><td><strong>Extended thinking</strong></td><td><code>type: "thinking"</code> blocks expose the model’s reasoning chain before the final answer — visible, auditable, usable as agent context</td></tr><tr><td><strong>Prompt caching</strong></td><td><code>cache_control</code> on specific content blocks (5-min or 1-hour TTL) — 90% cost savings for document-heavy agents like FlowPilot</td></tr><tr><td><strong>Citations</strong></td><td><code>type: "text"</code> blocks can include exact source references (document, character range) — critical for RAG agents that must be traceable</td></tr><tr><td><strong>Stop reason granularity</strong></td><td><code>stop_reason</code> can be <code>end_turn</code>, <code>tool_use</code>, <code>pause_turn</code>, <code>refusal</code> — each signals a different agentic state</td></tr><tr><td><strong>Native web search</strong></td><td>Pass <code>{"type": "web_search_20250305"}</code> in tools array; Claude handles server-side execution</td></tr></tbody></table>
+<p><strong>Why <code>tool_use</code> matters for agent reliability:</strong> When Claude decides to call a tool, it returns a typed <code>tool_use</code> block with a structured <code>input</code> object — not a string that needs to be parsed. The agent framework gets clean, type-safe data. No regex. No JSON.parse-guessing. This is a deliberate design choice that significantly reduces the class of “the agent thought it called a tool but actually just mentioned it” bugs.</p>
+<hr>
+<h2 id="how-cline-roo-and-claude-code-use-strict-formats">How Cline, Roo, and Claude Code Use Strict Formats</h2>
+<p>The most battle-tested agentic coding tools — Cline (59k GitHub stars), Roo Code (23k), Claude Code — have all converged on a specific pattern: <strong>force the model to output structured, parseable content and verify it before acting.</strong></p>
+<h3 id="the-xml-tool-format-cline--roo">The XML Tool Format (Cline / Roo)</h3>
+<p>When running against models that don’t have native tool use, Cline uses a custom XML format that the model is instructed to output:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">read_file</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">path</span><span style="color:#E1E4E8">>src/handlers/qualify-lead.ts&#x3C;/</span><span style="color:#85E89D">path</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">read_file</span><span style="color:#E1E4E8">></span></span></code></pre>
+<p>The agent framework parses this XML to extract the tool call. This is not accident or laziness — it’s a deliberate tradeoff: <strong>strict XML is more reliably parsed than free-form JSON in a system prompt</strong>, especially with smaller or instruction-tuned models.</p>
+<p>The bug that surfaces most often when this fails: <a href="https://github.com/cline/cline/issues/9848">Cline issue #9848</a> — <em>“Cline prints raw tool invocation XML in responses and gets stuck in a loop.”</em> When the model outputs XML without the agent framework triggering the actual tool execution, the model sees its own XML in the next turn and assumes the tool ran. The agent loops.</p>
+<p><strong>The fix Anthropic’s native tool use solves:</strong> When you use Claude’s <code>tool_use</code> content blocks, there is no XML leaking into the conversation. The model outputs a structured <code>tool_use</code> block, the framework handles execution, and the result comes back as a <code>tool_result</code> block. The model never sees its own tool call as text — it sees a receipt.</p>
+<h3 id="claude-codes-approach">Claude Code’s Approach</h3>
+<p>Claude Code (Anthropic’s own agentic coding tool) takes the Messages API native approach exclusively. It uses:</p>
+<ul>
+<li><code>tool_use</code> blocks for all tool calls — no XML, no string parsing</li>
+<li><code>thinking</code> blocks for complex reasoning steps — the agent can introspect its own reasoning</li>
+<li><code>tool_result</code> blocks with structured content — not raw strings</li>
+</ul>
+<p>This makes Claude Code substantially more reliable for long agentic sequences than tools that use prompt-injected XML or chat completions with tool schemas injected in the system prompt.</p>
+<p><strong>The key insight:</strong> Anthropic’s Messages API was designed with agents in mind from the start. The content block model is not just a different response format — it is a different theory of what a “response” is. A response from Claude is a sequence of typed, structured events. An agent can inspect each event type, route accordingly, and never misparse.</p>
+<hr>
+<h2 id="the-proxy-revolution">The Proxy Revolution</h2>
+<p>Here is the practical problem: you want the reliability of Claude’s native Messages API and the portability of Chat Completions. You want extended thinking but also want the option to swap to GPT-5 tomorrow. You want prompt caching without rewriting your agent’s inference layer.</p>
+<p>The solution is a <strong>proxy</strong> — and the analogy is a travel adapter.</p>
+<p>When you travel between countries, your laptop doesn’t care what the wall socket looks like — you carry an adapter that translates the local format to the plug your device expects. A proxy does the same for AI APIs: your agent always speaks one format (Chat Completions), and the proxy translates that to whatever the underlying model provider requires. Anthropic speaks its own language, OpenAI speaks another, Google yet another — but your agent never needs to know. It talks to the adapter.</p>
+<p>In technical terms: a proxy is a translation layer that sits between your agent and the inference providers.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Your agent code</span></span>
+<span class="line"><span>      │</span></span>
+<span class="line"><span>      │  (speaks Chat Completions, always)</span></span>
+<span class="line"><span>      ▼</span></span>
+<span class="line"><span>┌───────────────┐</span></span>
+<span class="line"><span>│  Proxy Layer  │  ← LiteLLM, Portkey, OneAPI, etc.</span></span>
+<span class="line"><span>│               │</span></span>
+<span class="line"><span>│  Translates:  │</span></span>
+<span class="line"><span>│  /chat/...    │</span></span>
+<span class="line"><span>│  /messages    │</span></span>
+<span class="line"><span>│  /responses   │</span></span>
+<span class="line"><span>└───────┬───────┘</span></span>
+<span class="line"><span>        │</span></span>
+<span class="line"><span>   ┌────┴─────────────────────┐</span></span>
+<span class="line"><span>   ▼          ▼               ▼</span></span>
+<span class="line"><span> OpenAI   Anthropic        Gemini</span></span>
+<span class="line"><span> (native)  (/messages)    (vertexAI)</span></span></code></pre>
+<h3 id="litellm--the-open-source-standard">LiteLLM — The Open-Source Standard</h3>
+<p><a href="https://github.com/BerriAI/litellm">LiteLLM</a> is the most widely deployed open-source proxy. It accepts Chat Completions format and translates to 100+ providers. Your code always looks the same — only the model name changes to indicate which provider you want:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> litellm</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Your code always uses Chat Completions format</span></span>
+<span class="line"><span style="color:#E1E4E8">response </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> litellm.completion(</span></span>
+<span class="line"><span style="color:#FFAB70">    model</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"anthropic/claude-opus-4-6"</span><span style="color:#E1E4E8">,  </span><span style="color:#6A737D"># routes to Anthropic /messages internally</span></span>
+<span class="line"><span style="color:#FFAB70">    messages</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">[{</span><span style="color:#9ECBFF">"role"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"user"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"content"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Qualify this lead"</span><span style="color:#E1E4E8">}]</span></span>
+<span class="line"><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#6A737D"># Returns standard Chat Completions response shape</span></span></code></pre>
+<p>LiteLLM internally translates the Chat Completions request to Anthropic’s Messages format, handles the response mapping, and returns a Chat Completions-shaped object. Your agent code never changes.</p>
+<p><strong>LiteLLM also provides:</strong></p>
+<ul>
+<li>Cost tracking across providers</li>
+<li>Load balancing between multiple instances</li>
+<li>Fallback routing (if Anthropic is down, route to OpenAI)</li>
+<li>Rate limit management</li>
+<li>A <code>/v1/messages</code> → <code>/responses</code> parameter mapping for OpenAI models</li>
+</ul>
+<p><strong>Note (March 2026):</strong> LiteLLM experienced a supply chain attack on March 26, 2026. The attack was in a dependency, not LiteLLM core code. This triggered significant community discussion about proxy dependencies in production. The incident highlights that any proxy in your inference stack is a security surface — pin your dependencies.</p>
+<h3 id="other-notable-proxies">Other Notable Proxies</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Proxy</th><th>Focus</th><th>Notes</th></tr></thead><tbody><tr><td><strong>Portkey</strong></td><td>Observability + routing</td><td>Supports all three API formats natively; managed service</td></tr><tr><td><strong>OneAPI</strong></td><td>Self-hosted gateway</td><td>Popular in Chinese enterprise; broad model support</td></tr><tr><td><strong>LocalAI</strong></td><td>On-premise</td><td>Local model inference with OpenAI-compatible API</td></tr><tr><td><strong>Ollama</strong></td><td>Local models</td><td><code>/api/chat</code> (OpenAI-compatible); used with NemoClaw/NanoClaw</td></tr><tr><td><strong>xinference</strong></td><td>Local + distributed</td><td>Distributed inference, OpenAI-compatible</td></tr></tbody></table>
+<p><strong>For Autoversio-style private deployments</strong> (no data leaves the building), the proxy architecture becomes critical: <code>agent → LiteLLM → Ollama → local Nemotron model</code>. Your agent code is unchanged; the inference is entirely on-premises.</p>
+<hr>
+<h2 id="how-this-affects-flowwink-and-flowpilot">How This Affects Flowwink and FlowPilot</h2>
+<p>FlowPilot’s <code>agent-reason</code> edge function calls the inference provider through a configurable model resolver. The architecture matters:</p>
+<p><strong>Current state:</strong> The <code>agent-reason</code> function calls the Anthropic Messages API directly for Claude models, with model-specific handling. This gives maximum access to thinking blocks, prompt caching, and stop-reason granularity.</p>
+<p><strong>The tradeoff:</strong> Direct API calls give maximum capability but create provider coupling. If Anthropic has an outage, FlowPilot is down.</p>
+<p><strong>The production-hardened approach:</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>agent-reason edge function</span></span>
+<span class="line"><span>        │</span></span>
+<span class="line"><span>        │  POST  (Chat Completions format)</span></span>
+<span class="line"><span>        ▼</span></span>
+<span class="line"><span>  LiteLLM gateway (self-hosted or managed)</span></span>
+<span class="line"><span>        │</span></span>
+<span class="line"><span>   ┌────┴──────────────┐</span></span>
+<span class="line"><span>   ▼                   ▼</span></span>
+<span class="line"><span>Primary:            Fallback:</span></span>
+<span class="line"><span>Anthropic           OpenAI / Gemini</span></span>
+<span class="line"><span>claude-opus-4-6     gpt-4o</span></span>
+<span class="line"><span>(with thinking)     (without thinking)</span></span></code></pre>
+<p>This pattern gives:</p>
+<ul>
+<li>Primary: Claude’s native capabilities (thinking, caching, typed tool calls)</li>
+<li>Fallback: Any OpenAI-compatible model</li>
+<li>Agent code: Never changes regardless of routing</li>
+</ul>
+<p><strong>The convergence thesis:</strong> As proxies mature, the choice of inference provider becomes an operational decision, not an architectural one. Your agent’s reasoning core doesn’t care if it’s talking to Claude or GPT-5 — the proxy abstracts that away. What remains model-specific is capability selection: if your agent <em>requires</em> extended thinking or prompt caching, you need a proxy that preserves those semantics when routing to Claude and gracefully degrades when routing elsewhere.</p>
+<hr>
+<h2 id="the-design-philosophy-divergence">The Design Philosophy Divergence</h2>
+<p>Looking at the three APIs together, the design philosophies are explicit:</p>
+<p><strong>OpenAI (Chat Completions):</strong> <em>“Give developers a simple, stateless interface and let them build the orchestration.”</em> Maximum developer control. Minimum assumptions about what the agent needs.</p>
+<p><strong>OpenAI (Responses API):</strong> <em>“Move orchestration into the API for well-known agentic patterns.”</em> Built-in tools, server-side state, reduced orchestration code. The API becomes an opinionated agentic loop.</p>
+<p><strong>Anthropic (Messages API):</strong> <em>“Model responses should be typed, structured events — not text.”</em> Every piece of the response (reasoning, tool calls, citations) is a first-class typed object. The agent can inspect, route, and audit each element independently.</p>
+<p><strong>What this means for agent builders:</strong></p>
+<ol>
+<li>
+<p>If you’re building a quick prototype or a multi-model system: <strong>Chat Completions + LiteLLM</strong>. Maximum portability, minimum lock-in.</p>
+</li>
+<li>
+<p>If you’re building on Claude and never plan to leave: <strong>Messages API directly</strong>. Maximum capability, native extended thinking, prompt caching, typed tool use.</p>
+</li>
+<li>
+<p>If you’re building agents that use OpenAI’s built-in tools (web search, code interpreter): <strong>Responses API</strong>. Server-side orchestration, reduced token overhead.</p>
+</li>
+<li>
+<p>If you’re building for enterprise with failover requirements: <strong>any format + proxy</strong>. Portkey or LiteLLM with fallback routing. Your agent’s soul shouldn’t depend on a single provider’s uptime.</p>
+</li>
+</ol>
+<hr>
+<h2 id="sse-keepalive--surviving-long-running-operations">SSE Keepalive — Surviving Long-Running Operations</h2>
+<p>Imagine you’re on a phone call and say nothing for 30 seconds. The other person might assume the connection dropped and hang up. The internet works the same way: if your agent is silently working on a complex task, the infrastructure between your server and the client assumes something went wrong and cuts the connection.</p>
+<p>A heartbeat cycle that takes 45–90 seconds hits this wall constantly.</p>
+<p>The solution is a <strong>keepalive</strong> — a small signal sent every few seconds that says “still here, still working” — the technical equivalent of saying “mm-hmm” to keep the other person on the line.</p>
+<p>In technical terms: <strong>Server-Sent Events (SSE) with keepalive pings</strong>.</p>
+<h3 id="the-pattern">The Pattern</h3>
+<p>Instead of waiting silently for 90 seconds and hoping the connection survives, the edge function sends a small “still working” signal every 10 seconds while it runs. Here’s what that looks like in code:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D">// Edge function: stream keepalive during long-running agent operation</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> encoder</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> TextEncoder</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> stream</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> ReadableStream</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#F97583">  async</span><span style="color:#B392F0"> start</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">controller</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#6A737D">    // Start the keepalive ticker</span></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#79B8FF"> keepalive</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> setInterval</span><span style="color:#E1E4E8">(() </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#E1E4E8">      controller.</span><span style="color:#B392F0">enqueue</span><span style="color:#E1E4E8">(encoder.</span><span style="color:#B392F0">encode</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">': keepalive</span><span style="color:#79B8FF">\n\n</span><span style="color:#9ECBFF">'</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#E1E4E8">    }, </span><span style="color:#79B8FF">10_000</span><span style="color:#E1E4E8">); </span><span style="color:#6A737D">// Every 10 seconds</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">    try</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#6A737D">      // Run the actual agent operation</span></span>
+<span class="line"><span style="color:#F97583">      const</span><span style="color:#79B8FF"> result</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> runHeartbeat</span><span style="color:#E1E4E8">(supabase, config);</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">      // Send the final result</span></span>
+<span class="line"><span style="color:#E1E4E8">      controller.</span><span style="color:#B392F0">enqueue</span><span style="color:#E1E4E8">(encoder.</span><span style="color:#B392F0">encode</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">`data: ${</span><span style="color:#79B8FF">JSON</span><span style="color:#9ECBFF">.</span><span style="color:#B392F0">stringify</span><span style="color:#9ECBFF">(</span><span style="color:#E1E4E8">result</span><span style="color:#9ECBFF">)</span><span style="color:#9ECBFF">}</span><span style="color:#79B8FF">\n\n</span><span style="color:#9ECBFF">`</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#E1E4E8">    } </span><span style="color:#F97583">finally</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#B392F0">      clearInterval</span><span style="color:#E1E4E8">(keepalive);</span></span>
+<span class="line"><span style="color:#E1E4E8">      controller.</span><span style="color:#B392F0">close</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">return</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Response</span><span style="color:#E1E4E8">(stream, {</span></span>
+<span class="line"><span style="color:#E1E4E8">  headers: {</span></span>
+<span class="line"><span style="color:#9ECBFF">    'Content-Type'</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">'text/event-stream'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">    'Cache-Control'</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">'no-cache'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">    'Connection'</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">'keep-alive'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<h3 id="why-this-works">Why This Works</h3>
+<p>The SSE keepalive sends a comment line (<code>: keepalive</code>) every 10 seconds. Comment lines are valid SSE format but ignored by the client. They serve one purpose: <strong>reset the timeout counter on every intermediate hop</strong>.</p>
+<p>The proxy sees traffic. The CDN sees traffic. Nobody kills the connection. The agent finishes its work.</p>
+<h3 id="when-you-need-this">When You Need This</h3>
+<p>Any agent operation that might exceed 25 seconds needs keepalive:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Operation</th><th>Typical Duration</th><th>Needs Keepalive?</th></tr></thead><tbody><tr><td>Simple tool call</td><td>1-3s</td><td>No</td></tr><tr><td>Heartbeat (minimal)</td><td>15-30s</td><td>Sometimes</td></tr><tr><td>Heartbeat (full cycle)</td><td>45-90s</td><td>Yes</td></tr><tr><td>Multi-step plan execution</td><td>60-180s</td><td>Yes</td></tr><tr><td>Large content generation</td><td>30-60s</td><td>Yes</td></tr></tbody></table>
+<p>The 10-second interval is conservative. Most proxies timeout at 30-60 seconds, so 10s gives comfortable headroom.</p>
+<hr>
+<h2 id="the-key-takeaway-for-autonomous-agents">The Key Takeaway for Autonomous Agents</h2>
+<p>The API format question is not academic. For long-running autonomous agents like FlowPilot — agents that run heartbeat cycles at 00:00 with critical business data — the format determines:</p>
+<ul>
+<li><strong>Reliability:</strong> Native <code>tool_use</code> blocks vs. parsed XML — the difference between a stuck loop and a clean tool call</li>
+<li><strong>Cost:</strong> Prompt caching on Messages API can cut token costs by 70-90% for repeated heartbeat context</li>
+<li><strong>Auditability:</strong> <code>thinking</code> blocks give you a human-readable trace of the agent’s reasoning — critical for governance (chapter 20)</li>
+<li><strong>Portability:</strong> Direct API calls couple you to one provider; proxies let you route to the best available model</li>
+</ul>
+<p>The agents that perform best in production are built on the right API for their capability needs, wrapped in a proxy that preserves the escape hatch.</p>
+<p>The architecture should outlast any single model provider. If Claude disappears tomorrow, FlowPilot should keep running. The proxy layer is what makes that possible.</p>
+<hr>
+<p><em>The inference layer is not commodity infrastructure. It is the interface between your agent’s reasoning and the capabilities it needs. Build it to be replaceable — because in this ecosystem, everything changes faster than you think.</em></p>
+<p><em>Next: model chosen, API layer abstracted — now the ten design laws that emerged from building a production business agent on top of exactly these foundations. <a href="/builder/09-flowwink-laws">The 10 Laws →</a></em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/07-models-lifecycle" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Models — Selection, Dimensions, and Tradeoffs</span> </a> <a href="/builder/09-flowwink-laws" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">The 10 Laws of Agentic Architecture</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>

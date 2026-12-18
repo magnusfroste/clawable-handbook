@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../flowwink"
+		},
+		{
+			"path": "../clawstack"
+		},
+		{
+			"path": "../siliconsoap"
+		}
+	],
+	"settings": {}
+}

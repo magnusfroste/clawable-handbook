@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="How an autonomous agent navigates the real web — public scraping, login-walled relay via Chrome Extension, and the Signal Capture pattern for manual ingestion."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/34-browser-operator/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="The Browser Operator | Clawable"><meta property="og:description" content="How an autonomous agent navigates the real web — public scraping, login-walled relay via Chrome Extension, and the Signal Capture pattern for manual ingestion."><meta property="og:url" content="https://clawable.org/builder/34-browser-operator/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="How an autonomous agent navigates the real web — public scraping, login-walled relay via Chrome Extension, and the Signal Capture pattern for manual ingestion."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="The Browser Operator | Clawable"><meta name="twitter:description" content="How an autonomous agent navigates the real web — public scraping, login-walled relay via Chrome Extension, and the Signal Capture pattern for manual ingestion."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"How an autonomous agent navigates the real web — public scraping, login-walled relay via Chrome Extension, and the Signal Capture pattern for manual ingestion.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Browser Operator","description":"How an autonomous agent navigates the real web — public scraping, login-walled relay via Chrome Extension, and the Signal Capture pattern for manual ingestion.","url":"https://clawable.org/builder/34-browser-operator","mainEntityOfPage":"https://clawable.org/builder/34-browser-operator","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"The Browser Operator","item":"https://clawable.org/builder/34-browser-operator"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>The Browser Operator | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">34-browser-operator</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> The Browser Operator </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> How an autonomous agent navigates the real web — public scraping, login-walled relay via Chrome Extension, and the Signal Capture pattern for manual ingestion. </p> <div class="prose prose-invert prose-lg max-w-none"> <h2 id="the-problem-two-kinds-of-web">The Problem: Two Kinds of Web</h2>
+<p>The web has two distinct zones, and each requires a different approach:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│                    THE WEB                               │</span></span>
+<span class="line"><span>│                                                         │</span></span>
+<span class="line"><span>│  PUBLIC ZONE                    WALLED GARDENS           │</span></span>
+<span class="line"><span>│  ┌──────────────────┐          ┌──────────────────┐     │</span></span>
+<span class="line"><span>│  │ Blog posts       │          │ LinkedIn profiles│     │</span></span>
+<span class="line"><span>│  │ Product pages    │          │ X/Twitter feeds  │     │</span></span>
+<span class="line"><span>│  │ News articles    │          │ Facebook pages   │     │</span></span>
+<span class="line"><span>│  │ Documentation    │          │ Private GitHub   │     │</span></span>
+<span class="line"><span>│  │ Wikipedia        │          │ Gmail inbox      │     │</span></span>
+<span class="line"><span>│  │ Public APIs      │          │ Instagram        │     │</span></span>
+<span class="line"><span>│  └──────────────────┘          └──────────────────┘     │</span></span>
+<span class="line"><span>│  Strategy: Server-side         Strategy: Browser        │</span></span>
+<span class="line"><span>│  scraping (Firecrawl)          relay (user's session)   │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────────┘</span></span></code></pre>
+<p>Server-side scraping works for public content. But login-walled sites — LinkedIn, X, Facebook — require an authenticated browser session. Scraping these server-side is both technically impossible (blocked) and legally questionable (ToS violation).</p>
+<h2 id="executive-takeaway">Executive Takeaway</h2>
+<p>If you only remember three things from this chapter, remember these:</p>
+<ol>
+<li><strong>Two-zone web model:</strong> Public URLs are fetched server-side; login-walled URLs require user-session relay.</li>
+<li><strong>Business impact:</strong> Hybrid browsing compresses research cycles from hours to minutes while keeping quality high.</li>
+<li><strong>Trust by design:</strong> The agent uses the human’s visible browser session — no hidden browsing, no stored login credentials.</li>
+</ol>
+<hr>
+<h2 id="the-hybrid-architecture">The Hybrid Architecture</h2>
+<p>FlowPilot’s <code>browser_fetch</code> skill uses a <strong>smart routing strategy</strong> that automatically picks the right approach:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> RELAY_DOMAINS</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> [</span></span>
+<span class="line"><span style="color:#9ECBFF">  'linkedin.com'</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">'www.linkedin.com'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">  'x.com'</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">'twitter.com'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">  'github.com'</span><span style="color:#E1E4E8">,          </span><span style="color:#6A737D">// private repos</span></span>
+<span class="line"><span style="color:#9ECBFF">  'facebook.com'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">  'instagram.com'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">  'mail.google.com'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">];</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">function</span><span style="color:#B392F0"> requiresRelay</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">url</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> string</span><span style="color:#E1E4E8">)</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> boolean</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> hostname</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> URL</span><span style="color:#E1E4E8">(url).hostname.</span><span style="color:#B392F0">toLowerCase</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">  return</span><span style="color:#79B8FF"> RELAY_DOMAINS</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">some</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">d</span><span style="color:#F97583"> =></span><span style="color:#E1E4E8"> hostname </span><span style="color:#F97583">===</span><span style="color:#E1E4E8"> d </span><span style="color:#F97583">||</span><span style="color:#E1E4E8"> hostname.</span><span style="color:#B392F0">endsWith</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">`.${</span><span style="color:#E1E4E8">d</span><span style="color:#9ECBFF">}`</span><span style="color:#E1E4E8">));</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="path-a-public-url--server-side-scraping">Path A: Public URL → Server-Side Scraping</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Agent calls browser_fetch("https://competitor.com/pricing")</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── requiresRelay() → false</span></span>
+<span class="line"><span>     ├── Delegate to scrape-url (Firecrawl)</span></span>
+<span class="line"><span>     ├── Returns: { title, markdown, links }</span></span>
+<span class="line"><span>     └── Agent processes content immediately</span></span></code></pre>
+<p>Fast, cheap, no user involvement. The agent reads public pages the same way a human would.</p>
+<h3 id="path-b-walled-garden--chrome-extension-relay">Path B: Walled Garden → Chrome Extension Relay</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Agent calls browser_fetch("https://linkedin.com/in/prospect")</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── requiresRelay() → true</span></span>
+<span class="line"><span>     ├── Returns: { action: "relay_required", url, relay_instruction }</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ▼</span></span>
+<span class="line"><span>Admin Panel receives "relay_required"</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── Chrome Extension detected? (sidebar indicator)</span></span>
+<span class="line"><span>     ├── Opens target URL in active foreground tab</span></span>
+<span class="line"><span>     ├── Extension extracts page content using user's authenticated session</span></span>
+<span class="line"><span>     ├── Sends content back to browser_fetch with relay_result</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ▼</span></span>
+<span class="line"><span>Agent receives content → processes as normal</span></span></code></pre>
+<p>The critical distinction: <strong>the agent doesn’t log in to anything.</strong> It uses the human’s existing browser session, through their own Chrome Extension, to access content they already have access to. This is the difference between “scraping LinkedIn” (ToS violation) and “reading a page the user is viewing” (legitimate).</p>
+<h3 id="path-c-force-relay">Path C: Force Relay</h3>
+<p>Sometimes a public page renders poorly with server-side scraping (heavy JavaScript, client-side rendering). The agent can request relay even for public URLs:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">browser_fetch</span><span style="color:#E1E4E8">({ url: </span><span style="color:#9ECBFF">"https://some-spa.com"</span><span style="color:#E1E4E8">, force_relay: </span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8"> })</span></span></code></pre>
+<p>This forces the Chrome Extension path, which gets fully-rendered content.</p>
+<hr>
+<h2 id="the-chrome-extension">The Chrome Extension</h2>
+<p>The extension serves two purposes:</p>
+<h3 id="1-relay-mode-agent-initiated">1. Relay Mode (Agent-Initiated)</h3>
+<p>When the agent needs to fetch a walled-garden URL, the extension:</p>
+<ul>
+<li>Opens the URL in an active foreground tab (visible to the user — no hidden browsing)</li>
+<li>Waits for page load</li>
+<li>Extracts structured content (title, description, markdown, HTML, links)</li>
+<li>Sends the content back to the <code>browser_fetch</code> edge function</li>
+<li>Agent continues its task with the fetched content</li>
+</ul>
+<p>The foreground tab is intentional. The user sees what the agent is reading. This is a transparency decision — the agent never browses secretly.</p>
+<h3 id="2-signal-capture-user-initiated">2. Signal Capture (User-Initiated)</h3>
+<p>The user can manually feed content to the agent using a keyboard shortcut:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>⌘⇧S (Mac) / Ctrl+Shift+S (Windows)</span></span></code></pre>
+<p>This captures the current page content and sends it to FlowPilot as an inbound signal. Use cases:</p>
+<ul>
+<li>“I’m reading this article — add it to our content research”</li>
+<li>“This competitor just launched a new feature — analyze it”</li>
+<li>“This LinkedIn profile is a perfect lead — qualify them”</li>
+</ul>
+<p>Signal Capture turns the human’s browsing into agent input. The human discovers, the agent processes.</p>
+<hr>
+<h2 id="the-grounding-rule">The Grounding Rule</h2>
+<p>FlowPilot has one absolute rule about web content:</p>
+<blockquote>
+<p><strong>ALWAYS fetch explicit URLs live. NEVER answer from training data about what a website contains.</strong></p>
+</blockquote>
+<p>This prevents a dangerous failure mode: the agent <em>thinks</em> it knows what’s on a website because it saw similar content during training. Training data is stale, incomplete, and often wrong. Live fetching ensures accuracy.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>User: "What does competitor.com offer?"</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>WRONG: "Based on my knowledge, competitor.com offers..."</span></span>
+<span class="line"><span>RIGHT: [calls browser_fetch("https://competitor.com")] → reads live content → answers</span></span></code></pre>
+<p>This rule is enforced in the skill instructions for <code>browser_fetch</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Use when: The user asks about any website, URL, online resource, </span></span>
+<span class="line"><span>competitor, or external page. ALWAYS fetch the URL — never guess </span></span>
+<span class="line"><span>or answer from training data.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>NOT for: Internal CMS operations, database queries, or content </span></span>
+<span class="line"><span>that exists in FlowPilot's own memory.</span></span></code></pre>
+<hr>
+<h2 id="connection-status">Connection Status</h2>
+<p>The admin sidebar shows the Chrome Extension connection status:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>🟢 Browser Connected    — Extension detected, relay available</span></span>
+<span class="line"><span>🔴 Browser Offline      — Extension not installed or inactive</span></span></code></pre>
+<p>This status is auto-detected on mount. When the extension is offline, the agent can still browse public URLs via server-side scraping, but walled-garden requests will return an error with a suggestion to install the extension.</p>
+<hr>
+<h2 id="security-considerations">Security Considerations</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concern</th><th>Mitigation</th></tr></thead><tbody><tr><td>Agent accessing unauthorized content</td><td>Extension uses user’s own session — no additional access</td></tr><tr><td>Content leaving the browser</td><td>Sent directly to user’s own Supabase backend</td></tr><tr><td>Hidden browsing</td><td>All relay pages open in visible foreground tabs</td></tr><tr><td>Extension permissions</td><td>Minimal: active tab content extraction only</td></tr><tr><td>Data retention</td><td>Fetched content is processed and discarded unless agent explicitly saves to memory</td></tr></tbody></table>
+<p>The architecture is designed so that the agent never has <em>more</em> access than the human. It sees what the user could see by opening the same tab.</p>
+<hr>
+<h2 id="the-pattern-for-other-agents">The Pattern for Other Agents</h2>
+<p>This hybrid browser pattern is reusable beyond FlowPilot:</p>
+<ol>
+<li><strong>Maintain a domain list</strong> of sites that require relay</li>
+<li><strong>Build a thin extension</strong> that extracts page content on demand</li>
+<li><strong>Route automatically</strong> — public URLs go server-side, walled gardens go through the extension</li>
+<li><strong>Show the work</strong> — open tabs visibly so the user maintains oversight</li>
+<li><strong>Never cache credentials</strong> — use the existing browser session, never store login tokens</li>
+</ol>
+<p>The browser operator turns an agent from a text-processing engine into something that can actually <em>see</em> the internet the way a human employee would — by looking at pages.</p>
+<hr>
+<p><em>An agent without web access is like an employee who’s never allowed to look anything up. The browser operator is how you give an agent access to the real world while keeping the human informed, the ToS respected, and the data secure.</em></p>
+<p><em>Next: where agentic AI is heading — the workforce disruption, the ethical questions, and three horizons for builders. <a href="/builder/35-the-future">The Future of Agentic AI →</a></em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/33-clawstack" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">ClawStack — From Theory to Swarm</span> </a> <a href="/builder/35-the-future" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">The Future of Agentic AI</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>

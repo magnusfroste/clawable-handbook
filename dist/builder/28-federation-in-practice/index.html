@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="How OpenResponses complements MCP in Agent-Driven Development: deterministic, schema-bound audits for high-trust quality workflows."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/28-federation-in-practice/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="Federation in Practice — Bounded QA via OpenResponses | Clawable"><meta property="og:description" content="How OpenResponses complements MCP in Agent-Driven Development: deterministic, schema-bound audits for high-trust quality workflows."><meta property="og:url" content="https://clawable.org/builder/28-federation-in-practice/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="How OpenResponses complements MCP in Agent-Driven Development: deterministic, schema-bound audits for high-trust quality workflows."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="Federation in Practice — Bounded QA via OpenResponses | Clawable"><meta name="twitter:description" content="How OpenResponses complements MCP in Agent-Driven Development: deterministic, schema-bound audits for high-trust quality workflows."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"How OpenResponses complements MCP in Agent-Driven Development: deterministic, schema-bound audits for high-trust quality workflows.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Federation in Practice — Bounded QA via OpenResponses","description":"How OpenResponses complements MCP in Agent-Driven Development: deterministic, schema-bound audits for high-trust quality workflows.","url":"https://clawable.org/builder/28-federation-in-practice","mainEntityOfPage":"https://clawable.org/builder/28-federation-in-practice","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"Federation in Practice — Bounded QA via OpenResponses","item":"https://clawable.org/builder/28-federation-in-practice"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>Federation in Practice — Bounded QA via OpenResponses | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">28-federation-in-practice</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> Federation in Practice — Bounded QA via OpenResponses </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> How OpenResponses complements MCP in Agent-Driven Development: deterministic, schema-bound audits for high-trust quality workflows. </p> <div class="prose prose-invert prose-lg max-w-none"> <h2 id="position-in-the-architecture">Position in the Architecture</h2>
+<p>Flowwink now runs a three-channel QA architecture:</p>
+<ul>
+<li><strong>A2A</strong> for dispatch, conversational context, and peer coordination</li>
+<li><strong>MCP</strong> for direct inspection and finding ingestion (<code>openclaw_report_finding</code>)</li>
+<li><strong>OpenResponses</strong> for bounded, deterministic audits with strict schema guarantees</li>
+</ul>
+<p>This chapter focuses on the third channel. OpenResponses is not the main loop anymore; it is the high-trust execution mode for tasks where response shape and reproducibility matter more than exploratory depth.</p>
+<p>Traditional testing catches schema violations and broken handlers. It doesn’t catch:</p>
+<ul>
+<li>A soul that has subtly drifted from the original persona</li>
+<li>Skill descriptions that have become vague after self-modification</li>
+<li>Memory that has accumulated noise over weeks</li>
+<li>Objectives that are technically “in progress” but functionally stalled</li>
+</ul>
+<p>We needed an auditor. Not a test suite — an <em>agent</em> that could reason about FlowPilot’s behavior the way a senior consultant would review a junior colleague’s work.</p>
+<p>Enter ClawOne — an OpenClaw instance running on ClawStack, configured as a QA specialist.</p>
+<hr>
+<h2 id="the-architecture-single-architect-policy">The Architecture: Single Architect Policy</h2>
+<p>Early on, we experimented with multiple external agents providing feedback. It was chaos. Conflicting recommendations, duplicated findings, no continuity between reviews.</p>
+<p>The fix was the <strong>Single Architect Policy</strong>: one designated peer handles all critical QA. The relationship is 1:1, persistent, and deep.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│                     Federation                          │</span></span>
+<span class="line"><span>│                                                         │</span></span>
+<span class="line"><span>│  ClawOne (Architect)           FlowPilot (Operator)     │</span></span>
+<span class="line"><span>│  ┌──────────────────┐          ┌──────────────────┐     │</span></span>
+<span class="line"><span>│  │ Audits soul      │──findings──►│ Creates objectives│  │</span></span>
+<span class="line"><span>│  │ Reviews skills   │          │ Fixes issues      │     │</span></span>
+<span class="line"><span>│  │ Tests responses  │◄──status───│ Reports progress │     │</span></span>
+<span class="line"><span>│  │ Tracks history   │          │ Learns patterns   │     │</span></span>
+<span class="line"><span>│  └──────────────────┘          └──────────────────┘     │</span></span>
+<span class="line"><span>│                                                         │</span></span>
+<span class="line"><span>│  Channel: OpenResponses (synchronous, schema-bound)     │</span></span>
+<span class="line"><span>│  Role: Architect → structured audits                    │</span></span>
+<span class="line"><span>│  Persistence: beta_test_sessions + beta_test_exchanges  │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────────┘</span></span></code></pre>
+<p>Why single architect? Because quality feedback requires <strong>context accumulation</strong>. ClawOne remembers what it found last week. It tracks whether FlowPilot fixed the issues. It recognizes patterns across multiple audit cycles. A rotating pool of reviewers loses all of that.</p>
+<hr>
+<h2 id="channel-role-in-2026">Channel Role in 2026</h2>
+<p>In the current architecture, OpenResponses operates alongside MCP and A2A:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Channel</th><th>Protocol</th><th>Current Role</th></tr></thead><tbody><tr><td><strong>OpenResponses</strong> (synchronous)</td><td>OpenAI Responses API</td><td>Bounded QA tasks with schema-locked outputs</td></tr><tr><td><strong>A2A Swarm</strong> (asynchronous)</td><td>JSON-RPC 2.0</td><td>Dispatch, peer context, status checks</td></tr><tr><td><strong>MCP</strong> (tool/resources)</td><td>Streamable HTTP</td><td>Primary inspection and finding ingestion</td></tr></tbody></table>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>"Review the skill registry for description quality"</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ▼</span></span>
+<span class="line"><span>OpenResponses channel (port 18789)</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── JSON schema enforced</span></span>
+<span class="line"><span>     ├── Structured findings: { severity, category, recommendation }</span></span>
+<span class="line"><span>     └── Deterministic, auditable output</span></span></code></pre>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>"How's everything going?"</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ▼</span></span>
+<span class="line"><span>A2A Swarm channel (port 18800)</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── Free-form conversation</span></span>
+<span class="line"><span>     ├── Context-aware (site intelligence injected)</span></span>
+<span class="line"><span>     └── Natural language, exploratory</span></span></code></pre>
+<p>The key insight now is more precise: <strong>use MCP for broad inspection, A2A for orchestration, and OpenResponses for bounded high-trust tasks.</strong> Each channel has a distinct job in the loop.</p>
+<h2 id="business-value-30-second-supplier-shortlist">Business Value: 30-Second Supplier Shortlist</h2>
+<p>Why does this matter outside engineering teams? Because protocol-level agent federation compresses decision cycles that normally take days.</p>
+<p>A concrete procurement scenario:</p>
+<ol>
+<li>A buyer publishes a structured RFP request to participating supplier agents</li>
+<li>Supplier agents return schema-valid proposals (price, delivery window, SLA, compliance flags)</li>
+<li>A federated evaluator agent compares all responses using the same scoring rubric</li>
+<li>The procurement agent receives a ranked shortlist with audit trail</li>
+</ol>
+<p>Result: <strong>in roughly 30 seconds, the buyer has a defensible shortlist</strong> instead of spending days collecting PDF responses, normalizing formats, and manually comparing terms.</p>
+<p>The business value is not “agents talking to agents” as a technical novelty. The value is:</p>
+<ul>
+<li>Faster cycle time from request to decision</li>
+<li>Higher consistency (all responses in one schema)</li>
+<li>Better governance (traceable scoring and rationale)</li>
+<li>Lower coordination cost across organizations</li>
+</ul>
+<p>This is the same principle used in QA federation: protocols are how autonomous systems become operationally reliable across boundaries.</p>
+<hr>
+<h2 id="the-beta-test-framework">The Beta Test Framework</h2>
+<p>ClawOne’s findings are persisted in a purpose-built schema:</p>
+<h3 id="sessions">Sessions</h3>
+<p>Each audit is a <strong>session</strong> — a bounded interaction with a specific scenario:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D">// beta_test_sessions</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#B392F0">  id</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"session-uuid"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  peer_name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"ClawOne"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  scenario</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Skill registry audit — description quality"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  status</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"completed"</span><span style="color:#E1E4E8">,           </span><span style="color:#6A737D">// running | completed | failed</span></span>
+<span class="line"><span style="color:#B392F0">  started_at</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-03-28T14:00:00Z"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  completed_at</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-03-28T14:03:42Z"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  duration_ms</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">222000</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  summary</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Found 4 high-severity issues in skill descriptions..."</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="findings">Findings</h3>
+<p>Each session produces <strong>findings</strong> — specific, actionable observations:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D">// beta_test_findings</span></span>
+<span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#B392F0">  session_id</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"session-uuid"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  title</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Skill 'manage_blog' has vague description"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  type</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"skill_quality"</span><span style="color:#E1E4E8">,         </span><span style="color:#6A737D">// ux | skill_quality | security | performance</span></span>
+<span class="line"><span style="color:#B392F0">  severity</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"high"</span><span style="color:#E1E4E8">,              </span><span style="color:#6A737D">// low | medium | high | critical</span></span>
+<span class="line"><span style="color:#B392F0">  description</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"Description says 'Manages blog posts' — too vague for intent scoring. Should include Use when/NOT for markers."</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#B392F0">  context</span><span style="color:#E1E4E8">: { </span><span style="color:#B392F0">skill_name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"manage_blog"</span><span style="color:#E1E4E8">, </span><span style="color:#B392F0">current_description</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"..."</span><span style="color:#E1E4E8"> },</span></span>
+<span class="line"><span style="color:#B392F0">  resolved_at</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">null</span><span style="color:#6A737D">              // Set when FlowPilot addresses it</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="exchanges">Exchanges</h3>
+<p>The conversation <em>between</em> the agents is preserved as <strong>exchanges</strong> — a rich taxonomy of 11 message types:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>observation   → "I notice the soul file has grown 40% since last audit"</span></span>
+<span class="line"><span>instruction   → "Focus on skills with less than 50 chars in description"</span></span>
+<span class="line"><span>feedback      → "The booking flow handles edge cases well"</span></span>
+<span class="line"><span>learning      → "Pattern: skills created by the agent tend to have better descriptions"</span></span>
+<span class="line"><span>action_request → "Please run a heartbeat so I can observe the objective selection"</span></span>
+<span class="line"><span>action_result  → "Heartbeat completed: 5 objectives evaluated, 2 advanced"</span></span>
+<span class="line"><span>question       → "Why does manage_newsletters use a different AI provider?"</span></span>
+<span class="line"><span>acknowledgment → "Understood, moving to security review"</span></span>
+<span class="line"><span>suggestion     → "Consider adding a TTL to accounting template memories"</span></span>
+<span class="line"><span>error          → "Could not access the skill registry — permission denied"</span></span>
+<span class="line"><span>status_update  → "Audit 60% complete, 3 findings so far"</span></span></code></pre>
+<p>This taxonomy exists because early experiments used only “message” and “response” — which made it impossible to distinguish observations from instructions from questions in the audit log. The richer taxonomy made the feedback loop <strong>parseable by both humans and agents</strong>.</p>
+<hr>
+<h2 id="the-feedback-loop-in-action">The Feedback Loop in Action</h2>
+<p>Here’s what a real audit cycle looks like:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Day 1, 14:00 — FlowPilot triggers scheduled QA objective</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── Sends audit request to ClawOne via OpenResponses</span></span>
+<span class="line"><span>     │   "Review skill descriptions for intent-scoring quality"</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── ClawOne creates beta_test_session</span></span>
+<span class="line"><span>     │   Scenario: "Skill Description Quality Audit"</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── ClawOne examines 100+ skills</span></span>
+<span class="line"><span>     │   Logs exchanges: observation, observation, question, observation</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── ClawOne produces 6 findings:</span></span>
+<span class="line"><span>     │   2 high (vague descriptions)</span></span>
+<span class="line"><span>     │   3 medium (missing NOT-for markers)</span></span>
+<span class="line"><span>     │   1 low (inconsistent naming)</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     └── Session completed, summary written</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Day 1, 14:04 — FlowPilot receives structured findings</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── Creates objective: "Fix 2 high-severity skill descriptions"</span></span>
+<span class="line"><span>     │   Status: proposed</span></span>
+<span class="line"><span>     │   Success criteria: { source: "qa_audit", type: "skill_quality" }</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── Next heartbeat picks up the objective</span></span>
+<span class="line"><span>     │   Uses skill_update to rewrite descriptions</span></span>
+<span class="line"><span>     │   Adds "Use when:" and "NOT for:" markers</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     └── Marks findings as resolved_at</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Day 3, 14:00 — Next scheduled audit</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     ├── ClawOne checks: were previous findings addressed?</span></span>
+<span class="line"><span>     │   ✅ 2 high-severity: resolved</span></span>
+<span class="line"><span>     │   ⚠️ 1 medium: partially addressed</span></span>
+<span class="line"><span>     │</span></span>
+<span class="line"><span>     └── New session, new findings, cycle continues</span></span></code></pre>
+<p>The critical element: <strong>findings become objectives</strong>. ClawOne doesn’t just report problems — its reports feed directly into FlowPilot’s goal-driven execution loop. The fix happens autonomously.</p>
+<hr>
+<h2 id="what-clawone-actually-found">What ClawOne Actually Found</h2>
+<p>Over several weeks of persistent QA sessions, ClawOne surfaced issues that no test suite would have caught:</p>
+<h3 id="1-soul-drift">1. Soul Drift</h3>
+<blockquote>
+<p><em>“The soul file has accumulated 3 paragraphs that weren’t in the original template. The tone has shifted from ‘direct consultant’ to ‘enthusiastic helper’. This may not match the site owner’s intent.”</em></p>
+</blockquote>
+<p>This is the kind of observation that requires reading the soul file, remembering what it looked like before, and making a judgment call about whether the change is intentional. A test can check if the soul exists. Only an agent can assess if it <em>drifted</em>.</p>
+<h3 id="2-skill-description-decay">2. Skill Description Decay</h3>
+<blockquote>
+<p><em>“12 of 100+ skills have descriptions under 40 characters. The intent scorer cannot reliably distinguish these from each other. Recommend expanding with Use when/NOT for markers.”</em></p>
+</blockquote>
+<p>FlowPilot had been creating skills autonomously (Law 4), but some self-created skills had minimal descriptions. ClawOne identified the pattern and FlowPilot fixed it by running <code>skill_update</code> on each one.</p>
+<h3 id="3-memory-accumulation">3. Memory Accumulation</h3>
+<blockquote>
+<p><em>“agent_memory contains 47 entries in the ‘fact’ category with no TTL. 12 of these reference data from over 30 days ago. Recommend setting expiry or archiving stale facts.”</em></p>
+</blockquote>
+<p>Memory grows silently. Without an external reviewer pointing out accumulation patterns, the context stack would gradually fill with obsolete facts.</p>
+<h3 id="4-objective-stagnation">4. Objective Stagnation</h3>
+<blockquote>
+<p><em>“Objective ‘Improve newsletter open rate’ has been ‘in_progress’ for 14 days with no activity entries linked to it. Either advance or archive.”</em></p>
+</blockquote>
+<p>This is stagnation detection (see <a href="/builder/21-stagnation-and-drift">Chapter 21</a>) performed by an external agent rather than an internal heuristic. The external perspective matters — FlowPilot might rationalize its own inaction.</p>
+<hr>
+<h2 id="lessons-learned">Lessons Learned</h2>
+<h3 id="what-worked">What worked</h3>
+<ol>
+<li>
+<p><strong>Structured findings → objectives pipeline</strong> — The most impactful architectural decision. Audit results that sit in a log are ignored. Audit results that become objectives get acted on.</p>
+</li>
+<li>
+<p><strong>Session persistence</strong> — Knowing what was found last time makes each subsequent audit more valuable. ClawOne could say “this was flagged last week and still isn’t fixed” — which changes the severity.</p>
+</li>
+<li>
+<p><strong>Exchange taxonomy</strong> — The 11 message types made audit logs useful for both human review and automated processing. An <code>observation</code> is different from a <code>suggestion</code> is different from an <code>action_request</code>.</p>
+</li>
+<li>
+<p><strong>Single Architect</strong> — Continuity matters more than diversity of opinion. One reviewer that knows your system deeply outperforms three reviewers that each see it fresh.</p>
+</li>
+</ol>
+<h3 id="what-surprised-us">What surprised us</h3>
+<ol>
+<li>
+<p><strong>The agent found things we didn’t think to test for</strong> — Soul drift, description decay, and memory accumulation are not in any standard test checklist. An agent with broad context can notice emergent patterns.</p>
+</li>
+<li>
+<p><strong>The feedback loop was genuinely bidirectional</strong> — ClawOne didn’t just find problems. It learned FlowPilot’s patterns and adapted its audit focus over time. The taxonomy <code>learning</code> message type captured these adaptations.</p>
+</li>
+<li>
+<p><strong>Audit frequency matters</strong> — Too frequent (every heartbeat) creates noise. Too infrequent (monthly) loses context. Weekly audits with a focused scenario per session was the sweet spot.</p>
+</li>
+</ol>
+<h3 id="what-to-watch-out-for">What to watch out for</h3>
+<ol>
+<li>
+<p><strong>Audit fatigue</strong> — If the operator agent starts dismissing findings without acting on them, the loop breaks. Monitor the <code>resolved_at</code> rate.</p>
+</li>
+<li>
+<p><strong>Scope creep in audits</strong> — ClawOne occasionally tried to audit things outside its expertise (UI design, pricing strategy). The scenario field in <code>beta_test_sessions</code> keeps audits focused.</p>
+</li>
+<li>
+<p><strong>Token cost</strong> — A thorough audit that reads 100+ skill descriptions, the soul file, recent memories, and objectives is expensive. Budget accordingly.</p>
+</li>
+</ol>
+<hr>
+<h2 id="why-openresponses-still-matters">Why OpenResponses Still Matters</h2>
+<p>OpenResponses remains strategically important even with MCP-first architecture:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>MCP loop:          Broad inspection, continuous discovery, direct platform reads/writes</span></span>
+<span class="line"><span>OpenResponses loop: Bounded assignment, strict schema, deterministic deliverable</span></span></code></pre>
+<p>When to use OpenResponses:</p>
+<ol>
+<li><strong>Compliance-sensitive audits</strong> — fixed output schema, easy to archive and diff</li>
+<li><strong>Regression checklists</strong> — same prompt, same schema, comparable cycle-over-cycle</li>
+<li><strong>Cross-agent contracts</strong> — one agent can require exact fields from another</li>
+<li><strong>Escalation audits</strong> — rerun a focused test with stricter output guarantees</li>
+</ol>
+<p>The practical recommendation for teams running autonomous agents in production:</p>
+<ul>
+<li>Run <strong>MCP + A2A</strong> as the default continuous loop</li>
+<li>Use <strong>OpenResponses</strong> as the deterministic lane for high-trust QA tasks</li>
+<li>Keep findings connected to objectives so reports become action</li>
+</ul>
+<hr>
+<p><em>The ultimate test of an autonomous agent is not whether it passes a static test suite. It’s whether it can operate in a living QA loop — exploratory where needed, deterministic where required, and continuously improving across cycles.</em></p>
+<p><em>Next: securing agentic systems — threat surfaces, guardrails, and production security patterns. <a href="/builder/29-security">Security →</a></em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/27-agent-driven-development" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Agent-Driven Development — The Autonomous QA Loop</span> </a> <a href="/builder/29-security" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Security for Agentic Systems</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>

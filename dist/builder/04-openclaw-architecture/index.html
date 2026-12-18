@@ -1,0 +1,814 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="The OpenClaw reference model — how it actually works — and how Flowwink adapted it for self-hosted business operations."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/04-openclaw-architecture/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="From OpenClaw to Flowwink | Clawable"><meta property="og:description" content="The OpenClaw reference model — how it actually works — and how Flowwink adapted it for self-hosted business operations."><meta property="og:url" content="https://clawable.org/builder/04-openclaw-architecture/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The OpenClaw reference model — how it actually works — and how Flowwink adapted it for self-hosted business operations."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="From OpenClaw to Flowwink | Clawable"><meta name="twitter:description" content="The OpenClaw reference model — how it actually works — and how Flowwink adapted it for self-hosted business operations."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"The OpenClaw reference model — how it actually works — and how Flowwink adapted it for self-hosted business operations.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"From OpenClaw to Flowwink","description":"The OpenClaw reference model — how it actually works — and how Flowwink adapted it for self-hosted business operations.","url":"https://clawable.org/builder/04-openclaw-architecture","mainEntityOfPage":"https://clawable.org/builder/04-openclaw-architecture","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"From OpenClaw to Flowwink","item":"https://clawable.org/builder/04-openclaw-architecture"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>From OpenClaw to Flowwink | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">04-openclaw-architecture</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> From OpenClaw to Flowwink </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> The OpenClaw reference model — how it actually works — and how Flowwink adapted it for self-hosted business operations. </p> <div class="prose prose-invert prose-lg max-w-none"> <h2 id="what-is-flowwink">What Is Flowwink?</h2>
+<p>Flowwink is a <strong>Business Operating System (BOS)</strong> — an open-source, self-hosted platform where an autonomous AI agent (FlowPilot) operates your entire business. Think Odoo meets OpenClaw: the full business platform, with the autonomous operator built in from the start. Each business runs its own isolated instance (self-hosted or in a managed cloud container), just like n8n or Supabase itself.</p>
+<h3 id="the-three-eras-of-business-software">The Three Eras of Business Software</h3>
+<ol>
+<li><strong>Tools era</strong> (1990s–2010s) — Separate apps. You operate each one manually.</li>
+<li><strong>SaaS era</strong> (2010s–2020s) — Cloud platforms. Easier to use, still human-driven.</li>
+<li><strong>Agent era</strong> (2025–) — AI operators. You set direction, the agent runs the business.</li>
+</ol>
+<p>FlowWink is built for the agent era. It bundles <strong>25+ modules</strong> that normally require 5-10 separate SaaS tools:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Category</th><th>Modules</th></tr></thead><tbody><tr><td><strong>Content</strong></td><td>CMS (pages), Blog, Knowledge Base, Forms, Content Hub</td></tr><tr><td><strong>Data</strong></td><td>Leads, Deals, Companies, Products, Orders, Bookings, Invoices, Inventory, Consultants</td></tr><tr><td><strong>Communication</strong></td><td>Newsletter, AI Chat, Live Support, Webinars</td></tr><tr><td><strong>Insights</strong></td><td>Analytics, Sales Intelligence</td></tr><tr><td><strong>System</strong></td><td>Global Elements, Federation (A2A), <strong>Accounting</strong>, <strong>Expense Reporting</strong>, <strong>SLA Monitor</strong></td></tr></tbody></table>
+<h3 id="quote-to-cash-lifecycle">Quote-to-Cash Lifecycle</h3>
+<p>FlowWink implements the full <strong>Quote-to-Cash</strong> lifecycle — from first contact to paid invoice:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Lead Capture → Qualification → Proposal/Quote → Deal Negotiation</span></span>
+<span class="line"><span>                                                    ↓</span></span>
+<span class="line"><span>Invoice ← Fulfillment ← Order ← Checkout ← Conversion</span></span></code></pre>
+<p>FlowPilot autonomously manages the entire pipeline: qualifying leads, drafting proposals, tracking deals, processing orders, managing inventory, and generating invoices.</p>
+<p><strong>Without FlowPilot</strong>, Flowwink works as a classic platform. An admin logs in, creates content, manages contacts, sends newsletters — all manually. The platform is a tool.</p>
+<p><strong>With FlowPilot</strong>, the same platform becomes autonomous. The agent operates the CMS, writes blog posts, qualifies leads, sends newsletters, analyzes performance — all without being asked. The platform becomes a digital employee.</p>
+<p>This dual nature — <strong>tool when you’re driving, employee when you’re not</strong> — is what makes Flowwink unique. The rest of this chapter dissects how both modes work architecturally.</p>
+<hr>
+<h2 id="the-core-insight">The Core Insight</h2>
+<p>OpenClaw’s fundamental insight — shared by all agentic systems that followed — is: <strong>the agent is not the model. The agent is the system around the model.</strong></p>
+<p>The LLM is a reasoning engine. The agent is the orchestration layer that decides what the LLM sees, what tools it can use, what it remembers, and when it acts.</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│                   THE AGENT SYSTEM                   │</span></span>
+<span class="line"><span>│                                                     │</span></span>
+<span class="line"><span>│  ┌─────────┐  ┌─────────┐  ┌─────────────────┐    │</span></span>
+<span class="line"><span>│  │ Memory  │  │ Skills  │  │   Prompt        │    │</span></span>
+<span class="line"><span>│  │ System  │  │ Registry│  │   Compiler      │    │</span></span>
+<span class="line"><span>│  └────┬────┘  └────┬────┘  └────────┬────────┘    │</span></span>
+<span class="line"><span>│       │            │                │              │</span></span>
+<span class="line"><span>│       └────────────┼────────────────┘              │</span></span>
+<span class="line"><span>│                    │                               │</span></span>
+<span class="line"><span>│                    ▼                               │</span></span>
+<span class="line"><span>│           ┌───────────────┐                        │</span></span>
+<span class="line"><span>│           │  LLM (reason) │                        │</span></span>
+<span class="line"><span>│           └───────┬───────┘                        │</span></span>
+<span class="line"><span>│                   │                               │</span></span>
+<span class="line"><span>│                   ▼                               │</span></span>
+<span class="line"><span>│           ┌───────────────┐                        │</span></span>
+<span class="line"><span>│           │ Tool Router   │                        │</span></span>
+<span class="line"><span>│           └───────┬───────┘                        │</span></span>
+<span class="line"><span>│                   │                               │</span></span>
+<span class="line"><span>│       ┌───────────┼───────────┐                    │</span></span>
+<span class="line"><span>│       ▼           ▼           ▼                    │</span></span>
+<span class="line"><span>│   Built-in    Skills      External                 │</span></span>
+<span class="line"><span>│   Tools       (on-demand) (webhooks)               │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────┘</span></span></code></pre>
+<p>This architectural pattern — separating the reasoning core from skills, memory, surfaces, and infrastructure — is what both OpenClaw and Flowwink converge on. The implementation details differ significantly.</p>
+<h3 id="the-breakthrough-three-text-files">The Breakthrough: Three Text Files</h3>
+<p>If there is one thing to take from this handbook, it is this:</p>
+<blockquote>
+<p><strong>Peter Steinberger defined an entire autonomous agent — its personality, its operating rules, and its daily routine — in three plaintext files: <code>SOUL.md</code>, <code>AGENTS.md</code>, and <code>HEARTBEAT.md</code>.</strong></p>
+</blockquote>
+<p>That’s the innovation. Not a framework. Not a database schema. Not a fine-tuned model. Three files that a human can read on a bus, edit in any text editor, and version-control in git.</p>
+<ul>
+<li><strong><code>SOUL.md</code></strong> — who the agent <em>is</em>: values, tone, boundaries, personality</li>
+<li><strong><code>AGENTS.md</code></strong> — how the agent <em>works</em>: operating rules, conventions, safety constraints</li>
+<li><strong><code>HEARTBEAT.md</code></strong> — what the agent <em>does when nobody is watching</em>: the autonomous checklist</li>
+</ul>
+<p>Everything else — the skill system, the memory tiers, the A2A protocols, the governance frameworks — builds on top of this foundation. When Flowwink moved from files to a database, when NemoClaw added sandboxing — they all preserved this core abstraction: <strong>an agent’s identity and behavior are defined in human-readable documents that the operator can always inspect and change.</strong></p>
+<p>This is why OpenClaw matters. Not because it’s the best agent runtime. Because it established the <em>language</em> for defining agents.</p>
+<hr>
+<h2 id="part-1-the-openclaw-reference-model">Part 1: The OpenClaw Reference Model</h2>
+<p><em>All claims in this section are verified against the OpenClaw source code at <code>github.com/openclaw</code>.</em></p>
+<h3 id="how-openclaws-system-prompt-works">How OpenClaw’s System Prompt Works</h3>
+<p>OpenClaw builds a system prompt from fixed sections. There is no “nine-layer” abstraction — the prompt is assembled directly:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Section</th><th>Purpose</th><th>Verified Source</th></tr></thead><tbody><tr><td><strong>Tooling</strong></td><td>Current tool list + short descriptions</td><td><code>docs/concepts/system-prompt.md:19</code></td></tr><tr><td><strong>Safety</strong></td><td>Guardrail reminder against power-seeking behavior</td><td><code>docs/concepts/system-prompt.md:20</code></td></tr><tr><td><strong>Skills</strong></td><td>Compact list with file paths; model reads <code>SKILL.md</code> on demand</td><td><code>docs/concepts/system-prompt.md:107-121</code></td></tr><tr><td><strong>Self-Update</strong></td><td>How to run <code>config.apply</code> and <code>update.run</code></td><td><code>docs/concepts/system-prompt.md:22</code></td></tr><tr><td><strong>Workspace</strong></td><td>Working directory path</td><td><code>docs/concepts/system-prompt.md:23</code></td></tr><tr><td><strong>Documentation</strong></td><td>Local path to docs + ClawHub reference</td><td><code>docs/concepts/system-prompt.md:24</code></td></tr><tr><td><strong>Workspace Files</strong></td><td>Injected: <code>AGENTS.md</code>, <code>SOUL.md</code>, <code>TOOLS.md</code>, <code>IDENTITY.md</code>, <code>USER.md</code>, <code>HEARTBEAT.md</code>, <code>BOOTSTRAP.md</code>, <code>MEMORY.md</code></td><td><code>docs/concepts/system-prompt.md:51-67</code></td></tr><tr><td><strong>Sandbox</strong></td><td>Sandboxed runtime info (when enabled)</td><td><code>docs/concepts/system-prompt.md:26</code></td></tr><tr><td><strong>Current Date</strong></td><td>User-local time + timezone</td><td><code>docs/concepts/system-prompt.md:27</code></td></tr><tr><td><strong>Reply Tags</strong></td><td>Optional reply tag syntax</td><td><code>docs/concepts/system-prompt.md:28</code></td></tr><tr><td><strong>Heartbeats</strong></td><td>Heartbeat prompt + ack behavior</td><td><code>docs/concepts/system-prompt.md:29</code></td></tr><tr><td><strong>Runtime</strong></td><td>Host, OS, node, model, repo root</td><td><code>docs/concepts/system-prompt.md:30</code></td></tr><tr><td><strong>Reasoning</strong></td><td>Visibility level + reasoning toggle</td><td><code>docs/concepts/system-prompt.md:31</code></td></tr></tbody></table>
+<p><strong>Key constraints:</strong></p>
+<ul>
+<li>Bootstrap files (workspace files) are capped at 20,000 chars per file, 150,000 chars total (<code>agents.defaults.bootstrapMaxChars</code>, <code>bootstrapTotalMaxChars</code>)</li>
+<li>Skills are NOT injected as full instructions — only name, description, and file path. The model reads <code>SKILL.md</code> on demand via the <code>read</code> tool</li>
+<li>Sub-agent sessions only inject <code>AGENTS.md</code> + <code>TOOLS.md</code> (no soul, identity, heartbeat, etc.)</li>
+</ul>
+<h3 id="how-openclaws-skill-system-works">How OpenClaw’s Skill System Works</h3>
+<p>Skills are <strong>file-based</strong>. Each skill is a directory containing a <code>SKILL.md</code> file:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>~/.openclaw/workspace/skills/</span></span>
+<span class="line"><span>  ├── weather/</span></span>
+<span class="line"><span>  │   └── SKILL.md</span></span>
+<span class="line"><span>  ├── github/</span></span>
+<span class="line"><span>  │   └── SKILL.md</span></span>
+<span class="line"><span>  └── canvas/</span></span>
+<span class="line"><span>      └── SKILL.md</span></span></code></pre>
+<p><strong>Discovery:</strong> OpenClaw watches <code>skills/*/SKILL.md</code> for changes and auto-discovers new skills (<code>src/agents/skills/refresh.ts:85-93</code>).</p>
+<p><strong>Loading:</strong> The system prompt includes a compact list:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#E1E4E8">&#x3C;</span><span style="color:#85E89D">available_skills</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">  &#x3C;</span><span style="color:#85E89D">skill</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">>weather&#x3C;/</span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">description</span><span style="color:#E1E4E8">>Check weather for any city&#x3C;/</span><span style="color:#85E89D">description</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">    &#x3C;</span><span style="color:#85E89D">location</span><span style="color:#E1E4E8">>~/.openclaw/workspace/skills/weather/SKILL.md&#x3C;/</span><span style="color:#85E89D">location</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">  &#x3C;/</span><span style="color:#85E89D">skill</span><span style="color:#E1E4E8">></span></span>
+<span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">available_skills</span><span style="color:#E1E4E8">></span></span></code></pre>
+<p>The model then uses the <code>read</code> tool to load <code>SKILL.md</code> when it decides the skill is relevant. This is <strong>lazy loading by design</strong> — the full skill instructions are never injected into the system prompt unless the model explicitly reads them.</p>
+<p><strong>ClawHub:</strong> OpenClaw integrates with <a href="https://clawhub.ai">ClawHub</a>, a skill/plugin marketplace. Skills can be installed via <code>openclaw plugins install clawhub:&#x3C;package></code>.</p>
+<h3 id="how-openclaws-memory-works">How OpenClaw’s Memory Works</h3>
+<p>OpenClaw uses <strong>files on disk</strong> as its memory system:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>File</th><th>Purpose</th><th>Verified Source</th></tr></thead><tbody><tr><td><code>AGENTS.md</code></td><td>Operational rules, conventions, safety rules</td><td><code>docs/concepts/system-prompt.md:55</code></td></tr><tr><td><code>SOUL.md</code></td><td>Persona, values, tone</td><td><code>docs/concepts/system-prompt.md:56</code></td></tr><tr><td><code>TOOLS.md</code></td><td>Tool preferences, blocked tools</td><td><code>docs/concepts/system-prompt.md:57</code></td></tr><tr><td><code>IDENTITY.md</code></td><td>Name, role, emoji, avatar</td><td><code>docs/concepts/system-prompt.md:58</code></td></tr><tr><td><code>USER.md</code></td><td>User preferences, context</td><td><code>docs/concepts/system-prompt.md:59</code></td></tr><tr><td><code>HEARTBEAT.md</code></td><td>Heartbeat checklist (what to check on each cycle)</td><td><code>docs/concepts/system-prompt.md:60</code></td></tr><tr><td><code>MEMORY.md</code></td><td>Persistent memory (injected every turn)</td><td><code>docs/concepts/system-prompt.md:62</code></td></tr><tr><td><code>memory/*.md</code></td><td>Daily memory files (on-demand via tools, NOT auto-injected)</td><td><code>docs/concepts/system-prompt.md:69-71</code></td></tr></tbody></table>
+<p>These files are <strong>injected into the context window</strong> on every agent turn. This means they consume tokens. OpenClaw’s approach trades token efficiency for simplicity — no database, no vector search, just files.</p>
+<h3 id="working-memory-and-skill-budget">Working Memory and Skill Budget</h3>
+<p>Human operators have limited working memory: we can only juggle a handful of items at once before focus degrades. Agents have the same constraint, except the “working memory” is measured in tokens and tool definitions rather than tasks and conversations.</p>
+<p>OpenClaw and Flowwink both encode this as explicit <em>skill budgets</em>:</p>
+<ul>
+<li><strong>OpenClaw</strong> keeps skills lightweight in the prompt and lazy-loads full instructions via the <code>read</code> tool. Its skills loader enforces caps such as <code>maxSkillsInPrompt</code> and <code>maxSkillsPromptChars</code> (defaults ≈150 skills and 30,000 characters, configurable via <code>config.skills.limits</code>) so a large Skill Hub cannot silently blow up the context window.</li>
+<li><strong>Flowwink/FlowPilot</strong> gives each autonomous heartbeat a fixed token budget and tracks how much of that budget has been consumed. As usage rises, it progressively trims and compacts tool definitions and narrows the visible skill set instead of letting every skill compete for attention on every loop.</li>
+</ul>
+<p>The design lesson is simple: as your agent’s capabilities grow from “a few tools” to “dozens or hundreds of skills,” you must treat <strong>skill selection and token budgeting</strong> as first-class architecture. A powerful agent is not the one with the most skills installed — it is the one with a small, well-curated working set per decision.</p>
+<h3 id="how-openclaws-heartbeat-works">How OpenClaw’s Heartbeat Works</h3>
+<ul>
+<li><strong>Default interval:</strong> 30 minutes (<code>docs/gateway/heartbeat.md:23</code>)</li>
+<li><strong>Mechanism:</strong> The agent receives the prompt: <em>“Read HEARTBEAT.md if it exists (workspace context). Follow it strictly. Do not infer or repeat old tasks from prior chats. If nothing needs attention, reply HEARTBEAT_OK.”</em></li>
+<li><strong>Autonomy:</strong> The agent reads its <code>HEARTBEAT.md</code> checklist and decides what to do. There is no fixed protocol — the model reasons about what needs attention.</li>
+<li><strong>Skip logic:</strong> If <code>HEARTBEAT.md</code> is effectively empty (only headers/whitespace), the heartbeat is skipped to save API calls.</li>
+</ul>
+<h3 id="how-openclaws-a2a-works">How OpenClaw’s A2A Works</h3>
+<p>OpenClaw provides <strong>intra-process session coordination</strong> via three tools:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool</th><th>Purpose</th><th>Verified Source</th></tr></thead><tbody><tr><td><code>sessions_list</code></td><td>List active sessions with metadata</td><td><code>src/agents/tools/sessions-list-tool.ts:43</code></td></tr><tr><td><code>sessions_history</code></td><td>Fetch transcript for another session</td><td><code>src/agents/tools/sessions-history-tool.ts:178</code></td></tr><tr><td><code>sessions_send</code></td><td>Send a message to another session</td><td><code>src/agents/tools/sessions-send-tool.ts:99</code></td></tr></tbody></table>
+<p>This enables multi-agent coordination within a single OpenClaw instance. It is <strong>NOT</strong> Google’s A2A protocol — it is OpenClaw’s own session-level messaging system.</p>
+<h3 id="how-openclaws-concurrency-works">How OpenClaw’s Concurrency Works</h3>
+<ul>
+<li>Queue-based: default lane (<code>main</code>) processes inbound + main heartbeats</li>
+<li>Configurable via <code>agents.defaults.maxConcurrent</code> for parallel sessions</li>
+<li>Sub-agents get isolated sessions with separate context</li>
+</ul>
+<hr>
+<h2 id="part-2-how-flowwink-adapts-the-pattern">Part 2: How Flowwink Adapts the Pattern</h2>
+<p><em>Everything in this section is Flowwink’s own design. It is inspired by OpenClaw but architecturally different.</em></p>
+<h3 id="the-self-hosted-shift">The Self-Hosted Shift</h3>
+<p>OpenClaw is single-user: one human, one agent, files on disk. Flowwink is <strong>self-hosted, one instance per business</strong> — like Odoo, n8n, or Supabase itself. Each deployment is an isolated Supabase project with its own database, auth, and edge functions. In managed cloud mode, each tenant runs in isolated containers. This is not shared multi-tenancy — it is <strong>instance-level isolation</strong>.</p>
+<p>Row-Level Security (RLS) still matters: within an instance, RLS isolates data between admin roles, public visitors, and internal system processes. But the trust boundary is the instance, not a shared database.</p>
+<p>This deployment model changes several architectural decisions:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Concern</th><th>OpenClaw</th><th>Flowwink</th></tr></thead><tbody><tr><td>Storage</td><td>Markdown files on disk</td><td>PostgreSQL tables with RLS (per instance)</td></tr><tr><td>Auth</td><td>Channel allowlists</td><td>Supabase Auth + JWT</td></tr><tr><td>Runtime</td><td>Node.js Gateway daemon</td><td>Deno Edge Functions (Supabase)</td></tr><tr><td>Protocol</td><td>WebSocket control plane</td><td>HTTP/SSE</td></tr><tr><td>Deployment</td><td>Single machine</td><td>Self-hosted or managed cloud container per business</td></tr><tr><td>Multi-agent</td><td>Session tools within one process</td><td>Separate edge functions per surface</td></tr></tbody></table>
+<h3 id="flowwinks-edge-functions">Flowwink’s Edge Functions</h3>
+<p>Flowwink runs on Supabase Edge Functions (Deno). Each function serves a specific role in the agent system:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Edge Function</th><th>Trigger</th><th>Purpose</th></tr></thead><tbody><tr><td><code>agent-operate</code></td><td>Admin sends message</td><td>Interactive session — admin talks to FlowPilot</td></tr><tr><td><code>chat-completion</code></td><td>Visitor sends message</td><td>Public chat — visitor talks to the public-facing agent</td></tr><tr><td><code>flowpilot-heartbeat</code></td><td>12h cron</td><td>Autonomous cycle — 7-step protocol (self-heal, propose, plan, advance, automate, reflect, remember)</td></tr><tr><td><code>agent-execute</code></td><td>Called by reason core</td><td>Skill execution gateway — routes to correct handler, enforces approval gating</td></tr><tr><td><code>agent-reason</code></td><td>Called by any surface</td><td>Shared reasoning core — ReAct loop, prompt compilation, tool routing</td></tr><tr><td><code>signal-ingest</code></td><td>Webhook</td><td>External event ingestion — form submissions, payment events, etc.</td></tr><tr><td><code>agent-card</code></td><td>GET request</td><td>A2A discovery — publishes agent capabilities to peers</td></tr><tr><td><code>a2a-ingest</code></td><td>POST from peer</td><td>A2A gateway — authenticates peer, routes to skill or chat</td></tr><tr><td><code>a2a-outbound</code></td><td>Agent calls peer</td><td>A2A outbound — calls external agents</td></tr><tr><td><code>a2a-discover</code></td><td>Agent needs peer info</td><td>A2A discovery — fetches remote Agent Cards</td></tr><tr><td><code>setup-flowpilot</code></td><td>Admin triggers onboarding</td><td>Seeds soul, identity, skills, memory for a new agent</td></tr></tbody></table>
+<p><strong>Key principle:</strong> <code>agent-reason</code> is the shared module. <code>agent-operate</code>, <code>chat-completion</code>, and <code>flowpilot-heartbeat</code> all call it with different configurations — scope, streaming mode, and context. No logic duplication.</p>
+<h3 id="the-dual-agent-architecture">The Dual-Agent Architecture</h3>
+<p>Flowwink runs <strong>two separate agent surfaces</strong> that share the same reasoning core but have different capabilities:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌──────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│              agent-reason.ts                  │</span></span>
+<span class="line"><span>│         (shared reasoning module)             │</span></span>
+<span class="line"><span>└──────────────────┬───────────────────────────┘</span></span>
+<span class="line"><span>                   │</span></span>
+<span class="line"><span>        ┌──────────┴──────────┐</span></span>
+<span class="line"><span>        ▼                     ▼</span></span>
+<span class="line"><span>┌───────────────┐    ┌──────────────────┐</span></span>
+<span class="line"><span>│  FlowAgent    │    │  Public Chat     │</span></span>
+<span class="line"><span>│  (admin)      │    │  (visitors)      │</span></span>
+<span class="line"><span>│               │    │                  │</span></span>
+<span class="line"><span>│  scope:       │    │  scope:          │</span></span>
+<span class="line"><span>│  internal     │    │  external        │</span></span>
+<span class="line"><span>│               │    │                  │</span></span>
+<span class="line"><span>│  Can:         │    │  Can:            │</span></span>
+<span class="line"><span>│  - Write blog │    │  - Answer FAQs   │</span></span>
+<span class="line"><span>│  - Send email │    │  - Book meetings │</span></span>
+<span class="line"><span>│  - Manage CRM │    │  - Capture leads │</span></span>
+<span class="line"><span>│  - Run reports│    │  - Recommend     │</span></span>
+<span class="line"><span>│  - Approve    │    │                  │</span></span>
+<span class="line"><span>│    actions    │    │  Cannot:         │</span></span>
+<span class="line"><span>│               │    │  - Modify data   │</span></span>
+<span class="line"><span>│               │    │  - Access admin  │</span></span>
+<span class="line"><span>│               │    │  - Send emails   │</span></span>
+<span class="line"><span>└───────────────┘    └──────────────────┘</span></span></code></pre>
+<p><strong>FlowAgent</strong> (admin-side, <code>agent-operate</code>):</p>
+<ul>
+<li>Triggered by the business owner via the admin UI</li>
+<li>Has access to ALL skills marked <code>internal</code> or <code>both</code></li>
+<li>Can draft content, manage CRM, analyze data, send newsletters</li>
+<li>Destructive actions require approval (<code>requires_approval: true</code>)</li>
+</ul>
+<p><strong>Public Chat</strong> (visitor-side, <code>chat-completion</code>):</p>
+<ul>
+<li>Triggered by website visitors</li>
+<li>Only has access to skills marked <code>external</code> or <code>both</code></li>
+<li>Can answer questions from knowledge base, book appointments, capture lead info</li>
+<li>Cannot modify any data — read-only + booking</li>
+</ul>
+<p><strong>Why this matters:</strong> The scope system (<code>internal</code>/<code>external</code>/<code>both</code>) enforces this separation at the architecture level. A visitor can never accidentally access admin tools. An admin can never accidentally expose internal operations to visitors.</p>
+<h3 id="flowwinks-prompt-architecture">Flowwink’s Prompt Architecture</h3>
+<p>Flowwink assembles its system prompt from 9 ordered layers. This is <strong>Flowwink’s design</strong>, not OpenClaw’s:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>#</th><th>Layer</th><th>Purpose</th><th>Source</th></tr></thead><tbody><tr><td>1</td><td><strong>Core Instructions</strong></td><td>Grounding rules, safety, mode identity</td><td>Hardcoded</td></tr><tr><td>2</td><td><strong>Tool Definitions</strong></td><td>What the agent can do</td><td>Built-in + DB skills</td></tr><tr><td>3</td><td><strong>Skills Registry</strong></td><td>Available capabilities</td><td><code>agent_skills</code> table</td></tr><tr><td>4</td><td><strong>Model Aliases</strong></td><td>Provider routing</td><td>AI config resolver</td></tr><tr><td>5</td><td><strong>Protocol Specs</strong></td><td>Reply directives, output format</td><td>Parser rules</td></tr><tr><td>6</td><td><strong>Runtime Info</strong></td><td>Domain context (CMS schema, data counts)</td><td>Domain pack</td></tr><tr><td>7</td><td><strong>Workspace Files</strong></td><td>Soul, identity, operational rules</td><td><code>agent_memory</code> keys</td></tr><tr><td>8</td><td><strong>Bootstrap Hooks</strong></td><td>Skill instructions (lazy loaded)</td><td>On-demand fetch</td></tr><tr><td>9</td><td><strong>Inbound Context</strong></td><td>Current conversation + objectives + memory</td><td>Session data</td></tr></tbody></table>
+<p><strong>Loading strategy:</strong></p>
+<ul>
+<li>Layers 1-3: loaded at startup (static)</li>
+<li>Layers 4-6: loaded per-session (configurable)</li>
+<li>Layers 7-9: loaded per-turn (dynamic)</li>
+</ul>
+<h3 id="flowwinks-react-loop">Flowwink’s ReAct Loop</h3>
+<p>The reasoning core uses a ReAct (Reason → Act → Observe) loop. The general pattern is shared with OpenClaw and other agentic systems, but the constants are Flowwink-specific:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Input (message / heartbeat / event)</span></span>
+<span class="line"><span>        │</span></span>
+<span class="line"><span>        ▼</span></span>
+<span class="line"><span>┌─── reason() ────────────────────────────────────┐</span></span>
+<span class="line"><span>│                                                  │</span></span>
+<span class="line"><span>│  1. Build system prompt (9 layers)               │</span></span>
+<span class="line"><span>│  2. Assemble tools (built-in + DB skills)        │</span></span>
+<span class="line"><span>│  3. Call LLM                                     │</span></span>
+<span class="line"><span>│                                                  │</span></span>
+<span class="line"><span>│  4. LLM returns response:                        │</span></span>
+<span class="line"><span>│     ├── Text only → return to surface            │</span></span>
+<span class="line"><span>│     └── Tool calls → execute each:               │</span></span>
+<span class="line"><span>│         ├── Built-in tool → handlers.ts          │</span></span>
+<span class="line"><span>│         └── DB skill → handler router            │</span></span>
+<span class="line"><span>│                                                  │</span></span>
+<span class="line"><span>│  5. Append tool results to conversation          │</span></span>
+<span class="line"><span>│  6. Budget check (tokens, iterations)            │</span></span>
+<span class="line"><span>│  7. If budget OK and more tool calls → go to 3  │</span></span>
+<span class="line"><span>│  8. Return final response                        │</span></span>
+<span class="line"><span>│                                                  │</span></span>
+<span class="line"><span>└──────────────────────────────────────────────────┘</span></span>
+<span class="line"><span>        │</span></span>
+<span class="line"><span>        ▼</span></span>
+<span class="line"><span>   Response (text / SSE stream / tool results)</span></span></code></pre>
+<p><strong>Flowwink-specific constants:</strong></p>
+<ul>
+<li><code>MAX_ITERATIONS = 6</code> (interactive) / <code>8</code> (heartbeat)</li>
+<li><code>MAX_CONTEXT_TOKENS = 80,000</code></li>
+<li><code>SUMMARY_THRESHOLD = 60,000</code> (triggers compaction)</li>
+</ul>
+<h3 id="flowwinks-handler-abstraction">Flowwink’s Handler Abstraction</h3>
+<p>Flowwink decouples skill definitions from implementations using handler strings. This is <strong>Flowwink’s design</strong> — OpenClaw does not use this pattern:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Prefix</th><th>Implementation</th><th>Example</th></tr></thead><tbody><tr><td><code>edge:</code></td><td>Supabase Edge Function</td><td><code>edge:qualify-lead</code></td></tr><tr><td><code>module:</code></td><td>In-process handler</td><td><code>module:blog</code></td></tr><tr><td><code>db:</code></td><td>Direct database query</td><td><code>db:page_views</code></td></tr><tr><td><code>webhook:</code></td><td>External HTTP call</td><td><code>webhook:n8n</code></td></tr><tr><td><code>a2a:</code></td><td>Agent-to-agent peer</td><td><code>a2a:SoundSpace</code></td></tr></tbody></table>
+<p>This means you can change how a skill is implemented without changing the agent’s understanding of what it does.</p>
+<h3 id="flowwinks-memory-architecture">Flowwink’s Memory Architecture</h3>
+<p>Flowwink replaces OpenClaw’s file-based memory with a 4-tier PostgreSQL system. This is <strong>Flowwink’s design</strong> — OpenClaw uses files on disk:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tier</th><th>What</th><th>Storage</th><th>Access</th></tr></thead><tbody><tr><td><strong>L1: Session</strong></td><td>Current conversation</td><td>In-memory / <code>chat_messages</code></td><td>Linear scan</td></tr><tr><td><strong>L2: Working</strong></td><td>Recent memories (top 20-30)</td><td><code>agent_memory</code></td><td>Key/category filter</td></tr><tr><td><strong>L3: Long-term</strong></td><td>All persisted facts</td><td><code>agent_memory</code></td><td>Full-text search</td></tr><tr><td><strong>L4: Semantic</strong></td><td>Vector embeddings</td><td><code>agent_memory.embedding</code></td><td>pgvector cosine similarity</td></tr></tbody></table>
+<p>The concept categories (<code>soul</code>, <code>identity</code>, <code>agents</code>, <code>facts</code>, <code>preferences</code>) mirror OpenClaw’s workspace files but live in database rows instead of markdown files.</p>
+<h3 id="flowwinks-three-surfaces">Flowwink’s Three Surfaces</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Surface</th><th>Trigger</th><th>Mode</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Interactive</strong></td><td>User message</td><td>Streaming</td><td>Real-time conversation</td></tr><tr><td><strong>Autonomous</strong></td><td>Cron/schedule</td><td>Non-streaming</td><td>Self-directed operation</td></tr><tr><td><strong>External</strong></td><td>Event/webhook</td><td>Non-streaming</td><td>Reactive processing</td></tr></tbody></table>
+<p>In Flowwink:</p>
+<ul>
+<li>Interactive = <code>agent-operate</code> (admin) / <code>chat-completion</code> (visitor)</li>
+<li>Autonomous = <code>flowpilot-heartbeat</code> (12h cron)</li>
+<li>External = <code>signal-ingest</code> (webhook endpoint)</li>
+</ul>
+<p><strong>All three surfaces share the same reasoning core.</strong> This is LAW 10: Unified Reasoning Core. No logic duplication.</p>
+<h3 id="flowwinks-concurrency-model">Flowwink’s Concurrency Model</h3>
+<p>Lane-based locking — <strong>Flowwink’s design:</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>heartbeat    → lane: "heartbeat"           (TTL: 15 min)</span></span>
+<span class="line"><span>operate      → lane: "operate:{convId}"    (TTL: 5 min)</span></span></code></pre>
+<p>Lane-based locking prevents:</p>
+<ul>
+<li>Two heartbeats running simultaneously</li>
+<li>Multiple operate sessions colliding</li>
+<li>Resource contention on shared state</li>
+</ul>
+<p>The lock is time-boxed (TTL) — if the agent crashes, the lock auto-expires. No zombie locks.</p>
+<h3 id="flowwinks-safety-architecture">Flowwink’s Safety Architecture</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>Mechanism</th><th>Purpose</th></tr></thead><tbody><tr><td><strong>Skill scope</strong></td><td><code>internal</code> / <code>external</code> / <code>both</code></td><td>Prevent visitor-facing agents from accessing admin tools</td></tr><tr><td><strong>Approval gating</strong></td><td><code>requires_approval: true</code></td><td>Human must approve destructive actions</td></tr><tr><td><strong>Self-healing</strong></td><td>Auto-quarantine after 3 failures</td><td>Prevent cascading failures</td></tr><tr><td><strong>Token budget</strong></td><td>Hard limit on context size</td><td>Prevent runaway costs</td></tr><tr><td><strong>Iteration cap</strong></td><td>Max 6-8 tool rounds</td><td>Prevent infinite loops</td></tr><tr><td><strong>Wall-clock timeout</strong></td><td>120s hard abort</td><td>Prevent hung processes</td></tr><tr><td><strong>Grounding rules</strong></td><td>Hardcoded in prompt layer 1</td><td>Safety rules that can never be overridden</td></tr></tbody></table>
+<hr>
+<h2 id="pattern-index--openclaw-inspired-business-processes">Pattern Index — OpenClaw-Inspired Business Processes</h2>
+<p>The rest of this handbook uses the OpenClaw reference model and Flowwink adaptation to illustrate a handful of concrete business patterns you can copy or adapt:</p>
+<ul>
+<li>
+<p><strong>Pattern 1: Specialist QA Claw for Your Product</strong><br>
+Use OpenClaw as a dedicated QA agent for your own SaaS or internal tools. Define a <code>SOUL.md</code> and <code>AGENTS.md</code> focused on audits, expose a typed <code>/v1/responses</code> endpoint, and have your system call it after changes. The FlowPilot + QA Claw loop in chapter 3 shows this in production.</p>
+</li>
+<li>
+<p><strong>Pattern 2: Agentic CMS/CRM (FlowPilot Pattern)</strong><br>
+Take the OpenClaw laws (soul, agents, heartbeat, skills, memory) and apply them to a self-hosted business platform. Flowwink/FlowPilot is one example: FlowPilot operates pages, blog, CRM, email, and analytics as a digital employee instead of a dashboard.</p>
+</li>
+<li>
+<p><strong>Pattern 3: Role-Based Swarms on ClawStack</strong><br>
+Run multiple specialist OpenClaw agents — QA, SEO, Dev, Research — as separate services on a VPS. Use ClawStack to provision and route them, and use <code>/v1/responses</code> + A2A to delegate work between them and your own systems.</p>
+</li>
+<li>
+<p><strong>Pattern 4: Company-Level Orchestrator with Paperclip</strong><br>
+Treat individual Claws as “employees” and use an orchestration layer (Paperclip) as the “company” that sets objectives, delegates tasks, and enforces budgets and governance across agents.</p>
+</li>
+<li>
+<p><strong>Pattern 5: Secure Perimeter and Governance (NemoClaw, DefenseClaw)</strong><br>
+Wrap personal or business agents in security and governance layers. NemoClaw adds sandboxing and policy controls around OpenClaw. DefenseClaw adds scanning, blocking, and audit logging for skills, MCP servers, and agent actions. This handbook references them as examples of how the ecosystem is hardening the same architectural patterns.</p>
+</li>
+</ul>
+<p>You do not need to adopt these specific projects to use the patterns. The point is that once you understand the OpenClaw laws and the Flowwink adaptation, you can design your own OpenClaw-inspired business processes along the same lines.</p>
+<p>Taken together, these patterns form an operating system for OpenClaw-inspired business processes: agents for each function, a swarm layer to coordinate them, and a company layer to govern them.</p>
+<hr>
+<h2 id="open-questions-for-agentic-layers">Open Questions for Agentic Layers</h2>
+<p>This handbook is opinionated, but it is not the final word. The OpenClaw ecosystem, Flowwink, and related projects are all still discovering what “good” looks like for agentic systems. A few questions keep showing up in code, issues, and production stories:</p>
+<ul>
+<li><strong>Memory architecture.</strong> How do we give agents enough continuity to feel reliable, without turning every prompt into an unbounded dump of history or creating opaque, un-auditable vector stores? OpenClaw’s file-based memory and Flowwink’s tiered database memory are two different answers to the same tension.</li>
+<li><strong>Governance and self-modification.</strong> How much freedom should an agent have to rewrite its own soul, skills, and protocols? Where should hard boundaries live (files, policies, approval flows), and how do we detect and roll back drift when it goes wrong?</li>
+<li><strong>Multi-agent coordination.</strong> When you move from one agent to swarms and company-level orchestrators, how should objectives, budgets, and memory be shared? OpenClaw’s session tools, ClawStack swarms, and Paperclip-style control planes all explore different compositions.</li>
+<li><strong>Model-agnostic orchestration.</strong> If the agent layer is supposed to work across providers, how much normalization and fallback should it own? At what point does “supports any LLM” become too thin to be meaningful, and where is it worth specializing for a particular model’s strengths?</li>
+<li><strong>Heartbeats, scheduling, and health.</strong> How often should autonomous loops run, what token and time budgets are acceptable, and how do we detect when an agent is stuck in an unproductive pattern? Flowwink’s heartbeat budgets and health logging are one attempt; OpenClaw operators are actively asking for richer dashboards and stagnation detection.</li>
+<li><strong>Observability and debugging.</strong> What level of logging, tracing, and replay is needed so that operators can understand <em>why</em> an agent did something, not just <em>what</em> it did? Techniques from microservices (structured logs, traces, metrics) are only starting to be applied to agent runs.</li>
+<li><strong>Human-in-the-loop experience.</strong> When should the agent act unilaterally, when should it ask for approval, and how should proposed actions be presented so that humans feel in control rather than out of the loop?</li>
+</ul>
+<p>Clawable exists partly to host this conversation. The patterns in this chapter are a snapshot of what works today. The open questions above are an invitation for you—as a builder, operator, or leader—to push the architecture forward.</p>
+<hr>
+<h2 id="why-this-architecture-works">Why This Architecture Works</h2>
+<p>This architecture works because it separates concerns:</p>
+<ol>
+<li><strong>Surfaces</strong> handle I/O (how the agent communicates)</li>
+<li><strong>Reasoning core</strong> handles cognition (how the agent thinks)</li>
+<li><strong>Skills</strong> handle capability (what the agent can do)</li>
+<li><strong>Memory</strong> handles continuity (what the agent knows)</li>
+<li><strong>Infrastructure</strong> handles reliability (how the agent runs)</li>
+</ol>
+<p>Each layer can evolve independently. You can add new channels without touching the reasoning core. You can add new skills without changing the memory system. You can upgrade the LLM without rewriting the surfaces.</p>
+<p>This is the principle that makes agentic systems maintainable: <strong>separation of concerns at the architectural level.</strong></p>
+<p>OpenClaw proved the pattern with a very large GitHub star count (hundreds of thousands as of the April 2026 snapshot cited in <code>SOURCES.md</code>) and production deployments worldwide. Flowwink is a separate product — a full self-hosted SaaS ERP where the autonomous agent is a native first-class component, not a layer added on top.</p>
+<hr>
+<p><em>OpenClaw is the reference model for autonomous agents. Flowwink is a self-hosted business platform that was designed with the same principles from the ground up. Understanding both — and where they differ — is the foundation for building your own agentic system.</em></p>
+<p><em>Next: the control plane layer — Claude Code, Cursor, thin wrappers, and what creates a real moat. <a href="/builder/05-control-plane">The Agentic Control Plane →</a></em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/03-clawable-openclaw" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">We Run a Claw</span> </a> <a href="/builder/05-control-plane" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">The Agentic Control Plane</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>

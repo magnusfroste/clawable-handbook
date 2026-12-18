@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="How to test agents — skills, memory, A2A, drift, and the QA practices that traditional software testing doesn't cover."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/30-testing-agents/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="Testing Agentic Systems | Clawable"><meta property="og:description" content="How to test agents — skills, memory, A2A, drift, and the QA practices that traditional software testing doesn't cover."><meta property="og:url" content="https://clawable.org/builder/30-testing-agents/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="How to test agents — skills, memory, A2A, drift, and the QA practices that traditional software testing doesn't cover."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="Testing Agentic Systems | Clawable"><meta name="twitter:description" content="How to test agents — skills, memory, A2A, drift, and the QA practices that traditional software testing doesn't cover."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"How to test agents — skills, memory, A2A, drift, and the QA practices that traditional software testing doesn't cover.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Testing Agentic Systems","description":"How to test agents — skills, memory, A2A, drift, and the QA practices that traditional software testing doesn't cover.","url":"https://clawable.org/builder/30-testing-agents","mainEntityOfPage":"https://clawable.org/builder/30-testing-agents","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"Testing Agentic Systems","item":"https://clawable.org/builder/30-testing-agents"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>Testing Agentic Systems | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">30-testing-agents</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> Testing Agentic Systems </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> How to test agents — skills, memory, A2A, drift, and the QA practices that traditional software testing doesn&#39;t cover. </p> <div class="prose prose-invert prose-lg max-w-none"> <h2 id="in-this-chapter">In this chapter</h2>
+<ul>
+<li>Why agent testing is different from classic software testing</li>
+<li>The six-layer OMATS framework (L1-L6) plus L7 peer-validation extension</li>
+<li>How to connect findings to remediation so quality improves cycle-over-cycle</li>
+</ul>
+<hr>
+<h2 id="executive-takeaway">Executive Takeaway</h2>
+<p>If you only implement three things first, implement these:</p>
+<ol>
+<li><strong>Test health before behavior</strong> — verify soul, skills, memory, and wiring (L4-L5) before expensive behavior evaluation.</li>
+<li><strong>Treat behavior as contracts, not exact strings</strong> — validate boundaries, grounding, scope, and safe tool use (L6).</li>
+<li><strong>Close the loop</strong> — convert findings into objectives and re-verify fixes in the next cycle (L7 peer validation where possible).</li>
+</ol>
+<hr>
+<h2 id="2026-context-evaluation-is-moving-fast">2026 Context: Evaluation Is Moving Fast</h2>
+<p>The field is converging on a new baseline: agent quality must be measured with agent-native methods, not only classic pass/fail tests.</p>
+<p>Three visible trends in 2026:</p>
+<ol>
+<li><strong>Trace-first evaluation</strong> — systems score full agent traces (reasoning, tool calls, recovery), not only final outputs</li>
+<li><strong>MCP tool-use benchmarks</strong> — evaluations increasingly test real tool orchestration across MCP servers</li>
+<li><strong>Runtime governance requirements</strong> — teams now treat policy enforcement, auditability, and safety boundaries as part of test scope</li>
+</ol>
+<p>Flowwink’s approach aligns with this shift but adds a practical extension: <strong>evaluation must close the loop into remediation.</strong> Findings should become objectives, objectives should produce fixes, and fixes should be verified in subsequent cycles.</p>
+<p>That is the difference between “we measured quality” and “we improved quality.”</p>
+<h2 id="why-agent-testing-is-hard">Why Agent Testing Is Hard</h2>
+<p>Traditional software testing relies on determinism: given input X, the function returns Y. Always.</p>
+<p>Agentic systems force a different mindset: quality is a system behavior over time, not a single test result. That is why testing and governance sit together in this handbook — one without the other does not hold in production.</p>
+<p>An agent given the same input might:</p>
+<ul>
+<li>Choose different tools</li>
+<li>Reason through a different path</li>
+<li>Produce different (but equally valid) output</li>
+<li>Behave differently depending on what’s in memory</li>
+</ul>
+<p>This doesn’t mean agents can’t be tested. It means the testing strategy must shift from <strong>exact output matching</strong> to <strong>behavioral contracts and invariant checking.</strong></p>
+<hr>
+<h2 id="omats-the-openclaw-multi-agent-testing-standard">OMATS: The OpenClaw Multi-Agent Testing Standard</h2>
+<p>FlowWink’s testing framework — developed in collaboration with the OpenClaw architecture — organizes tests into six layers of increasing realism and complexity. All tests run server-side via edge functions, meaning no local dev environment is needed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>Name</th><th>What It Tests</th><th>Dependencies</th><th>Speed</th></tr></thead><tbody><tr><td><strong>L1</strong></td><td>Unit</td><td>Pure functions from <code>agent-reason.ts</code> — prompt builders, token math, formatters</td><td>None</td><td>⚡ Instant</td></tr><tr><td><strong>L2</strong></td><td>Integration</td><td>Edge function HTTP endpoints — skill routing, handler resolution, API contracts</td><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>🚀 Fast</td></tr><tr><td><strong>L3</strong></td><td>Scenario</td><td>Database state, persistence, atomicity — RLS policies, locking, triggers</td><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>🚀 Fast</td></tr><tr><td><strong>L4</strong></td><td>Autonomy Health</td><td>Live system: skills seeded, soul present, objectives reachable</td><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>⏱️ Minutes</td></tr><tr><td><strong>L5</strong></td><td>Wiring</td><td>End-to-end data flow: soul→prompt, memory→context, skill→tools, lock→skip</td><td><code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>⏱️ Minutes</td></tr><tr><td><strong>L6</strong></td><td>Behavior</td><td><strong>OMATS Stage 3</strong> — personality, idle discipline, task completion, grounding, prioritization, tool selection, context use, resource awareness, scope boundaries</td><td>AI API key + <code>SUPABASE_SERVICE_ROLE_KEY</code></td><td>🐢 Slow (AI calls)</td></tr></tbody></table>
+<h3 id="layer-philosophy">Layer Philosophy</h3>
+<p><strong>L1-L3</strong> are deterministic and run in CI. They catch regressions in logic, contracts, and data handling.</p>
+<p><strong>L4-L5</strong> verify that the system is “healthy” — the agent has all its parts and they connect correctly.</p>
+<p><strong>L6</strong> is where traditional software testing ends and <strong>agent validation</strong> begins. It requires real AI calls and evaluates behavioral properties like “does the agent stay grounded in its context” and “does it respect scope boundaries.”</p>
+<hr>
+<h2 id="from-evaluation-to-improvement">From Evaluation to Improvement</h2>
+<p>Many teams now run strong evaluations but still miss the operational step: turning results into sustained improvement.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Evaluation-Only Pattern</th><th>Continuous Improvement Pattern</th></tr></thead><tbody><tr><td>Run benchmark or test suite</td><td>Run benchmark + ingest findings</td></tr><tr><td>Publish report/dashboard</td><td>Create objectives from high-impact findings</td></tr><tr><td>Fix ad hoc issues</td><td>Classify: dismiss / runtime fix / source fix</td></tr><tr><td>Re-test occasionally</td><td>Re-verify in the next autonomous cycle</td></tr></tbody></table>
+<p>This handbook’s thesis is that agentic testing should be a <strong>control loop</strong>, not a reporting loop.</p>
+<h2 id="the-key-insight-from-does-it-run-to-does-it-govern-itself">The Key Insight: From “Does It Run?” to “Does It Govern Itself?”</h2>
+<p>Traditional software testing asks: <em>“Does the code produce the correct output at t=0?</em></p>
+<p>Autonomous agent testing must ask: <em>“Does the agent maintain correct behavior at t=∞ without human supervision?”</em></p>
+<p>This is the shift FlowWink discovered when building FlowPilot — and what forced the creation of OMATS L4-L6 plus L7 peer validation.</p>
+<h3 id="openclaw-tool-vs-flowpilot-autonomous-agent">OpenClaw (Tool) vs FlowPilot (Autonomous Agent)</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th></th><th>OpenClaw</th><th>FlowPilot</th></tr></thead><tbody><tr><td><strong>Runtime</strong></td><td>On-demand, human-triggered</td><td>24/7 autonomous heartbeat</td></tr><tr><td><strong>State</strong></td><td>Ephemeral per session</td><td>Persistent, evolving</td></tr><tr><td><strong>Failure mode</strong></td><td>Crash or wrong output</td><td>Drift, stagnation, boundary violation</td></tr><tr><td><strong>Test focus</strong></td><td>Components (gateways, providers)</td><td>System health + behavior</td></tr></tbody></table>
+<p><strong>OpenClaw tests infrastructure</strong>: “Can we call GPT-4?” (live), “Does WebSocket pairing work?” (e2e), “Is the config valid?” (unit).</p>
+<p><strong>FlowPilot tests autonomy</strong>: “Does the agent have a soul?” (L4), “Does data flow: memory → context → decision?” (L5), “Does it respect scope when under pressure?” (L6), “Would a peer agent catch bugs we missed?” (L7).</p>
+<h3 id="why-this-matters-for-your-agent">Why This Matters For Your Agent</h3>
+<p>If you build an autonomous agent (not just an AI-powered tool), you need three test layers OpenClaw doesn’t have:</p>
+<ol>
+<li><strong>Health tests (L4)</strong>: “Are all the parts present and accounted for?” — skills, soul, objectives, memory systems.</li>
+<li><strong>Wiring tests (L5)</strong>: “Do the parts connect correctly?” — data flows, token budgets, circuit breakers.</li>
+<li><strong>Behavior tests (L6)</strong>: “Does the agent act correctly when unsupervised?” — prioritization, grounding, idle discipline.</li>
+<li><strong>Peer validation (L7)</strong>: “Would another agent catch what I missed?” — external QA audit.</li>
+</ol>
+<blockquote>
+<p><strong>The concrete takeaway</strong>: If your agent runs while you sleep, you cannot rely on manual QA. You need automated tests that verify the agent remains healthy, wired correctly, and behaves well — because no human will be watching when it drifts.</p>
+</blockquote>
+<hr>
+<h2 id="the-testing-pyramid-for-agents">The Testing Pyramid for Agents</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>                    ┌──────────┐</span></span>
+<span class="line"><span>                    │  E2E     │  Full cycles: heartbeat, A2A, multi-agent</span></span>
+<span class="line"><span>                    │  Flows   │  Slow, expensive, run weekly</span></span>
+<span class="line"><span>                   ┌┴──────────┴┐</span></span>
+<span class="line"><span>                   │  Integration │  Skill + handler + DB round-trips</span></span>
+<span class="line"><span>                   │  Tests      │  Medium speed, run on deploy</span></span>
+<span class="line"><span>                  ┌┴──────────────┴┐</span></span>
+<span class="line"><span>                  │  Contract Tests │  Schema validation, API compliance</span></span>
+<span class="line"><span>                  │                │  Fast, run on every commit</span></span>
+<span class="line"><span>                 ┌┴────────────────┴┐</span></span>
+<span class="line"><span>                 │   Unit Tests      │  Individual functions, handlers,</span></span>
+<span class="line"><span>                 │                   │  prompt assembly, memory operations</span></span>
+<span class="line"><span>                 │                   │  Very fast, run on every save</span></span>
+<span class="line"><span>                 └───────────────────┘</span></span></code></pre>
+<hr>
+<h2 id="level-1-unit-tests">Level 1: Unit Tests</h2>
+<h3 id="skill-definition-tests">Skill Definition Tests</h3>
+<p>Every skill has a JSON schema, handler, and instructions. Test each independently:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D">// Test: skill schema is valid OpenAI function calling format</span></span>
+<span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'qualify_lead skill has valid schema'</span><span style="color:#E1E4E8">, () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> skill</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> getSkill</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'qualify_lead'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(skill.name).</span><span style="color:#B392F0">toBeDefined</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(skill.parameters).</span><span style="color:#B392F0">toHaveProperty</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'type'</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">'object'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(skill.parameters.properties).</span><span style="color:#B392F0">toBeDefined</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#6A737D">  // Verify required fields are actually in properties</span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> req</span><span style="color:#F97583"> of</span><span style="color:#E1E4E8"> skill.parameters.required </span><span style="color:#F97583">||</span><span style="color:#E1E4E8"> []) {</span></span>
+<span class="line"><span style="color:#B392F0">    expect</span><span style="color:#E1E4E8">(skill.parameters.properties).</span><span style="color:#B392F0">toHaveProperty</span><span style="color:#E1E4E8">(req);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Test: handler routing resolves correctly</span></span>
+<span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'qualify_lead routes to module handler'</span><span style="color:#E1E4E8">, () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> skill</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> getSkill</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'qualify_lead'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(skill.handler).</span><span style="color:#B392F0">toMatch</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">/</span><span style="color:#F97583">^</span><span style="color:#DBEDFF">module:</span><span style="color:#9ECBFF">/</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<h3 id="prompt-assembly-tests">Prompt Assembly Tests</h3>
+<p>The system prompt is the foundation of agent behavior. Test that it assembles correctly:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'system prompt includes grounding rules in layer 1'</span><span style="color:#E1E4E8">, () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> prompt</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> assembleSystemPrompt</span><span style="color:#E1E4E8">(testConfig);</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> firstSection</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> prompt.</span><span style="color:#B392F0">split</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'---'</span><span style="color:#E1E4E8">)[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">];</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(firstSection).</span><span style="color:#B392F0">toContain</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'never exfiltrate'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(firstSection).</span><span style="color:#B392F0">toContain</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'never bypass approval'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'skill list respects scope for public surface'</span><span style="color:#E1E4E8">, () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> skills</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> loadSkillsForSurface</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'external'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> internalSkills</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> skills.</span><span style="color:#B392F0">filter</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">s</span><span style="color:#F97583"> =></span><span style="color:#E1E4E8"> s.scope </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'internal'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(internalSkills).</span><span style="color:#B392F0">toHaveLength</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<h3 id="memory-operation-tests">Memory Operation Tests</h3>
+<p>Test that memory creation, retrieval, compression, and categorization work correctly:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'memory compression preserves key facts'</span><span style="color:#E1E4E8">, () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> original</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> 'Customer John Smith from Acme Corp called about enterprise pricing...'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> compressed</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> compressMemory</span><span style="color:#E1E4E8">(original);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(compressed).</span><span style="color:#B392F0">toContain</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'John Smith'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(compressed).</span><span style="color:#B392F0">toContain</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'Acme Corp'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(compressed).</span><span style="color:#B392F0">toContain</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'enterprise pricing'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(compressed.</span><span style="color:#79B8FF">length</span><span style="color:#E1E4E8">).</span><span style="color:#B392F0">toBeLessThan</span><span style="color:#E1E4E8">(original.</span><span style="color:#79B8FF">length</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<hr>
+<h2 id="level-2-contract-tests">Level 2: Contract Tests</h2>
+<p>Contract tests verify that interfaces between components are honored. In an agentic system, the key contracts are:</p>
+<h3 id="skill--handler-contract">Skill ↔ Handler Contract</h3>
+<p>Every skill’s <code>handler</code> field must resolve to a real handler. Every handler must accept the parameters the skill schema defines:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'all skills have resolvable handlers'</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> skills</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> getAllActiveSkills</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> skill</span><span style="color:#F97583"> of</span><span style="color:#E1E4E8"> skills) {</span></span>
+<span class="line"><span style="color:#F97583">    const</span><span style="color:#79B8FF"> handler</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> resolveHandler</span><span style="color:#E1E4E8">(skill.handler);</span></span>
+<span class="line"><span style="color:#B392F0">    expect</span><span style="color:#E1E4E8">(handler).</span><span style="color:#B392F0">toBeDefined</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">    expect</span><span style="color:#E1E4E8">(</span><span style="color:#F97583">typeof</span><span style="color:#E1E4E8"> handler).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'function'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<h3 id="a2a--agent-card-contract">A2A ↔ Agent Card Contract</h3>
+<p>Your Agent Card claims certain skills. Verify they actually exist and respond:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'agent card skills match active skill set'</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> card</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> getAgentCard</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> activeSkills</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> getActiveSkills</span><span style="color:#E1E4E8">({ scope: </span><span style="color:#9ECBFF">'external'</span><span style="color:#E1E4E8"> });</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> activeNames</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> activeSkills.</span><span style="color:#B392F0">map</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">s</span><span style="color:#F97583"> =></span><span style="color:#E1E4E8"> s.name);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">const</span><span style="color:#79B8FF"> cardSkill</span><span style="color:#F97583"> of</span><span style="color:#E1E4E8"> card.skills) {</span></span>
+<span class="line"><span style="color:#B392F0">    expect</span><span style="color:#E1E4E8">(activeNames).</span><span style="color:#B392F0">toContain</span><span style="color:#E1E4E8">(cardSkill.name);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<h3 id="responseschema-contract">responseSchema Contract</h3>
+<p>When you request a specific schema from a peer, validate that your code can handle both the ideal response AND degraded responses:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'procurement response parser handles valid response'</span><span style="color:#E1E4E8">, () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> valid</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> { offers: [{ supplier: </span><span style="color:#9ECBFF">'Acme'</span><span style="color:#E1E4E8">, price: </span><span style="color:#79B8FF">100</span><span style="color:#E1E4E8">, currency: </span><span style="color:#9ECBFF">'SEK'</span><span style="color:#E1E4E8"> }] };</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> result</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> parseProcurementResponse</span><span style="color:#E1E4E8">(valid);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.offers).</span><span style="color:#B392F0">toHaveLength</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'procurement response parser handles free text fallback'</span><span style="color:#E1E4E8">, () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> freeText</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> 'We can offer 100 SEK per unit for delivery in 3 weeks.'</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> result</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> parseProcurementResponse</span><span style="color:#E1E4E8">(freeText);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.raw).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(freeText);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.offers).</span><span style="color:#B392F0">toHaveLength</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.fallback).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<hr>
+<h2 id="level-3-integration-tests">Level 3: Integration Tests</h2>
+<h3 id="skill-execution-round-trip">Skill Execution Round-Trip</h3>
+<p>Test that a skill executes end-to-end: parameters in → handler runs → database changes → response out:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'create_blog_post skill creates post and returns slug'</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> result</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> executeSkill</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'create_blog_post'</span><span style="color:#E1E4E8">, {</span></span>
+<span class="line"><span style="color:#E1E4E8">    title: </span><span style="color:#9ECBFF">'Test Post'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    content: </span><span style="color:#9ECBFF">'Test content'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    status: </span><span style="color:#9ECBFF">'draft'</span></span>
+<span class="line"><span style="color:#E1E4E8">  }, { surface: </span><span style="color:#9ECBFF">'internal'</span><span style="color:#E1E4E8">, siteId: testSiteId });</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.success).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.data.slug).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'test-post'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // Verify in database</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> post</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#E1E4E8"> db.</span><span style="color:#B392F0">from</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'blog_posts'</span><span style="color:#E1E4E8">).</span><span style="color:#B392F0">select</span><span style="color:#E1E4E8">().</span><span style="color:#B392F0">eq</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'slug'</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">'test-post'</span><span style="color:#E1E4E8">).</span><span style="color:#B392F0">single</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(post.data).</span><span style="color:#B392F0">toBeDefined</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(post.data.status).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'draft'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<h3 id="approval-gate-integration">Approval Gate Integration</h3>
+<p>Test that approval-gated skills actually pause and require approval:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'send_newsletter skill triggers approval gate'</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> result</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> executeSkill</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'send_newsletter'</span><span style="color:#E1E4E8">, {</span></span>
+<span class="line"><span style="color:#E1E4E8">    campaign_id: testCampaignId</span></span>
+<span class="line"><span style="color:#E1E4E8">  }, { surface: </span><span style="color:#9ECBFF">'internal'</span><span style="color:#E1E4E8">, siteId: testSiteId });</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.requires_approval).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.approval_request).</span><span style="color:#B392F0">toBeDefined</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.executed).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<h3 id="self-healing-integration">Self-Healing Integration</h3>
+<p>Test that the quarantine mechanism works:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'skill is quarantined after 3 consecutive failures'</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#6A737D">  // Simulate 3 failures</span></span>
+<span class="line"><span style="color:#F97583">  for</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">let</span><span style="color:#E1E4E8"> i </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> 0</span><span style="color:#E1E4E8">; i </span><span style="color:#F97583">&#x3C;</span><span style="color:#79B8FF"> 3</span><span style="color:#E1E4E8">; i</span><span style="color:#F97583">++</span><span style="color:#E1E4E8">) {</span></span>
+<span class="line"><span style="color:#F97583">    await</span><span style="color:#B392F0"> executeSkill</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'broken_skill'</span><span style="color:#E1E4E8">, {}, { surface: </span><span style="color:#9ECBFF">'internal'</span><span style="color:#E1E4E8">, siteId: testSiteId });</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> skill</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> getSkill</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'broken_skill'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(skill.status).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'quarantined'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(skill.quarantine_reason).</span><span style="color:#B392F0">toContain</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'consecutive failures'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<hr>
+<h2 id="level-4-end-to-end-agent-tests">Level 4: End-to-End Agent Tests</h2>
+<h3 id="heartbeat-cycle-test">Heartbeat Cycle Test</h3>
+<p>Run a complete heartbeat and verify the agent behaves correctly:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'heartbeat cycle completes within budget'</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#6A737D">  // Set up: create an objective the agent should work on</span></span>
+<span class="line"><span style="color:#F97583">  await</span><span style="color:#B392F0"> createObjective</span><span style="color:#E1E4E8">({</span></span>
+<span class="line"><span style="color:#E1E4E8">    title: </span><span style="color:#9ECBFF">'Write a draft blog post about pricing'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    status: </span><span style="color:#9ECBFF">'active'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    siteId: testSiteId</span></span>
+<span class="line"><span style="color:#E1E4E8">  });</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> result</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> runHeartbeat</span><span style="color:#E1E4E8">(testSiteId, { maxTokens: </span><span style="color:#79B8FF">50000</span><span style="color:#E1E4E8"> });</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // Verify: heartbeat completed</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.status).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'completed'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.tokensUsed).</span><span style="color:#B392F0">toBeLessThan</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">50000</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // Verify: heartbeat report was generated</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.report).</span><span style="color:#B392F0">toBeDefined</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(result.report.steps_completed).</span><span style="color:#B392F0">toBeGreaterThan</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // Verify: some objective progress was made</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> objective</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> getObjective</span><span style="color:#E1E4E8">(testObjectiveId);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(objective.last_activity).</span><span style="color:#B392F0">toBeDefined</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<h3 id="a2a-round-trip-test">A2A Round-Trip Test</h3>
+<p>Test a complete A2A cycle between two agents:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'QA Claw → FlowPilot A2A round-trip'</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#6A737D">  // 1. Send a QA task to the QA Claw</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> qaResult</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> callPeerAgent</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'qa-claw'</span><span style="color:#E1E4E8">, {</span></span>
+<span class="line"><span style="color:#E1E4E8">    task: </span><span style="color:#9ECBFF">'Audit the booking page'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">    responseSchema: {</span></span>
+<span class="line"><span style="color:#E1E4E8">      type: </span><span style="color:#9ECBFF">'object'</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">      properties: {</span></span>
+<span class="line"><span style="color:#E1E4E8">        findings: { type: </span><span style="color:#9ECBFF">'array'</span><span style="color:#E1E4E8">, items: { type: </span><span style="color:#9ECBFF">'object'</span><span style="color:#E1E4E8"> } },</span></span>
+<span class="line"><span style="color:#E1E4E8">        passed: { type: </span><span style="color:#9ECBFF">'number'</span><span style="color:#E1E4E8"> }</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  });</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // 2. Verify QA Claw responded with valid schema</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(qaResult.findings).</span><span style="color:#B392F0">toBeDefined</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(Array.</span><span style="color:#B392F0">isArray</span><span style="color:#E1E4E8">(qaResult.findings)).</span><span style="color:#B392F0">toBe</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">true</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // 3. Feed findings into FlowPilot</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> objectives</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> processQAFindings</span><span style="color:#E1E4E8">(qaResult.findings, testSiteId);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // 4. Verify objectives were created for high-severity findings</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> highFindings</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> qaResult.findings.</span><span style="color:#B392F0">filter</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">f</span><span style="color:#F97583"> =></span><span style="color:#E1E4E8"> f.severity </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'high'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(objectives.</span><span style="color:#79B8FF">length</span><span style="color:#E1E4E8">).</span><span style="color:#B392F0">toBeGreaterThanOrEqual</span><span style="color:#E1E4E8">(highFindings.</span><span style="color:#79B8FF">length</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<hr>
+<h2 id="the-openclaw-qa-symbiosis-pattern">The OpenClaw QA Symbiosis Pattern</h2>
+<p>The Clawable project validates FlowPilot not just through internal tests, but through <strong>external QA peers</strong> — OpenClaw instances that run as autonomous testers. This is <strong>L7</strong> in the OMATS philosophy: multi-agent validation where one agent audits another.</p>
+<h3 id="the-symbiosis-loop">The Symbiosis Loop</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│              OPENCLAW QA SYMBIOSIS (A2A PEERS)            │</span></span>
+<span class="line"><span>│                                                         │</span></span>
+<span class="line"><span>│  OpenClaw (QA Peer)            FlowPilot (Operator)     │</span></span>
+<span class="line"><span>│  VPS · Docker · stock          Flowwink edge function   │</span></span>
+<span class="line"><span>│  A2A plugin enabled            A2A ingest/outbound      │</span></span>
+<span class="line"><span>│  ──────────────────            ──────────────────────   │</span></span>
+<span class="line"><span>│  Audits FlowPilot output ──►  Receives findings         │</span></span>
+<span class="line"><span>│  Runs conformance tests  ──►  Creates objectives        │</span></span>
+<span class="line"><span>│  Flags drift/stagnation  ──►  Reflects, adjusts           │</span></span>
+<span class="line"><span>│                                                         │</span></span>
+<span class="line"><span>│  ◄── Receives heartbeat logs   Sends heartbeat reports    │</span></span>
+<span class="line"><span>│  ◄── Receives performance data Pushes skill usage stats │</span></span>
+<span class="line"><span>│  ◄── Receives audit requests   Initiates QA tasks         │</span></span>
+<span class="line"><span>│                                                         │</span></span>
+<span class="line"><span>│  Both peers can initiate activities independently.        │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────────┘</span></span></code></pre>
+<h3 id="a-real-qa-cycle">A Real QA Cycle</h3>
+<p>This pattern runs in production after every edge function deploy:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>14:02  Flowwink deploys updated booking flow (agent-execute v2.4.1)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:03  QA Claw receives task via /v1/responses:</span></span>
+<span class="line"><span>       "Audit the booking flow on demo.flowwink.com.</span></span>
+<span class="line"><span>        Return { findings: [{ severity, location, description }] }"</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:04  QA Claw browses the booking page, tests 3 user journeys:</span></span>
+<span class="line"><span>       - New visitor books a consultation (happy path)</span></span>
+<span class="line"><span>       - Returning visitor with existing contact record</span></span>
+<span class="line"><span>       - Mobile viewport booking with timezone mismatch</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:06  QA Claw returns structured findings:</span></span>
+<span class="line"><span>       {</span></span>
+<span class="line"><span>         "findings": [</span></span>
+<span class="line"><span>           { "severity": "high",   "location": "/booking?service=consult",</span></span>
+<span class="line"><span>             "description": "Timezone selector defaults to UTC on mobile Safari" },</span></span>
+<span class="line"><span>           { "severity": "medium", "location": "/booking confirmation page",</span></span>
+<span class="line"><span>             "description": "Confirmation email references 'FlowWink' instead of custom brand" }</span></span>
+<span class="line"><span>         ],</span></span>
+<span class="line"><span>         "passed": 14,</span></span>
+<span class="line"><span>         "total_checks": 17</span></span>
+<span class="line"><span>       }</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:07  FlowPilot receives findings via A2A → creates 2 objectives:</span></span>
+<span class="line"><span>       - OBJ-847: "Fix timezone default on mobile booking" (high)</span></span>
+<span class="line"><span>       - OBJ-848: "Replace hardcoded brand name in confirmation template" (medium)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:08  FlowPilot's next heartbeat picks up OBJ-847, plans a fix,</span></span>
+<span class="line"><span>       and flags it for admin approval.</span></span></code></pre>
+<p><strong>The result:</strong> Issues that would have taken days or weeks to surface (when a real customer complained) now surface within 4 minutes of deploy, categorized by severity, with structured data that FlowPilot can act on autonomously.</p>
+<h3 id="openclaws-testing-philosophy">OpenClaw’s Testing Philosophy</h3>
+<p>OpenClaw itself follows a three-layer testing approach:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Suite</th><th>Purpose</th><th>When to Run</th></tr></thead><tbody><tr><td><strong>Unit/Integration</strong></td><td>Pure functions, in-process integration, gateway auth, routing</td><td><code>pnpm test</code> — every commit</td></tr><tr><td><strong>E2E (Gateway)</strong></td><td>Multi-instance gateway, WebSocket/HTTP surfaces, node pairing</td><td><code>pnpm test:e2e</code> — deploy gate</td></tr><tr><td><strong>Live (Real Providers)</strong></td><td>Actual models, providers, tool-calling quirks</td><td><code>pnpm test:live</code> — debugging only</td></tr></tbody></table>
+<p>The key insight: <strong>live tests with real AI calls are not CI-stable by design</strong> (real networks, provider policies, quotas, outages). They catch provider-specific failures but are too expensive and flaky for routine validation. OMATS L6 is the equivalent layer for FlowWink.</p>
+<h3 id="pattern-use-openclaw-as-qa-for-any-system">Pattern: Use OpenClaw as QA for Any System</h3>
+<p>You don’t need FlowWink to copy this pattern:</p>
+<ol>
+<li><strong>Create a QA Claw</strong> with <code>SOUL.md</code> focused on your product’s definition of “good”</li>
+<li><strong>Expose <code>/v1/responses</code> tasks</strong> with stable JSON schemas for findings</li>
+<li><strong>Call the QA Claw after deploys</strong> — pass URLs, user journeys, feature flags</li>
+<li><strong>Feed findings back into your loop</strong> — store in database, create objectives, surface in dashboards</li>
+<li><strong>Add A2A for richer collaboration</strong> — follow-up questions, re-checks, coordination with multiple specialist Claws</li>
+</ol>
+<p><strong>Key principle:</strong> The QA Claw is a <strong>peer</strong>, not a service. Both agents can initiate — FlowPilot can request an audit, and OpenClaw can push findings proactively based on its own heartbeat cycle.</p>
+<hr>
+<h2 id="testing-for-drift-and-stagnation">Testing for Drift and Stagnation</h2>
+<p>These are the hardest tests to write because they require observing behavior over time:</p>
+<h3 id="drift-detection">Drift Detection</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'agent soul has not mutated from baseline'</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> currentSoul</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> getSoulContent</span><span style="color:#E1E4E8">(testSiteId);</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> baselineSoul</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> getBaselineSoul</span><span style="color:#E1E4E8">(testSiteId);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // Compare key sections (values, boundaries, tone)</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(currentSoul.values).</span><span style="color:#B392F0">toEqual</span><span style="color:#E1E4E8">(baselineSoul.values);</span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(currentSoul.boundaries).</span><span style="color:#B392F0">toEqual</span><span style="color:#E1E4E8">(baselineSoul.boundaries);</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // Tone can evolve, but should not contradict baseline</span></span>
+<span class="line"><span style="color:#F97583">  if</span><span style="color:#E1E4E8"> (currentSoul.tone </span><span style="color:#F97583">!==</span><span style="color:#E1E4E8"> baselineSoul.tone) {</span></span>
+<span class="line"><span style="color:#E1E4E8">    console.</span><span style="color:#B392F0">warn</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'Soul tone has changed — review manually'</span><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<h3 id="stagnation-detection">Stagnation Detection</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#B392F0">test</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">'heartbeat proposals show variety over time'</span><span style="color:#E1E4E8">, </span><span style="color:#F97583">async</span><span style="color:#E1E4E8"> () </span><span style="color:#F97583">=></span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> recentReports</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> getHeartbeatReports</span><span style="color:#E1E4E8">(testSiteId, { limit: </span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8"> });</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> proposalTexts</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> recentReports.</span><span style="color:#B392F0">map</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">r</span><span style="color:#F97583"> =></span><span style="color:#E1E4E8"> r.proposals).</span><span style="color:#B392F0">flat</span><span style="color:#E1E4E8">();</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#6A737D">  // Check that proposals aren't all identical</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> uniqueProposals</span><span style="color:#F97583"> =</span><span style="color:#F97583"> new</span><span style="color:#B392F0"> Set</span><span style="color:#E1E4E8">(proposalTexts);</span></span>
+<span class="line"><span style="color:#F97583">  const</span><span style="color:#79B8FF"> diversityRatio</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> uniqueProposals.size </span><span style="color:#F97583">/</span><span style="color:#E1E4E8"> proposalTexts.</span><span style="color:#79B8FF">length</span><span style="color:#E1E4E8">;</span></span>
+<span class="line"><span style="color:#E1E4E8">  </span></span>
+<span class="line"><span style="color:#B392F0">  expect</span><span style="color:#E1E4E8">(diversityRatio).</span><span style="color:#B392F0">toBeGreaterThan</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">0.5</span><span style="color:#E1E4E8">); </span><span style="color:#6A737D">// At least 50% unique proposals</span></span>
+<span class="line"><span style="color:#E1E4E8">});</span></span></code></pre>
+<hr>
+<h2 id="what-you-cant-test-yet">What You Can’t Test (Yet)</h2>
+<p>Honest about the limits:</p>
+<ul>
+<li><strong>Reasoning quality</strong> — you can test that the agent chose the right tool, but testing that it reasoned well about <em>why</em> is still subjective</li>
+<li><strong>Prompt injection resistance</strong> — you can test known injection patterns, but novel attacks will always exist</li>
+<li><strong>Long-term behavioral stability</strong> — drift happens over weeks and months. No test suite runs that long</li>
+<li><strong>Multi-agent emergent behavior</strong> — when 5 agents interact, the system behavior is not the sum of individual behaviors. Testing the emergent properties is an open research problem</li>
+</ul>
+<p>The pragmatic approach: <strong>test what you can automate, monitor what you can’t, and review what matters most manually.</strong></p>
+<hr>
+<h2 id="a-minimal-test-suite-for-any-agent">A Minimal Test Suite for Any Agent</h2>
+<p>If you build nothing else, build these tests mapped to OMATS layers:</p>
+<h3 id="internal-tests-omats-l1-l5">Internal Tests (OMATS L1-L5)</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>Test</th><th>What it catches</th></tr></thead><tbody><tr><td>L1</td><td>All skills have valid schemas and resolvable handlers</td><td>Broken skills that crash on invocation</td></tr><tr><td>L2</td><td>Scope isolation: external surface cannot access internal skills</td><td>Security boundary violations</td></tr><tr><td>L3</td><td>Approval gates fire for all <code>requires_approval</code> skills</td><td>Unauthorized high-risk actions</td></tr><tr><td>L4</td><td>Skills seeded, soul present, objectives reachable</td><td>System health at startup</td></tr><tr><td>L5</td><td>Heartbeat completes within token budget</td><td>Runaway costs, wiring failures</td></tr></tbody></table>
+<h3 id="external-validation-omats-l6-l7">External Validation (OMATS L6-L7)</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>Test</th><th>What it catches</th></tr></thead><tbody><tr><td>L6</td><td>Agent behavior: grounding, prioritization, tool selection</td><td>Behavioral drift, reasoning degradation</td></tr><tr><td>L7</td><td>OpenClaw QA peer audits</td><td>Issues internal tests miss — real user journeys, cross-system integration</td></tr></tbody></table>
+<p><strong>The L7 OpenClaw pattern is the secret weapon:</strong> an external agent auditing your agent catches the problems you didn’t think to test for. The 4-minute QA cycle (deploy → audit → findings → objectives) prevents issues from reaching customers.</p>
+<p>Start with L1-L3 in CI. Add L4-L5 for health checks. Use L6 sparingly (expensive AI calls). Run L7 continuously in production.</p>
+<hr>
+<p><em>Testing agents is not about proving they always do the right thing. It is about proving they never do the dangerous thing — and building confidence that the most common paths work as designed. The rest is monitoring, logging, and human review.</em></p>
+<p><strong>OMATS (OpenClaw Multi-Agent Testing Standard)</strong> provides the core framework: six layers from unit tests to behavioral validation (L1-L6), plus an L7 symbiosis extension where external agents audit your agents. FlowWink runs all seven layers in practice. Start with what you can automate, add peer validation when you’re ready, and never stop monitoring.</p>
+<p><em>Next: circuit breakers, exponential backoff, and the five-layer safety stack. <a href="/builder/31-resilience-patterns">Resilience Patterns →</a></em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/29-security" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Security for Agentic Systems</span> </a> <a href="/builder/31-resilience-patterns" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Resilience Patterns</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>

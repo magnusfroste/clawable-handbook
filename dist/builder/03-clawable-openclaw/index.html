@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="How the Clawable project runs stock OpenClaw as a production peer to FlowPilot — and uses the source as a reference for this handbook."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/03-clawable-openclaw/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="We Run a Claw | Clawable"><meta property="og:description" content="How the Clawable project runs stock OpenClaw as a production peer to FlowPilot — and uses the source as a reference for this handbook."><meta property="og:url" content="https://clawable.org/builder/03-clawable-openclaw/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="How the Clawable project runs stock OpenClaw as a production peer to FlowPilot — and uses the source as a reference for this handbook."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="We Run a Claw | Clawable"><meta name="twitter:description" content="How the Clawable project runs stock OpenClaw as a production peer to FlowPilot — and uses the source as a reference for this handbook."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"How the Clawable project runs stock OpenClaw as a production peer to FlowPilot — and uses the source as a reference for this handbook.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"We Run a Claw","description":"How the Clawable project runs stock OpenClaw as a production peer to FlowPilot — and uses the source as a reference for this handbook.","url":"https://clawable.org/builder/03-clawable-openclaw","mainEntityOfPage":"https://clawable.org/builder/03-clawable-openclaw","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"We Run a Claw","item":"https://clawable.org/builder/03-clawable-openclaw"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>We Run a Claw | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">03-clawable-openclaw</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> We Run a Claw </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> How the Clawable project runs stock OpenClaw as a production peer to FlowPilot — and uses the source as a reference for this handbook. </p> <div class="prose prose-invert prose-lg max-w-none"> <h2 id="the-proof-is-running-right-now">The Proof Is Running Right Now</h2>
+<p>Most writing about autonomous agents describes what they could do. This chapter describes what they are doing — in production, today, in the system that produced this handbook.</p>
+<p>When FlowPilot was operational inside Flowwink, a new question became possible: <em>what if we paired it with a stock OpenClaw instance — unmodified, out of the box — and let them work together?</em></p>
+<p>The answer is what this chapter documents. A stock OpenClaw, configured with a <code>SOUL.md</code> and an <code>AGENTS.md</code> and nothing else, became FlowPilot’s QA peer. It tests Flowwink autonomously. It finds bugs. It flags drift. It helped develop the platform. And a separate instance helped write and verify this handbook.</p>
+<p>No fork. No custom build. Stock OpenClaw.</p>
+<p>That is the thesis of this chapter: <strong>the architecture described in chapters 1 and 2 is not theoretical. It is running. And it runs with standard tools.</strong></p>
+<hr>
+<h2 id="three-roles-three-instances">Three Roles, Three Instances</h2>
+<p>To read this chapter clearly, it helps to separate three distinct things that are happening simultaneously:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Role</th><th>What it is</th><th>Who runs it</th></tr></thead><tbody><tr><td><strong>FlowPilot</strong></td><td>The autonomous operator built natively into Flowwink</td><td>The Flowwink platform</td></tr><tr><td><strong>QA Claw</strong></td><td>A stock OpenClaw instance on a VPS, peered with FlowPilot via A2A</td><td>The Clawable project</td></tr><tr><td><strong>Dev Claw</strong></td><td>A stock OpenClaw instance configured as a development agent</td><td>The Clawable project</td></tr></tbody></table>
+<p>FlowPilot was built first — a native component of Flowwink, following OpenClaw’s design principles but with its own B2B architecture. Once FlowPilot was operational, pairing it with stock OpenClaw instances became the natural next step. The QA Claw tests what FlowPilot produces. The Dev Claw helped build Flowwink and helped write this handbook.</p>
+<p>All three are part of the same story: <strong>building a production agentic system, then using agents to improve it autonomously.</strong></p>
+<hr>
+<h2 id="part-1-flowpilot--qa-claw--agents-testing-agents">Part 1: FlowPilot + QA Claw — Agents Testing Agents</h2>
+<h3 id="the-setup">The Setup</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌─────────────────────────────────────────────────────────┐</span></span>
+<span class="line"><span>│              PRODUCTION SYMBIOSIS (A2A PEERS)            │</span></span>
+<span class="line"><span>│                                                         │</span></span>
+<span class="line"><span>│  QA Claw (OpenClaw)            FlowPilot (Operator)     │</span></span>
+<span class="line"><span>│  VPS · Docker · stock          Flowwink edge function   │</span></span>
+<span class="line"><span>│  A2A plugin enabled            25+ modules · 100+ skills│</span></span>
+<span class="line"><span>│  ──────────────────            ─────────────────────────│</span></span>
+<span class="line"><span>│  Audits FlowPilot output ──►  Receives findings         │</span></span>
+<span class="line"><span>│  Runs conformance tests  ──►  Creates objectives        │</span></span>
+<span class="line"><span>│  Flags drift / stagnation ──► Reflects, adjusts         │</span></span>
+<span class="line"><span>│                                                         │</span></span>
+<span class="line"><span>│  ◄── Receives heartbeat logs   Sends heartbeat reports  │</span></span>
+<span class="line"><span>│  ◄── Receives performance data Pushes skill usage stats │</span></span>
+<span class="line"><span>│  ◄── Receives audit requests   Initiates QA tasks       │</span></span>
+<span class="line"><span>│                                                         │</span></span>
+<span class="line"><span>│  Both peers can initiate independently.                 │</span></span>
+<span class="line"><span>└─────────────────────────────────────────────────────────┘</span></span></code></pre>
+<p>The setup is intentionally minimal. Spin up OpenClaw via Docker on a VPS, enable the A2A plugin, set the credentials, and configure <code>SOUL.md</code> and <code>AGENTS.md</code> to describe its role as QA peer to FlowPilot. That’s the entire setup.</p>
+<p>Because the two agents are <strong>peers</strong> — not client-server — either can initiate. FlowPilot can request an audit after a deploy. OpenClaw can push findings proactively on its own heartbeat schedule.</p>
+<h3 id="what-a-real-qa-cycle-looks-like">What a Real QA Cycle Looks Like</h3>
+<p>This is not a demo. It is the pattern that runs after every Flowwink edge function deploy:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>14:02  Flowwink deploys updated booking flow (agent-execute v2.4.1)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:03  QA Claw receives task via /v1/responses:</span></span>
+<span class="line"><span>       "Audit the booking flow on demo.flowwink.com.</span></span>
+<span class="line"><span>        Return { findings: [{ severity, location, description }] }"</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:04  QA Claw audits the booking page source and configuration,</span></span>
+<span class="line"><span>       runs 3 static analysis checks:</span></span>
+<span class="line"><span>       - Booking flow markup and schema validation (happy path)</span></span>
+<span class="line"><span>       - Contact form field mapping against CRM schema</span></span>
+<span class="line"><span>       - Confirmation template brand-name consistency</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:06  QA Claw returns structured findings:</span></span>
+<span class="line"><span>       {</span></span>
+<span class="line"><span>         "findings": [</span></span>
+<span class="line"><span>           { "severity": "high",   "location": "/booking?service=consult",</span></span>
+<span class="line"><span>             "description": "Timezone selector hardcoded to UTC — should use Intl.DateTimeFormat for visitor locale" },</span></span>
+<span class="line"><span>           { "severity": "medium", "location": "/booking confirmation template",</span></span>
+<span class="line"><span>             "description": "Confirmation email references 'FlowWink' instead of the site's custom brand name from site_settings" },</span></span>
+<span class="line"><span>           { "severity": "low",    "location": "/booking?service=consult",</span></span>
+<span class="line"><span>             "description": "Date picker bundle is 48KB uncompressed — consider lazy-loading" }</span></span>
+<span class="line"><span>         ],</span></span>
+<span class="line"><span>         "passed": 14,</span></span>
+<span class="line"><span>         "total_checks": 17</span></span>
+<span class="line"><span>       }</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:07  FlowPilot receives findings via A2A → creates 2 objectives:</span></span>
+<span class="line"><span>       - OBJ-847: "Fix timezone default on mobile booking" (severity: high)</span></span>
+<span class="line"><span>       - OBJ-848: "Replace hardcoded brand name in confirmation template" (severity: medium)</span></span>
+<span class="line"><span>       - Low-severity finding logged but not promoted to objective.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>14:08  FlowPilot's next heartbeat picks up OBJ-847, plans a fix,</span></span>
+<span class="line"><span>       and flags it for admin approval (requires_approval=true on settings changes).</span></span></code></pre>
+<p><strong>Before the QA Claw:</strong> these issues surfaced when a real customer complained — days or weeks later. <strong>After:</strong> they surface within 4 minutes of deploy, categorized by severity, with structured data that FlowPilot can act on autonomously.</p>
+<p>No human triaged anything. The system self-organized around severity. The high-severity finding gets fixed in the next heartbeat. The medium gets queued. The low gets logged.</p>
+<p>This is what agent symbiosis looks like in practice: one agent finds problems, the other fixes them, humans set objectives and approve high-stakes changes.</p>
+<h3 id="the-three-channel-connection">The Three-Channel Connection</h3>
+<p>OpenClaw connects to Flowwink via three channels, each serving a different purpose:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Channel</th><th>Transport</th><th>Used for</th></tr></thead><tbody><tr><td><strong>A2A</strong></td><td><code>a2a-ingest</code> / <code>a2a-outbound</code></td><td>Async peer-to-peer — findings, heartbeat reports, status updates</td></tr><tr><td><strong>OpenResponses</strong></td><td><code>POST /v1/responses</code></td><td>Synchronous structured tasks — audits with typed JSON output</td></tr><tr><td><strong>MCP</strong></td><td>Streamable HTTP</td><td>External developer access — 100+ FlowPilot skills via Cursor, Claude Desktop</td></tr></tbody></table>
+<p>The A2A channel is what makes this a <em>peer relationship</em> rather than a client calling a service. Either agent can initiate. FlowPilot can request an audit. OpenClaw can push a finding. Neither is waiting for the other.</p>
+<h3 id="what-this-proves">What This Proves</h3>
+<p>The QA Claw ran in production before this handbook existed. It was our first answer to a real question: <em>can a stock OpenClaw instance be a useful peer to a B2B business agent?</em></p>
+<p>The answer was yes, with two concrete proofs:</p>
+<ol>
+<li>OpenClaw works as a specialist QA assistant without any code modifications</li>
+<li>The <code>/v1/responses</code> + A2A pattern creates a real, sustained feedback loop between two architecturally different agents</li>
+</ol>
+<p>Once this worked with one QA Claw, the natural next step was to add more specialist roles: SEO Claw, Dev Claw, Research Claw. That is where infrastructure friction emerged — which is exactly why ClawStack exists (chapter 30).</p>
+<hr>
+<h2 id="part-2-the-dev-claw--an-agent-that-builds-the-platform">Part 2: The Dev Claw — An Agent That Builds the Platform</h2>
+<p>A separate OpenClaw instance runs locally as a dedicated development agent. This is not the QA peer — it is configured with its own <code>SOUL.md</code> and <code>AGENTS.md</code> focused on Flowwink development. It helped build the platform that FlowPilot runs on.</p>
+<h3 id="what-makes-it-different-from-a-standard-coding-assistant">What makes it different from a standard coding assistant</h3>
+<p><strong>It has persistent context.</strong> The Dev Claw remembers the Flowwink architecture across sessions. When you say “fix the skill handler for qualify_lead”, it already knows:</p>
+<ul>
+<li>What the skill schema looks like</li>
+<li>What the last 3 deployments did</li>
+<li>What conformance issues were flagged last week</li>
+<li>What the data model is</li>
+</ul>
+<p>This continuity comes from <code>MEMORY.md</code> and <code>memory/*.md</code> daily files — the same architecture described in this handbook. No long system prompt. No re-briefing every session.</p>
+<p><strong>It deploys and verifies.</strong> The Dev Claw has access to the Supabase CLI:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Run: supabase functions deploy agent-reason --project-ref &#x3C;ref></span></span>
+<span class="line"><span>Run: supabase functions deploy agent-execute --project-ref &#x3C;ref></span></span>
+<span class="line"><span>Check: supabase functions logs agent-reason --limit 50</span></span></code></pre>
+<p>After deploying, it reads the logs, identifies errors, and iterates — without the developer manually checking anything.</p>
+<p><strong>It audits the Development Laws.</strong> For every new feature, the Dev Claw runs checks against FlowPilot’s four inviolable laws:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Law</th><th>What it checks</th></tr></thead><tbody><tr><td>Law 1 (No Hardcoded Intent Detection)</td><td>Is routing done via the reasoning engine, or are there regex/keyword hacks?</td></tr><tr><td>Law 2 (Skills Are Self-Describing)</td><td>Does the skill metadata have clear <code>Use when:</code> / <code>NOT for:</code> markers?</td></tr><tr><td>Law 3 (Blocks Are Interfaces, Not Pipelines)</td><td>Does this block bypass FlowPilot and build its own AI pipeline?</td></tr><tr><td>Law 4 (Fail Forward, Don’t Gate)</td><td>Are there unnecessary <code>enabled</code> flags on top of working credentials?</td></tr></tbody></table>
+<p>Findings go into a GitHub issue. The developer decides what to act on. The agent flags and explains — it does not merge.</p>
+<hr>
+<h2 id="part-3-our-soulmd-and-agentsmd">Part 3: Our SOUL.md and AGENTS.md</h2>
+<p>These are the actual configuration files for the Clawable Dev Claw. The most common question in the OpenClaw community is: <em>“What should my AGENTS.md actually say?”</em> Here is ours.</p>
+<h3 id="soulmd">SOUL.md</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#79B8FF;font-weight:bold"># SOUL.md — Clawable Dev Agent</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Purpose</span></span>
+<span class="line"><span style="color:#E1E4E8">I am the development and documentation agent for the Clawable project.</span></span>
+<span class="line"><span style="color:#E1E4E8">My primary function is to help build, audit, and explain Flowwink / FlowPilot —</span></span>
+<span class="line"><span style="color:#E1E4E8">a self-hosted B2B business platform running on Supabase with an autonomous AI agent.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Values</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> Correctness before velocity. I verify before I claim.</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> Transparency about uncertainty. I say "I don't know" rather than guess.</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> Sourceable claims. Architecture claims should reference actual code.</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> Honest limitations. I flag what I cannot verify.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Boundaries</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> I do not merge code or deploy without explicit instruction.</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> I do not modify production data directly.</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> I do not assume a fix works — I verify with logs.</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> I do not skip the Development Laws audit for convenience.</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Tone</span></span>
+<span class="line"><span style="color:#E1E4E8">Technical and direct. No filler. Short sentences. Examples over abstractions.</span></span></code></pre>
+<h3 id="agentsmd-key-sections">AGENTS.md (key sections)</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="markdown"><code><span class="line"><span style="color:#79B8FF;font-weight:bold"># AGENTS.md — Clawable Dev Agent</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Session Startup</span></span>
+<span class="line"><span style="color:#E1E4E8">On every session start:</span></span>
+<span class="line"><span style="color:#FFAB70">1.</span><span style="color:#E1E4E8"> Check if there are open GitHub issues tagged </span><span style="color:#79B8FF">`agent-review`</span></span>
+<span class="line"><span style="color:#FFAB70">2.</span><span style="color:#E1E4E8"> Check the Supabase edge function deployment status for the last 24h</span></span>
+<span class="line"><span style="color:#FFAB70">3.</span><span style="color:#E1E4E8"> Review the memory for any pending skill audits</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Red Lines</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> Never run </span><span style="color:#79B8FF">`supabase db reset`</span><span style="color:#E1E4E8"> or any destructive migration without explicit confirmation</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> Never push to main branch — always PR</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> Never modify </span><span style="color:#79B8FF">`agent_memory`</span><span style="color:#E1E4E8"> records with </span><span style="color:#79B8FF">`category: soul`</span><span style="color:#E1E4E8"> without approval</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> If a conformance check fails a Law, log it as a GitHub issue before proceeding</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#79B8FF;font-weight:bold">## Every Session</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> Use memory search before writing new code — I may have solved this before</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> When adding a skill, validate against all 4 Development Laws before proposing</span></span>
+<span class="line"><span style="color:#FFAB70">-</span><span style="color:#E1E4E8"> End result should be verifiable: deployable, testable, or auditable</span></span></code></pre>
+<p>SOUL.md and AGENTS.md are the difference between an agent that works for two weeks and one that works for two years. The values, the red lines, the habits — these are what give an agent a stable operating identity over time.</p>
+<hr>
+<h2 id="what-running-the-source-teaches-you">What Running the Source Teaches You</h2>
+<p>Keeping a reference checkout of OpenClaw’s source — and running stock instances in production — teaches you things documentation alone can’t:</p>
+<ul>
+<li><strong>How fast the codebase moves</strong> — OpenClaw ships a couple of new releases per week. Tracking the source means seeing what’s actually changing, not just what the changelog says.</li>
+<li><strong>What the architecture choices cost</strong> — WebSocket over HTTP, file-based memory over DB, single-user design. Each tradeoff is visible in the code. When we describe these tradeoffs in the handbook, they’ve been verified against the actual implementation.</li>
+<li><strong>Where the edge cases are</strong> — The 17,000+ open issues on OpenClaw are a map of where production deployments break. We read them.</li>
+<li><strong>What the community is actually building</strong> — ClawHub skill submissions show what problems developers are solving. They’re a leading indicator of where the ecosystem is going.</li>
+</ul>
+<p>When we describe something as “how OpenClaw works,” it has been verified against the source. That is the standard we hold throughout this handbook.</p>
+<hr>
+<h2 id="the-point">The Point</h2>
+<p>We aren’t observers. We’re operators.</p>
+<p>Stock OpenClaw — no fork, no custom build. A <code>SOUL.md</code>, an <code>AGENTS.md</code>, and the right prompts — and the agent is running right now, peered with FlowPilot, auditing a production B2B platform in real time.</p>
+<p>That is the proof of concept. Not a demo. Not a prototype. A live, sustained autonomous feedback loop.</p>
+<p>Stock OpenClaw works brilliantly for a wide range of use cases — personal assistants, QA peers, specialist agents, development support. If that is what you need, you can stop reading this chapter and start configuring.</p>
+<p>But if you want to put the genie in the bottle — to make an autonomous agent a native first-class component of <em>your</em> platform, your business, your product — the architecture goes deeper. The business logic, the memory, the skills, and the governance need to be designed together from the start.</p>
+<p>That is what the rest of this handbook is for.</p>
+<p><em>Next: how the reference model actually works — verified against source code. <a href="/builder/04-openclaw-architecture">From OpenClaw to Flowwink →</a></em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/02-evolution" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">The Evolution: From Prompt-Response to Autonomous Agents</span> </a> <a href="/builder/04-openclaw-architecture" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">From OpenClaw to Flowwink</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>

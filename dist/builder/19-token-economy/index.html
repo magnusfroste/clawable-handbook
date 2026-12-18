@@ -1,0 +1,449 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Context budget management — how to run 100+ skills without hitting the context ceiling. Prompt compilation, lazy loading, and graceful degradation."><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="generator" content="Astro v5.18.1"><meta name="theme-color" content="#0b1020"><meta name="color-scheme" content="dark"><meta name="language" content="en"><link rel="canonical" href="https://clawable.org/builder/19-token-economy/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="Clawable"><meta property="og:type" content="article"><meta property="og:title" content="The Token Economy | Clawable"><meta property="og:description" content="Context budget management — how to run 100+ skills without hitting the context ceiling. Prompt compilation, lazy loading, and graceful degradation."><meta property="og:url" content="https://clawable.org/builder/19-token-economy/"><meta property="og:image" content="https://clawable.org/og-cover.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Context budget management — how to run 100+ skills without hitting the context ceiling. Prompt compilation, lazy loading, and graceful degradation."><meta property="article:published_time" content="2026-04-01"><meta property="article:modified_time" content="2026-04-11"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@clawable"><meta name="twitter:title" content="The Token Economy | Clawable"><meta name="twitter:description" content="Context budget management — how to run 100+ skills without hitting the context ceiling. Prompt compilation, lazy loading, and graceful degradation."><meta name="twitter:image" content="https://clawable.org/og-cover.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Clawable","url":"https://clawable.org/","description":"Context budget management — how to run 100+ skills without hitting the context ceiling. Prompt compilation, lazy loading, and graceful degradation.","inLanguage":"en","publisher":{"@context":"https://schema.org","@type":"Organization","name":"Clawable","url":"https://clawable.org/","logo":"https://clawable.org/favicon.svg","sameAs":["https://github.com/magnusfroste/clawable"]}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The Token Economy","description":"Context budget management — how to run 100+ skills without hitting the context ceiling. Prompt compilation, lazy loading, and graceful degradation.","url":"https://clawable.org/builder/19-token-economy","mainEntityOfPage":"https://clawable.org/builder/19-token-economy","inLanguage":"en","author":{"@type":"Organization","name":"Clawable"},"publisher":{"@type":"Organization","name":"Clawable","logo":{"@type":"ImageObject","url":"https://clawable.org/favicon.svg"}},"image":"https://clawable.org/og-cover.svg"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://clawable.org"},{"@type":"ListItem","position":2,"name":"Builder Edition","item":"https://clawable.org/builder"},{"@type":"ListItem","position":3,"name":"The Token Economy","item":"https://clawable.org/builder/19-token-economy"}]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>The Token Economy | Clawable</title><link rel="stylesheet" href="/_astro/_slug_.DuO5OmMQ.css"></head> <body class="bg-dark-950 text-dark-200 font-sans antialiased">  <nav class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-xl border-b border-dark-800/50"> <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between"> <!-- Logo --> <a href="/" class="flex items-center gap-2"> <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-5 h-5 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="font-bold text-white text-lg">Clawable</span> </a> <!-- Navigation links --> <div class="flex items-center gap-1 md:gap-2"> <!-- Edition switcher pills --> <div class="hidden sm:flex items-center gap-1 mr-3"> <a href="/business" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors text-dark-400 hover:text-biz-400 hover:bg-biz-500/10">
+For Business
+</a> <a href="/builder" class="text-xs font-medium px-3 py-1.5 rounded-full transition-colors bg-claw-500/15 text-claw-300 border border-claw-500/30">
+For Builders
+</a> </div> <!-- Contextual chapter links -->   <a href="/#chapters" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Chapters</a> <a href="/#architecture" class="hidden md:block text-sm text-dark-300 hover:text-white transition-colors">Architecture</a>   <!-- GitHub --> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="ml-2 text-dark-400 hover:text-white transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg> </a> </div> </div> </nav> <article class="pt-24 pb-20"> <div class="max-w-4xl mx-auto px-6"> <div class="mb-8"> <a href="/" class="text-claw-400 hover:text-claw-300 text-sm font-medium transition-colors">
+&larr; Back to handbook
+</a> </div> <div class="mb-6 flex items-center gap-3"> <span class="text-claw-400 font-mono text-sm">19-token-economy</span> </div> <h1 class="text-4xl md:text-5xl font-bold text-white mb-4 tracking-tight"> The Token Economy </h1> <p class="text-xl text-dark-300 mb-12 max-w-2xl"> Context budget management — how to run 100+ skills without hitting the context ceiling. Prompt compilation, lazy loading, and graceful degradation. </p> <div class="prose prose-invert prose-lg max-w-none"> <h2 id="the-problem-no-one-talks-about">The Problem No One Talks About</h2>
+<p>Every tutorial about AI agents focuses on what the agent <em>can</em> do. Nobody talks about the math that determines what it <em>will</em> do in practice.</p>
+<p>Here’s the uncomfortable truth: context windows are not as large as they seem. A 128K token window sounds enormous until you stack up everything an autonomous agent needs:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>System prompt + grounding rules     ~3,000 tokens</span></span>
+<span class="line"><span>Soul + Identity + Agents            ~2,000 tokens</span></span>
+<span class="line"><span>Domain context (CMS schema)         ~2,000 tokens</span></span>
+<span class="line"><span>Skill metadata (100 skills)         ~10,000 tokens</span></span>
+<span class="line"><span>Skill instructions (if loaded)      ~50,000 tokens  ← THIS IS THE KILLER</span></span>
+<span class="line"><span>Working memory (30 entries)         ~3,000 tokens</span></span>
+<span class="line"><span>Objectives + progress               ~2,000 tokens</span></span>
+<span class="line"><span>Conversation history                ~5-15,000 tokens</span></span>
+<span class="line"><span>────────────────────────────────────────────────────</span></span>
+<span class="line"><span>Total without instructions:         ~27,000 tokens (21% of budget)</span></span>
+<span class="line"><span>Total WITH all instructions:        ~77,000 tokens (60% of budget)</span></span></code></pre>
+<p>If you naively load everything, you’ve consumed 60% of your context before the agent even starts reasoning. The remaining 40% must handle the actual conversation, tool call results, and the agent’s chain of thought.</p>
+<p>This is why the Token Economy exists: <strong>the art of spending context tokens where they create the most value.</strong></p>
+<hr>
+<h2 id="the-prompt-compiler">The Prompt Compiler</h2>
+<p>An autonomous agent doesn’t have a “prompt.” It has a <strong>prompt compiler</strong> — a system that assembles the optimal prompt for each reasoning cycle based on current state, budget, and intent.</p>
+<p>FlowPilot’s prompt compiler builds a 6-layer stack:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>┌──────────────────────────────────────────┐</span></span>
+<span class="line"><span>│  Layer 1: GROUNDING_RULES                │  ~800 tokens</span></span>
+<span class="line"><span>│  Response format, safety constraints,    │  Static, always present</span></span>
+<span class="line"><span>│  tool-use conventions                    │</span></span>
+<span class="line"><span>├──────────────────────────────────────────┤</span></span>
+<span class="line"><span>│  Layer 2: MODE IDENTITY                  │  ~400 tokens</span></span>
+<span class="line"><span>│  "You are FlowPilot, operating in       │  Varies by surface</span></span>
+<span class="line"><span>│  [heartbeat|operate|chat] mode"          │</span></span>
+<span class="line"><span>├──────────────────────────────────────────┤</span></span>
+<span class="line"><span>│  Layer 3: WORKSPACE FILES                │  ~2,000 tokens</span></span>
+<span class="line"><span>│  Soul, Identity, Agents memory keys     │  Loaded from agent_memory</span></span>
+<span class="line"><span>│  (personality, boundaries, rules)        │</span></span>
+<span class="line"><span>├──────────────────────────────────────────┤</span></span>
+<span class="line"><span>│  Layer 4: DOMAIN CONTEXT                 │  ~2,000 tokens</span></span>
+<span class="line"><span>│  CMS page schema, active modules,       │  Dynamic, filtered by</span></span>
+<span class="line"><span>│  site configuration awareness            │  relevance</span></span>
+<span class="line"><span>├──────────────────────────────────────────┤</span></span>
+<span class="line"><span>│  Layer 5: MEMORIES &#x26; OBJECTIVES          │  ~3,000 tokens</span></span>
+<span class="line"><span>│  Working memory (top 30), active        │  Semantic search +</span></span>
+<span class="line"><span>│  objectives with progress               │  recency sort</span></span>
+<span class="line"><span>├──────────────────────────────────────────┤</span></span>
+<span class="line"><span>│  Layer 6: REPLY DIRECTIVES              │  ~300 tokens</span></span>
+<span class="line"><span>│  Mode-specific output instructions      │  Static per surface</span></span>
+<span class="line"><span>└──────────────────────────────────────────┘</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Total system prompt: ~8,500 tokens (6.6% of 128K)</span></span></code></pre>
+<p>The key insight: <strong>the system prompt is only 6.6% of the budget.</strong> This leaves 93% for skills, conversation, and reasoning. The prompt compiler achieves this through aggressive filtering and lazy loading.</p>
+<hr>
+<h2 id="lazy-instruction-loading-law-3-in-practice">Lazy Instruction Loading (Law 3 in Practice)</h2>
+<p>This is the single most impactful optimization in the entire system. It’s the difference between a 77K token prompt and a 27K token prompt.</p>
+<h3 id="the-problem">The Problem</h3>
+<p>Each skill has two parts:</p>
+<ol>
+<li><strong>Metadata</strong> — name, description, JSON schema (~100 tokens)</li>
+<li><strong>Instructions</strong> — detailed usage guide, edge cases, decision tables (~500-2,000 tokens)</li>
+</ol>
+<p>With 100+ skills, loading all instructions costs 50K+ tokens. That’s nearly half the context window consumed by information the agent <em>might</em> need.</p>
+<h3 id="the-solution">The Solution</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Phase 1 — STARTUP (always):</span></span>
+<span class="line"><span>  Load metadata only for all eligible skills</span></span>
+<span class="line"><span>  Cost: ~100 tokens × N skills ≈ 8,000 tokens</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Phase 2 — ON-CALL (on demand):</span></span>
+<span class="line"><span>  When the LLM selects a skill, fetch its full instructions</span></span>
+<span class="line"><span>  Cost: ~500-2,000 tokens per skill actually used</span></span>
+<span class="line"><span>  Typical: 2-4 skills per turn = 1,000-8,000 tokens</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Phase 3 — BUDGET PRESSURE (when needed):</span></span>
+<span class="line"><span>  Compress metadata, drop low-priority skills</span></span>
+<span class="line"><span>  See: Skill Budget Degradation below</span></span></code></pre>
+<h3 id="implementation">Implementation</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D">// Phase 1: Load lightweight tool definitions</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> tools</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> loadSkillTools</span><span style="color:#E1E4E8">(supabase, scope, budget);</span></span>
+<span class="line"><span style="color:#6A737D">// Returns: { name, description, parameters } — NO instructions</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Phase 2: After LLM picks a skill</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> instructions</span><span style="color:#F97583"> =</span><span style="color:#F97583"> await</span><span style="color:#B392F0"> fetchSkillInstructions</span><span style="color:#E1E4E8">(supabase, skillName);</span></span>
+<span class="line"><span style="color:#6A737D">// Returns: full instructions text, injected as system message</span></span>
+<span class="line"><span style="color:#6A737D">// before re-entering the reasoning loop</span></span></code></pre>
+<p>The agent sees 80 skill <em>summaries</em> (8K tokens) and only loads the 2-4 skill <em>manuals</em> it actually needs (2-8K tokens). Total skill cost: <strong>10-16K tokens</strong> instead of 58K.</p>
+<hr>
+<h2 id="skill-budget-degradation">Skill Budget Degradation</h2>
+<p>When token usage climbs, the system progressively reduces skill richness:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Budget usage     Action                              Savings</span></span>
+<span class="line"><span>─────────────────────────────────────────────────────────────</span></span>
+<span class="line"><span>0-50%            Full metadata (name + description    Baseline</span></span>
+<span class="line"><span>                 + full JSON schema)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>50-75%           Compact metadata (name +             ~40% reduction</span></span>
+<span class="line"><span>                 one-line description, simplified     in skill tokens</span></span>
+<span class="line"><span>                 schema)</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>75-90%           Drop low-priority skills entirely.   ~60% reduction</span></span>
+<span class="line"><span>                 Keep only skills matching current</span></span>
+<span class="line"><span>                 intent category.</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>90%+             Emergency: flush working state,      Graceful exit</span></span>
+<span class="line"><span>                 save progress to memory, end turn</span></span>
+<span class="line"><span>                 with summary.</span></span></code></pre>
+<h3 id="intent-based-filtering">Intent-Based Filtering</h3>
+<p>Before degradation even kicks in, the system filters skills by relevance. Not every skill is offered to every request:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D">// agent-operate analyzes the user's message</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> intent</span><span style="color:#F97583"> =</span><span style="color:#B392F0"> classifyIntent</span><span style="color:#E1E4E8">(userMessage);</span></span>
+<span class="line"><span style="color:#6A737D">// Returns: ['content', 'crm'] or ['booking'] or ['accounting']</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">// Only skills matching the intent categories are loaded</span></span>
+<span class="line"><span style="color:#F97583">const</span><span style="color:#79B8FF"> relevantSkills</span><span style="color:#F97583"> =</span><span style="color:#E1E4E8"> allSkills.</span><span style="color:#B392F0">filter</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">s</span><span style="color:#F97583"> =></span></span>
+<span class="line"><span style="color:#E1E4E8">  intent.</span><span style="color:#B392F0">includes</span><span style="color:#E1E4E8">(s.category) </span><span style="color:#F97583">||</span><span style="color:#E1E4E8"> s.category </span><span style="color:#F97583">===</span><span style="color:#9ECBFF"> 'core'</span></span>
+<span class="line"><span style="color:#E1E4E8">);</span></span>
+<span class="line"><span style="color:#6A737D">// 100+ skills → typically 30-50 per request</span></span></code></pre>
+<p>This means the agent never sees all skills simultaneously. It sees 30-50 relevant skills plus core utilities, keeping the metadata cost around 5-8K tokens.</p>
+<hr>
+<h2 id="the-token-budget-object">The Token Budget Object</h2>
+<p>Every reasoning cycle carries a budget tracker:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#F97583">interface</span><span style="color:#B392F0"> TokenBudget</span><span style="color:#E1E4E8"> {</span></span>
+<span class="line"><span style="color:#FFAB70">  limit</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> number</span><span style="color:#E1E4E8">;          </span><span style="color:#6A737D">// Max tokens for this run (e.g., 80,000)</span></span>
+<span class="line"><span style="color:#FFAB70">  used</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> number</span><span style="color:#E1E4E8">;           </span><span style="color:#6A737D">// Accumulated across all turns</span></span>
+<span class="line"><span style="color:#FFAB70">  remaining</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> number</span><span style="color:#E1E4E8">;      </span><span style="color:#6A737D">// limit - used</span></span>
+<span class="line"><span style="color:#FFAB70">  turnCount</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> number</span><span style="color:#E1E4E8">;      </span><span style="color:#6A737D">// Number of reasoning turns so far</span></span>
+<span class="line"><span style="color:#FFAB70">  maxTurns</span><span style="color:#F97583">:</span><span style="color:#79B8FF"> number</span><span style="color:#E1E4E8">;       </span><span style="color:#6A737D">// Hard limit on reasoning iterations</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>The budget serves two purposes:</p>
+<ol>
+<li>
+<p><strong>Cost control</strong> — An autonomous heartbeat that runs 48 times/day must not burn unlimited API credits. Each run has a token ceiling.</p>
+</li>
+<li>
+<p><strong>Graceful degradation</strong> — When the budget runs low, the agent saves its progress and exits cleanly rather than crashing mid-task.</p>
+</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="typescript"><code><span class="line"><span style="color:#6A737D">// In the reasoning loop</span></span>
+<span class="line"><span style="color:#F97583">if</span><span style="color:#E1E4E8"> (</span><span style="color:#B392F0">isOverBudget</span><span style="color:#E1E4E8">(usage, budget.limit)) {</span></span>
+<span class="line"><span style="color:#6A737D">  // Save partial progress</span></span>
+<span class="line"><span style="color:#F97583">  await</span><span style="color:#B392F0"> saveProgressToMemory</span><span style="color:#E1E4E8">(supabase, currentState);</span></span>
+<span class="line"><span style="color:#6A737D">  // Exit with summary of what was accomplished</span></span>
+<span class="line"><span style="color:#F97583">  return</span><span style="color:#E1E4E8"> { status: </span><span style="color:#9ECBFF">'budget_exhausted'</span><span style="color:#E1E4E8">, completed: stepsDone, remaining: stepsLeft };</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<hr>
+<h2 id="cost-tiers-free-first-paid-when-necessary">Cost Tiers: Free First, Paid When Necessary</h2>
+<p>Not all reasoning requires the same model. FlowPilot uses a tiered approach:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tier</th><th>Model</th><th>Cost</th><th>Use Case</th></tr></thead><tbody><tr><td><code>fast</code></td><td>gpt-4.1-mini</td><td>~$0.40/M tokens</td><td>Default for most operations: tool selection, simple Q&#x26;A, data lookups</td></tr><tr><td><code>reasoning</code></td><td>gpt-4.1 / gemini-2.5-pro</td><td>~$10/M tokens</td><td>Complex planning, multi-step reasoning, content generation</td></tr></tbody></table>
+<p>The default is always <code>fast</code>. Skills can specify a <code>preferred_provider</code> to override:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"plan_quarterly_strategy"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "preferred_provider"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"reasoning"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "instructions"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"This skill requires deep analysis..."</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="the-math">The Math</h3>
+<p>A heartbeat running 48 times/day with the <code>fast</code> tier:</p>
+<ul>
+<li>~10K tokens per run × 48 runs = 480K tokens/day</li>
+<li>Cost: ~$0.19/day = <strong>$5.70/month</strong></li>
+</ul>
+<p>The same heartbeat with <code>reasoning</code> for everything:</p>
+<ul>
+<li>Cost: ~$4.80/day = <strong>$144/month</strong></li>
+</ul>
+<p>That’s a 25x cost difference. The tier system isn’t optional — it’s existential for sustainable autonomy.</p>
+<hr>
+<h2 id="memory-as-context-extension">Memory as Context Extension</h2>
+<p>When information doesn’t fit in the context window, it lives in memory and gets retrieved on demand:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Context Window (fast, expensive):</span></span>
+<span class="line"><span>  └── Working memory: top 30 entries, always loaded</span></span>
+<span class="line"><span>  └── Conversation history: recent messages</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Memory Tiers (slow, cheap):</span></span>
+<span class="line"><span>  └── L3 Long-term: full-text search via pg_trgm</span></span>
+<span class="line"><span>  └── L4 Semantic: vector similarity via pgvector</span></span></code></pre>
+<p>The agent doesn’t need everything in context. It needs to <em>know that it can find things</em>. The skill instructions tell it when to search memory:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>"When a user asks about past blog performance, use memory_read</span></span>
+<span class="line"><span>to search for 'blog_engagement' in the 'fact' category before</span></span>
+<span class="line"><span>making recommendations."</span></span></code></pre>
+<p>This pattern — <strong>pointers in context, data in memory</strong> — is how you scale beyond the context window without losing capability.</p>
+<h2 id="the-context-stack--where-every-token-goes">The Context Stack — Where Every Token Goes</h2>
+<p>Understanding the total context cost requires seeing the full stack. Here is a real breakdown from a FlowPilot instance with 100+ skills:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Layer                                   Tokens     % of 128K</span></span>
+<span class="line"><span>────────────────────────────────────────────────────────────</span></span>
+<span class="line"><span>System prompt + GROUNDING_RULES         ~3,000     2.3%</span></span>
+<span class="line"><span>Soul + Agents + Identity                ~2,000     1.6%</span></span>
+<span class="line"><span>CMS Schema awareness                   ~2,000     1.6%</span></span>
+<span class="line"><span>Skill metadata (80 filtered skills)    ~8,000     6.3%</span></span>
+<span class="line"><span>Memories (semantic search results)     ~2,000     1.6%</span></span>
+<span class="line"><span>Objectives + progress                  ~2,000     1.6%</span></span>
+<span class="line"><span>Conversation history                   ~5-15K     4-12%</span></span>
+<span class="line"><span>────────────────────────────────────────────────────────────</span></span>
+<span class="line"><span>Total:                                 ~25-35K    ~20-27%</span></span></code></pre>
+<p>The key insight: <strong>with 100+ skills, the system uses only ~25% of the context window.</strong> This leaves 75% for the model’s reasoning chain and tool call responses.</p>
+<h3 id="scaling-thresholds">Scaling Thresholds</h3>
+<p>This headroom is not infinite. Here is where the architecture faces pressure:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Skill Count</th><th>Context Cost</th><th>Status</th><th>Required Action</th></tr></thead><tbody><tr><td><strong>50-100</strong></td><td>~5-8K tokens</td><td>✅ Comfortable</td><td>Current filtering works</td></tr><tr><td><strong>100-200</strong></td><td>~8-16K tokens</td><td>⚠️ Manageable</td><td>Intent scoring must be aggressive</td></tr><tr><td><strong>200-500</strong></td><td>~16-40K tokens</td><td>🔴 Critical</td><td>Need hierarchical skill registries — category → sub-skill lookup</td></tr><tr><td><strong>500+</strong></td><td>~40K+ tokens</td><td>🚫 Architectural limit</td><td>Must move to multi-agent delegation or external skill index</td></tr></tbody></table>
+<p>The <strong>200-skill threshold</strong> is the most important planning milestone. Beyond it, the current flat-list-with-filtering approach starts competing with conversation history for context space.</p>
+<hr>
+<h2 id="the-anti-patterns">The Anti-Patterns</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Anti-Pattern</th><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td>Loading all skill instructions</td><td>50K+ tokens before first message</td><td>Lazy instruction loading</td></tr><tr><td>No intent filtering</td><td>All skills in every prompt</td><td>Category-based filtering</td></tr><tr><td>Single model tier</td><td>$144/month for heartbeats</td><td>Fast/reasoning tiers</td></tr><tr><td>No budget tracking</td><td>Runaway API costs</td><td>TokenBudget object</td></tr><tr><td>Everything in context</td><td>Context overflow, truncation</td><td>Memory tiers + search</td></tr><tr><td>No graceful degradation</td><td>Hard crashes at token limits</td><td>Progressive skill compression</td></tr></tbody></table>
+<hr>
+<h2 id="monitoring-know-your-spend">Monitoring: Know Your Spend</h2>
+<p>Every agent activity log includes token usage:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "skill_name"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"generate_blog_post"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "token_usage"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "prompt_tokens"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">12450</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "completion_tokens"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2830</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "total_tokens"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">15280</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  "duration_ms"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">3200</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  "model"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"gpt-4.1-mini"</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<p>This data feeds the Engine Room dashboard, where operators can see:</p>
+<ul>
+<li>Token spend per skill (which skills are expensive?)</li>
+<li>Token spend per heartbeat cycle (is autonomy sustainable?)</li>
+<li>Budget utilization over time (are we trending up?)</li>
+</ul>
+<p>Without monitoring, the token economy is theoretical. With it, it’s a managed resource.</p>
+<hr>
+<h2 id="cost-modeling-worksheet">Cost Modeling Worksheet</h2>
+<p>Before deploying an autonomous agent, estimate your monthly cost. The variables are predictable:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Monthly Cost = (heartbeat_runs/day × 30)</span></span>
+<span class="line"><span>             × avg_tokens_per_run</span></span>
+<span class="line"><span>             × model_cost_per_token</span></span>
+<span class="line"><span>             + (operate_sessions/day × 30)</span></span>
+<span class="line"><span>             × avg_tokens_per_session</span></span>
+<span class="line"><span>             × model_cost_per_token</span></span></code></pre>
+<h3 id="the-variables">The Variables</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Variable</th><th>How to Estimate</th><th>Typical Range</th></tr></thead><tbody><tr><td><code>heartbeat_runs/day</code></td><td>Admin-configured schedule</td><td>2 (twice daily)</td></tr><tr><td><code>avg_tokens_per_run</code></td><td>From activity logs after first week</td><td>8,000–15,000</td></tr><tr><td><code>operate_sessions/day</code></td><td>How often admin interacts</td><td>2–10</td></tr><tr><td><code>avg_tokens_per_session</code></td><td>From activity logs</td><td>3,000–8,000</td></tr><tr><td><code>model_cost_per_token</code></td><td>Provider pricing page</td><td>See table below</td></tr></tbody></table>
+<h3 id="reference-pricing-2026">Reference Pricing (2026)</h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Model</th><th>Input $/M tokens</th><th>Output $/M tokens</th><th>Best for</th></tr></thead><tbody><tr><td>gpt-4.1-mini</td><td>$0.40</td><td>$1.60</td><td>Heartbeat default, most operations</td></tr><tr><td>gpt-4.1</td><td>$2.00</td><td>$8.00</td><td>Complex planning, content generation</td></tr><tr><td>gemini-2.5-pro</td><td>$1.25</td><td>$10.00</td><td>Long context, multimodal</td></tr><tr><td>claude-3-5-haiku</td><td>$0.80</td><td>$4.00</td><td>Fast, capable, good tool use</td></tr></tbody></table>
+<p><em>Prices change frequently — verify against current provider pricing.</em></p>
+<h3 id="example-small-b2b-site">Example: Small B2B Site</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Heartbeat: 2/day × 30 = 60 runs/month</span></span>
+<span class="line"><span>  @ 10,000 tokens avg × $0.40/M = $0.24/month</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Operate: 5/day × 30 = 150 sessions/month</span></span>
+<span class="line"><span>  @ 5,000 tokens avg × $0.40/M = $0.30/month</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Reasoning tier (10% of runs for complex tasks):</span></span>
+<span class="line"><span>  6 runs × 20,000 tokens × $2.00/M = $0.24/month</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Total: ~$0.78/month on fast model + occasional reasoning</span></span></code></pre>
+<h3 id="example-active-marketing-agency">Example: Active Marketing Agency</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Heartbeat: 4/day × 30 = 120 runs/month</span></span>
+<span class="line"><span>  @ 15,000 tokens avg × $0.40/M = $0.72/month</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Operate: 20/day × 30 = 600 sessions/month</span></span>
+<span class="line"><span>  @ 8,000 tokens avg × $0.40/M = $1.92/month</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Reasoning tier (30% of runs):</span></span>
+<span class="line"><span>  36 runs × 25,000 tokens × $2.00/M = $1.80/month</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Total: ~$4.44/month</span></span></code></pre>
+<h3 id="the-ceiling-check">The Ceiling Check</h3>
+<p>Before going live, calculate your worst-case scenario:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Worst case = max_heartbeat_frequency</span></span>
+<span class="line"><span>           × max_tokens_per_run (128K limit)</span></span>
+<span class="line"><span>           × most_expensive_model</span></span>
+<span class="line"><span>           × 30 days</span></span></code></pre>
+<p>If the worst case is acceptable, deploy. If not, set lower <code>budget.limit</code> per run or reduce heartbeat frequency.</p>
+<p>The numbers are almost always surprisingly small. The agent is not expensive — it’s the <em>predictability</em> that matters. A $5/month agent that can’t explain its costs is worse than a $50/month agent where every token is accounted for.</p>
+<hr>
+<p><em>The token economy is not about limits — it’s about allocation. Every token spent on skill metadata is a token not available for reasoning. Every reasoning token spent on the wrong model is money wasted. The discipline is spending each token where it creates the most value.</em></p>
+<blockquote>
+<p><strong>Part III begins here.</strong> You’ve seen how the engine works: heartbeats, skills, memory, tokens. The next chapters shift to <em>operating</em> that engine — feedback loops, drift detection, governance, and the production patterns that keep an autonomous agent reliable at scale.</p>
+</blockquote>
+<p><em>Next: how agents grow smarter over time — feedback loops, reflection, and compound learning. <a href="/builder/20-feedback-loops">Feedback Loops →</a></em></p> </div> <nav class="mt-16 pt-8 border-t border-dark-800 flex justify-between gap-4"> <a href="/builder/18-memory-architecture" class="group flex-1"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Previous</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Memory Architecture</span> </a> <a href="/builder/20-feedback-loops" class="group flex-1 text-right"> <span class="text-sm text-dark-400 group-hover:text-claw-400 transition-colors">Next</span> <span class="block text-white font-medium group-hover:text-claw-300 transition-colors mt-1">Feedback Loops</span> </a> </nav> </div> </article> <!-- CTA: Contribute --><section class="py-20 border-t border-dark-800/50"> <div class="max-w-3xl mx-auto px-6 text-center"> <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+This is <span class="bg-gradient-to-r from-claw-400 to-claw-600 bg-clip-text text-transparent">your</span> handbook
+</h2> <p class="text-lg text-dark-300 leading-relaxed mb-8">
+Agentic AI is evolving fast. The patterns, the laws, the architecture — they need to stay current with the community's collective knowledge.
+<strong class="text-white">I want this to become the go-to resource</strong> for anyone learning how autonomous agents work.
+</p> <p class="text-dark-400 mb-10">
+Whether you fix a typo, add a chapter, share a production story, or challenge an assumption — every contribution makes this better for everyone.
+</p> <div class="flex flex-wrap justify-center gap-4"> <a href="https://github.com/magnusfroste/clawable" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-claw-500 hover:bg-claw-600 text-white font-semibold transition-colors"> <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+Contribute on GitHub
+</a> <a href="https://github.com/magnusfroste/clawable/issues" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-dark-800 hover:bg-dark-700 text-white font-semibold transition-colors border border-dark-700">
+Open an Issue
+</a> </div> </div> </section> <!-- Footer --> <footer class="py-12 border-t border-dark-800/50"> <div class="max-w-6xl mx-auto px-6"> <div class="flex flex-col md:flex-row items-center justify-between gap-6"> <div class="flex items-center gap-2"> <div class="w-6 h-6 rounded-md bg-gradient-to-br from-claw-500 to-claw-700 flex items-center justify-center"> <svg class="w-4 h-4 text-white" viewBox="0 0 32 32" fill="none"> <path d="M8 20c0-4.4 3.6-8 8-8s8 3.6 8 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path> <circle cx="12" cy="18" r="2" fill="currentColor"></circle> <circle cx="20" cy="18" r="2" fill="currentColor"></circle> </svg> </div> <span class="text-sm text-dark-400">Built with love by <strong class="text-white"> <a href="https://www.froste.eu"> Magnus Froste </a></strong> &middot; Open Source &middot; Open to Build & Open to Make a Difference</span> </div> <a href="https://www.liteit.se" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Liteit</a> <div class="flex items-center gap-6 text-sm text-dark-500"> <a href="https://www.autoversio.ai" target="_blank" rel="noopener" class="hover:text-dark-300 transition-colors">Autoversio</a> </div> </div> </div> </footer>  </body></html>
