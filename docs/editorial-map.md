@@ -50,7 +50,7 @@ for what those 2–3 things are.
 | Understanding | 4 | "*Why* can it do that?" | Four structural superpowers, each impossible for workflows |
 | Decisions | 5–8 | "Which architecture, what do I check, which operator, what's the trap?" | Embedded vs external → skill audit → operator choice → vendor agent trap |
 | Honesty | 9 | "Where does this fail?" | Six failure modes — all organizational, all preventable |
-| Synthesis | 10–12 | "How does it fit my enterprise, what does it cost, what do I demand?" | Federation, the CFO case + four-days story, vendor demands + adoption spectrum |
+| Synthesis | 10–12 (incl. 11b) | "How does it fit my enterprise, what does it cost, what do I demand?" | Federation (10), the readiness and value map (11), the CFO case + four-days story (11b, split out Nov 2026), vendor demands + adoption spectrum (12) |
 | Horizon & role | 13–15 | "Where is this going, how do I govern it, what's my Monday?" | Three horizons → the mandate layer → Agent Manager + the "Eighteen Months In" vision tableau + ten-day first cycle |
 
 **How we answer (method):**
@@ -59,7 +59,7 @@ for what those 2–3 things are.
 - **One worked example** (FlowWink + Clawable), never a pitch — "one
   implementation of the pattern, build your own."
 - **Landmark analogies as memory pegs** (one per chapter max): horse (2),
-  electric motor (9), excavator (11), container (12), reusable rocket (13),
+  electric motor (9), excavator (11b), container (12), reusable rocket (13),
   elevator button (14).
 - **Strategic questions, sparsely** — silent through the proof arc,
   densifying toward decision chapters; problematize, never answer.
